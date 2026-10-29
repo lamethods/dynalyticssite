@@ -170,6 +170,13 @@
   ],
   "news": [
     {
+      "date": "2026-10-21",
+      "tag": "Software",
+      "title": "sbert is on CRAN",
+      "blurb": "Semantic topic models from Sentence-BERT embeddings, run locally on the ONNX Runtime, including multilingual and long-context encoders and a fast static model. Documents can be modelled whole or split into sentences, clauses or phrases; candidate topic counts and granularities are compared side by side, topic labels come from class-based term weighting that can be retuned without refitting, and fitted models assign topics, soft memberships and topic mixtures to new documents, with coherence and diversity metrics and plots.",
+      "url": "https://CRAN.R-project.org/package=sbert"
+    },
+    {
       "date": "2026-10-16",
       "tag": "Software",
       "title": "latents is on CRAN",
@@ -532,6 +539,7 @@
     {
       "name": "bibnets",
       "dir": "bibnets",
+      "ref": "origin/main",
       "owner": "mohsaqr",
       "docs": "https://pak.dynasite.org/bibnets-pkg/",
       "cran": true,
@@ -642,6 +650,7 @@
     {
       "name": "VaSSTra",
       "dir": "VaSStra",
+      "ref": "origin/main",
       "owner": "mohsaqr",
       "docs": "https://pak.dynasite.org/VaSStra/",
       "cran": false,
@@ -656,10 +665,10 @@
     {
       "name": "sbert",
       "dir": "SBERT",
-      "owner": "mohsaqr",
-      "github": "https://github.com/mohsaqr/sbert",
+      "owner": "sonsoleslp",
+      "github": "https://github.com/sonsoleslp/sbert",
       "docs": "https://pak.dynasite.org/sbert/",
-      "cran": false,
+      "cran": true,
       "tags": [
         "NLP",
         "embeddings",
@@ -727,6 +736,7 @@
     {
       "name": "latents",
       "dir": "latents",
+      "ref": "origin/main",
       "owner": "mohsaqr",
       "docs": "https://pak.dynasite.org/latents/",
       "cran": true,
