@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-29",
+  "generated_at": "2026-11-17",
   "about": {
     "title": "Dynalytics",
     "tagline": "A framework for the rigorous analytics of dynamical systems.",
@@ -51,21 +51,21 @@
     ]
   },
   "counts": {
-    "total": 296,
+    "total": 299,
     "packages": 21,
-    "vignettes": 154,
+    "vignettes": 157,
     "posts": 20,
     "chapters": 44,
     "news": 29,
-    "functions": 1607
+    "functions": 1648
   },
-  "functions_version": "4bf4a054",
+  "functions_version": "464de84a",
   "entries": [
     {
       "id": "tna",
       "type": "package",
       "title": "tna — Transition Network Analysis (TNA)",
-      "blurb": "Provides tools for performing Transition Network Analysis (TNA) to study relational dynamics, including functions for building and plotting TNA models, calculating centrality measures, and identifying dominant events and patterns. TNA statistical techniques (e.g., bootstrapping and permutation tests) ensure the reliability of observed insights and confirm that identified dynamics are meaningful.",
+      "blurb": "Provides tools for performing Transition Network Analysis (TNA) to study relational dynamics, including functions for building and plotting TNA models, calculating centrality measures, and identifying dominant events and patterns. TNA statistical techniques (e.g., bootstrapping and permutation tests) ensure the reliability of observed insights and confirm that identified dynamics are meaningful. See Saqr et al. (2025) for more details on TNA.",
       "url": "https://pak.dynasite.org/tna/",
       "links": {
         "cran": "https://CRAN.R-project.org/package=tna",
@@ -75,8 +75,8 @@
         "articles": "https://pak.dynasite.org/tna/articles/"
       },
       "logo": "https://sonsoles.me/tna/logo.png",
-      "cran_version": "1.3.1",
-      "version": "1.3.1",
+      "cran_version": "1.5.8",
+      "version": "1.5.8",
       "authors": [
         "Mohammed Saqr",
         "Santtu Tikka",
@@ -92,7 +92,7 @@
         "bootstrap"
       ],
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "tna::atna",
@@ -103,7 +103,7 @@
       "links": {
         "article": "https://pak.dynasite.org/tna/articles/atna.html"
       },
-      "date": "2026-10-29",
+      "date": "2026-11-01",
       "owner": "sonsoleslp",
       "tags": [
         "tna",
@@ -115,7 +115,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "tna::communities_and_cliques",
@@ -126,7 +126,7 @@
       "links": {
         "article": "https://pak.dynasite.org/tna/articles/communities_and_cliques.html"
       },
-      "date": "2026-10-29",
+      "date": "2026-11-01",
       "owner": "sonsoleslp",
       "tags": [
         "tna",
@@ -138,7 +138,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "tna::complete_tutorial",
@@ -149,7 +149,7 @@
       "links": {
         "article": "https://pak.dynasite.org/tna/articles/complete_tutorial.html"
       },
-      "date": "2026-10-29",
+      "date": "2026-11-01",
       "owner": "sonsoleslp",
       "tags": [
         "tna",
@@ -161,7 +161,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "tna::ftna",
@@ -172,7 +172,7 @@
       "links": {
         "article": "https://pak.dynasite.org/tna/articles/ftna.html"
       },
-      "date": "2026-10-29",
+      "date": "2026-11-01",
       "owner": "sonsoleslp",
       "tags": [
         "tna",
@@ -184,7 +184,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "tna::grouped_sequences",
@@ -195,6 +195,29 @@
       "links": {
         "article": "https://pak.dynasite.org/tna/articles/grouped_sequences.html"
       },
+      "date": "2026-11-01",
+      "owner": "sonsoleslp",
+      "tags": [
+        "tna",
+        "article",
+        "network"
+      ],
+      "packages": [
+        "tna"
+      ],
+      "kind": "article",
+      "status": "VERIFIED",
+      "last_checked": "2026-11-17"
+    },
+    {
+      "id": "tna::model-validation",
+      "type": "vignette",
+      "title": "Validating a transition network",
+      "blurb": "Article on the tna documentation site.",
+      "url": "https://pak.dynasite.org/tna/articles/model-validation.html",
+      "links": {
+        "article": "https://pak.dynasite.org/tna/articles/model-validation.html"
+      },
       "date": "2026-10-29",
       "owner": "sonsoleslp",
       "tags": [
@@ -207,7 +230,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "tna::new-docs",
@@ -218,7 +241,7 @@
       "links": {
         "article": "https://pak.dynasite.org/tna/articles/new-docs.html"
       },
-      "date": "2026-10-29",
+      "date": "2026-11-01",
       "owner": "sonsoleslp",
       "tags": [
         "tna",
@@ -230,7 +253,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "tna::prepare_data",
@@ -241,7 +264,7 @@
       "links": {
         "article": "https://pak.dynasite.org/tna/articles/prepare_data.html"
       },
-      "date": "2026-10-29",
+      "date": "2026-11-01",
       "owner": "sonsoleslp",
       "tags": [
         "tna",
@@ -253,7 +276,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "tna::tna",
@@ -264,7 +287,7 @@
       "links": {
         "article": "https://pak.dynasite.org/tna/articles/tna.html"
       },
-      "date": "2026-10-29",
+      "date": "2026-11-01",
       "owner": "sonsoleslp",
       "tags": [
         "tna",
@@ -276,13 +299,13 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "cograph",
       "type": "package",
       "title": "cograph — Analysis and Visualization of Complex Networks",
-      "blurb": "Provides tools for the analysis, visualization, and manipulation of dynamical, social and complex networks. The package supports multiple network formats and offers flexible tools for heterogeneous, multi-layer, and hierarchical network analysis with simple syntax and extensive toolset.",
+      "blurb": "Provides tools for the analysis, visualization, and manipulation of dynamical, social and complex networks. The package supports multiple network formats and offers flexible tools for heterogeneous, multilayer, and hierarchical network analysis with a simple syntax. It computes node centrality measures, network-level statistics, community detection, motif and robustness analyses, and returns the results as tidy data frames.",
       "url": "https://pak.dynasite.org/cograph/",
       "links": {
         "cran": "https://CRAN.R-project.org/package=cograph",
@@ -293,7 +316,7 @@
       },
       "logo": "https://sonsoles.me/cograph/logo.png",
       "cran_version": "2.7.2",
-      "version": "2.7.11",
+      "version": "2.7.13",
       "authors": [
         "Mohammed Saqr",
         "Sonsoles López-Pernas"
@@ -306,7 +329,7 @@
         "multilayer"
       ],
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "cograph::introduction",
@@ -317,7 +340,7 @@
       "links": {
         "article": "https://pak.dynasite.org/cograph/articles/introduction.html"
       },
-      "date": "2026-10-18",
+      "date": "2026-11-01",
       "owner": "sonsoleslp",
       "tags": [
         "cograph",
@@ -329,7 +352,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "cograph::centrality-catalogue",
@@ -340,7 +363,7 @@
       "links": {
         "article": "https://pak.dynasite.org/cograph/articles/centrality-catalogue.html"
       },
-      "date": "2026-09-29",
+      "date": "2026-11-01",
       "owner": "sonsoleslp",
       "tags": [
         "cograph",
@@ -352,7 +375,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "cograph::centrality-zoo-lookup",
@@ -375,7 +398,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "cograph::why-cograph",
@@ -398,7 +421,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "cograph::plotting-tna-models",
@@ -421,7 +444,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "cograph::mcml-examples",
@@ -444,7 +467,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "cograph::qgraph-to-splot",
@@ -467,7 +490,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "cograph::bootstrap-forest",
@@ -490,7 +513,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "cograph::cograph-tutorial-plotting",
@@ -513,7 +536,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "cograph::cograph-tutorial-mcml",
@@ -536,7 +559,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "cograph::cograph-tutorial-communities",
@@ -559,7 +582,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "cograph::cograph-tutorial-nestimate",
@@ -582,7 +605,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "cograph::cograph-tutorial-simplicial",
@@ -605,7 +628,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "htna",
@@ -622,7 +645,7 @@
       },
       "logo": "https://sonsoles.me/htna/logo.png",
       "cran_version": "0.3.1",
-      "version": "0.3.1",
+      "version": "0.3.4",
       "authors": [
         "Sonsoles López-Pernas",
         "Kamila Misiejuk",
@@ -636,7 +659,7 @@
         "human-AI"
       ],
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "htna::htna",
@@ -647,7 +670,7 @@
       "links": {
         "article": "https://pak.dynasite.org/htna/articles/htna.html"
       },
-      "date": "2026-06-25",
+      "date": "2026-11-01",
       "owner": "sonsoleslp",
       "tags": [
         "htna",
@@ -659,7 +682,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "htna::input-formats",
@@ -670,7 +693,7 @@
       "links": {
         "article": "https://pak.dynasite.org/htna/articles/input-formats.html"
       },
-      "date": "2026-07-20",
+      "date": "2026-11-01",
       "owner": "sonsoleslp",
       "tags": [
         "htna",
@@ -682,7 +705,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "htna::grouped",
@@ -693,7 +716,7 @@
       "links": {
         "article": "https://pak.dynasite.org/htna/articles/grouped.html"
       },
-      "date": "2026-06-25",
+      "date": "2026-11-01",
       "owner": "sonsoleslp",
       "tags": [
         "htna",
@@ -705,7 +728,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "htna::frequencies-and-mosaic",
@@ -716,7 +739,7 @@
       "links": {
         "article": "https://pak.dynasite.org/htna/articles/frequencies-and-mosaic.html"
       },
-      "date": "2026-06-03",
+      "date": "2026-11-01",
       "owner": "sonsoleslp",
       "tags": [
         "htna",
@@ -728,7 +751,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "htna::sequence-plots",
@@ -751,7 +774,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "htna::sequence-comparison",
@@ -762,7 +785,7 @@
       "links": {
         "article": "https://pak.dynasite.org/htna/articles/sequence-comparison.html"
       },
-      "date": "2026-06-25",
+      "date": "2026-11-01",
       "owner": "sonsoleslp",
       "tags": [
         "htna",
@@ -774,7 +797,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "htna::multigroup",
@@ -785,7 +808,7 @@
       "links": {
         "article": "https://pak.dynasite.org/htna/articles/multigroup.html"
       },
-      "date": "2026-06-03",
+      "date": "2026-11-01",
       "owner": "sonsoleslp",
       "tags": [
         "htna",
@@ -797,7 +820,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "htna::clustering",
@@ -820,7 +843,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "htna::markov-order",
@@ -831,7 +854,7 @@
       "links": {
         "article": "https://pak.dynasite.org/htna/articles/markov-order.html"
       },
-      "date": "2026-06-25",
+      "date": "2026-11-01",
       "owner": "sonsoleslp",
       "tags": [
         "htna",
@@ -843,7 +866,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "htna::model-assessment",
@@ -854,7 +877,7 @@
       "links": {
         "article": "https://pak.dynasite.org/htna/articles/model-assessment.html"
       },
-      "date": "2026-06-25",
+      "date": "2026-11-01",
       "owner": "sonsoleslp",
       "tags": [
         "htna",
@@ -866,13 +889,13 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "Nestimate",
       "type": "package",
       "title": "Nestimate — Dynamic, Probabilistic, and Higher-Order Network Analysis",
-      "blurb": "Estimate, compare, and analyze dynamic and psychological networks using a unified interface. Provides transition network analysis estimation (transition, frequency, co-occurrence, attention-weighted) Saqr et al. (2025), psychological network methods (correlation, partial correlation, 'graphical lasso', 'Ising') Saqr, Beck, and Lopez-Pernas (2024), and higher-order network methods including higher-order networks, higher-order network embedding, hyper-path anomaly, and multi-order generative model. Supports bootstrap inference, permutation testing, split-half reliability, centrality stability analysis, mixed Markov models, multi-cluster multi-layer networks and clustering.",
+      "blurb": "Estimate, compare, and analyze dynamic and psychological networks using a unified interface. Provides transition network analysis estimation (transition, frequency, co-occurrence, attention-weighted) Saqr et al. (2025), psychological network methods (correlation, partial correlation, graphical lasso, Ising model) Saqr, Beck, and Lopez-Pernas (2024), and higher-order network methods including higher-order networks, higher-order network embedding, hyper-path anomaly, and multi-order generative model. Supports bootstrap inference, permutation testing, split-half reliability, centrality stability analysis, mixed Markov models, multi-cluster multi-layer networks and clustering.",
       "url": "https://pak.dynasite.org/Nestimate/",
       "links": {
         "cran": "https://CRAN.R-project.org/package=Nestimate",
@@ -883,7 +906,7 @@
       },
       "logo": "https://raw.githubusercontent.com/mohsaqr/Nestimate/main/man/figures/logo.png",
       "cran_version": "0.9.24",
-      "version": "1.0.0",
+      "version": "1.0.19",
       "authors": [
         "Mohammed Saqr",
         "Sonsoles López-Pernas",
@@ -898,7 +921,7 @@
         "TNA"
       ],
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "Nestimate::transition-entropy",
@@ -909,7 +932,7 @@
       "links": {
         "article": "https://pak.dynasite.org/Nestimate/articles/transition-entropy.html"
       },
-      "date": "2026-08-21",
+      "date": "2026-11-01",
       "owner": "mohsaqr",
       "tags": [
         "Nestimate",
@@ -921,7 +944,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "Nestimate::transition-networks",
@@ -932,7 +955,7 @@
       "links": {
         "article": "https://pak.dynasite.org/Nestimate/articles/transition-networks.html"
       },
-      "date": "2026-05-22",
+      "date": "2026-11-08",
       "owner": "mohsaqr",
       "tags": [
         "Nestimate",
@@ -944,7 +967,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "Nestimate::sequence-comparison",
@@ -955,7 +978,7 @@
       "links": {
         "article": "https://pak.dynasite.org/Nestimate/articles/sequence-comparison.html"
       },
-      "date": "2026-05-20",
+      "date": "2026-11-01",
       "owner": "mohsaqr",
       "tags": [
         "Nestimate",
@@ -967,7 +990,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "Nestimate::sequence-plots",
@@ -978,7 +1001,7 @@
       "links": {
         "article": "https://pak.dynasite.org/Nestimate/articles/sequence-plots.html"
       },
-      "date": "2026-05-20",
+      "date": "2026-11-01",
       "owner": "mohsaqr",
       "tags": [
         "Nestimate",
@@ -990,7 +1013,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "Nestimate::clustering",
@@ -1001,7 +1024,7 @@
       "links": {
         "article": "https://pak.dynasite.org/Nestimate/articles/clustering.html"
       },
-      "date": "2026-07-21",
+      "date": "2026-11-01",
       "owner": "mohsaqr",
       "tags": [
         "Nestimate",
@@ -1013,7 +1036,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "Nestimate::markov-stability",
@@ -1024,7 +1047,7 @@
       "links": {
         "article": "https://pak.dynasite.org/Nestimate/articles/markov-stability.html"
       },
-      "date": "2026-05-20",
+      "date": "2026-11-01",
       "owner": "mohsaqr",
       "tags": [
         "Nestimate",
@@ -1036,7 +1059,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "Nestimate::cograph-tutorial-nestimate",
@@ -1059,7 +1082,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "Nestimate::cograph-tutorial-simplicial",
@@ -1070,7 +1093,7 @@
       "links": {
         "article": "https://pak.dynasite.org/Nestimate/articles/cograph-tutorial-simplicial.html"
       },
-      "date": "2026-06-17",
+      "date": "2026-11-01",
       "owner": "mohsaqr",
       "tags": [
         "Nestimate",
@@ -1082,7 +1105,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "Nestimate::tutorial_model_assessment",
@@ -1093,7 +1116,7 @@
       "links": {
         "article": "https://pak.dynasite.org/Nestimate/articles/tutorial_model_assessment.html"
       },
-      "date": "2026-06-17",
+      "date": "2026-11-01",
       "owner": "mohsaqr",
       "tags": [
         "Nestimate",
@@ -1105,7 +1128,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "Nestimate::permutation-nested-data",
@@ -1116,7 +1139,7 @@
       "links": {
         "article": "https://pak.dynasite.org/Nestimate/articles/permutation-nested-data.html"
       },
-      "date": "2026-10-03",
+      "date": "2026-11-16",
       "owner": "mohsaqr",
       "tags": [
         "Nestimate",
@@ -1128,7 +1151,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "Nestimate::compare-networks",
@@ -1151,13 +1174,36 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
+    },
+    {
+      "id": "Nestimate::stability-landscapes",
+      "type": "vignette",
+      "title": "Stability landscapes of engagement (experimental)",
+      "blurb": "Article on the Nestimate documentation site.",
+      "url": "https://pak.dynasite.org/Nestimate/articles/stability-landscapes.html",
+      "links": {
+        "article": "https://pak.dynasite.org/Nestimate/articles/stability-landscapes.html"
+      },
+      "date": "2026-10-30",
+      "owner": "mohsaqr",
+      "tags": [
+        "Nestimate",
+        "article",
+        "network"
+      ],
+      "packages": [
+        "Nestimate"
+      ],
+      "kind": "article",
+      "status": "VERIFIED",
+      "last_checked": "2026-11-17"
     },
     {
       "id": "snakeplot",
       "type": "package",
       "title": "snakeplot — Serpentine Plots for Long Timeline, Sequential and Survey Data",
-      "blurb": "Visualize long timelines, extended sequences and temporally chained survey responses and experience sampling data using intuitive serpentine (snake) plots. Supports distribution bars, tick-mark plots, inter-item correlation arcs, faceted multi-construct panels, and daily time-of-day positioning for ecological momentary assessment data.",
+      "blurb": "Visualize long timelines, extended sequences and temporally chained survey responses and experience sampling data using intuitive serpentine (snake) plots. Supports distribution bars, tick-mark plots, inter-item correlation arcs, faceted multi-construct panels, and daily time-of-day positioning for ecological momentary assessment data. Further plot types fold categorical state sequences, career timelines and daily activity logs into the same serpentine layout. All plots are drawn with base 'R' graphics.",
       "url": "https://pak.dynasite.org/Snakeplot/",
       "links": {
         "cran": "https://CRAN.R-project.org/package=snakeplot",
@@ -1167,7 +1213,7 @@
         "articles": "https://pak.dynasite.org/Snakeplot/articles/"
       },
       "cran_version": "0.3.0",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "authors": [
         "Mohammed Saqr",
         "Sonsoles Lopez-Pernas"
@@ -1181,7 +1227,7 @@
         "serpentine"
       ],
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "snakeplot::survey-snake-plots",
@@ -1192,7 +1238,7 @@
       "links": {
         "article": "https://pak.dynasite.org/Snakeplot/articles/survey-snake-plots.html"
       },
-      "date": "2026-03-10",
+      "date": "2026-11-01",
       "owner": "mohsaqr",
       "tags": [
         "snakeplot",
@@ -1204,13 +1250,13 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "cooccure",
       "type": "package",
       "title": "cooccure — Co-Occurrence Network Construction and Manipulation",
-      "blurb": "Constructs co-occurrence networks from several types of input data, such as delimited fields, long/bipartite tables, binary matrices, or wide sequences. Returns tidy edge data frames and supports optional scaling, splitting into several networks, thresholding, and subsetting. Provides eight similarity measures, including Jaccard, cosine, and association strength. Supports export to several network and file formats. Network construction and analysis methods follow Saqr, Lopez-Pernas, Conde, and Hernandez-Garcia (2024, ).",
+      "blurb": "Constructs co-occurrence networks from several types of input data, such as delimited fields, long/bipartite tables, binary matrices, or wide sequences. Returns tidy edge data frames and supports optional scaling, splitting into several networks, thresholding, and subsetting. Provides eight similarity measures, including Jaccard, cosine, and association strength. Supports export to several network and file formats. Network construction and analysis methods follow Saqr, Lopez-Pernas, Conde, and Hernandez-Garcia (2024).",
       "url": "https://pak.dynasite.org/cooccure/",
       "links": {
         "cran": "https://CRAN.R-project.org/package=cooccure",
@@ -1221,7 +1267,7 @@
       },
       "logo": "https://pak.dynasite.org/cooccure/logo.png",
       "cran_version": "0.4.0",
-      "version": "0.4.1",
+      "version": "0.4.3",
       "authors": [
         "Mohammed Saqr",
         "Sonsoles López-Pernas",
@@ -1235,7 +1281,7 @@
         "jaccard"
       ],
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "cooccure::imdb-tutorial",
@@ -1246,7 +1292,7 @@
       "links": {
         "article": "https://pak.dynasite.org/cooccure/articles/imdb-tutorial.html"
       },
-      "date": "2026-07-22",
+      "date": "2026-11-01",
       "owner": "mohsaqr",
       "tags": [
         "cooccure",
@@ -1258,7 +1304,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "bibnets",
@@ -1288,7 +1334,7 @@
         "citation"
       ],
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "bibnets::bibnets",
@@ -1299,7 +1345,7 @@
       "links": {
         "article": "https://pak.dynasite.org/bibnets-pkg/articles/bibnets.html"
       },
-      "date": "2026-06-18",
+      "date": "2026-11-01",
       "owner": "mohsaqr",
       "tags": [
         "bibnets",
@@ -1311,7 +1357,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "bibnets::reading-data",
@@ -1322,7 +1368,7 @@
       "links": {
         "article": "https://pak.dynasite.org/bibnets-pkg/articles/reading-data.html"
       },
-      "date": "2026-06-18",
+      "date": "2026-11-01",
       "owner": "mohsaqr",
       "tags": [
         "bibnets",
@@ -1334,7 +1380,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "bibnets::attention",
@@ -1345,7 +1391,7 @@
       "links": {
         "article": "https://pak.dynasite.org/bibnets-pkg/articles/attention.html"
       },
-      "date": "2026-06-18",
+      "date": "2026-11-01",
       "owner": "mohsaqr",
       "tags": [
         "bibnets",
@@ -1357,7 +1403,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "bibnets::parsing-author-names",
@@ -1368,7 +1414,7 @@
       "links": {
         "article": "https://pak.dynasite.org/bibnets-pkg/articles/parsing-author-names.html"
       },
-      "date": "2026-05-16",
+      "date": "2026-11-01",
       "owner": "mohsaqr",
       "tags": [
         "bibnets",
@@ -1380,13 +1426,13 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "transitiontrees",
       "type": "package",
-      "title": "transitiontrees — Pathway Trees and Predictive Pathway Discovery in Sequence Data",
-      "blurb": "Discovers, ranks, and interprets predictive pathways in categorical sequence data. Fits a variable-depth pathway tree and exposes a pathway-centric application programming interface: most common pathways, most predictively divergent pathways, sharpest pathways, modal-flip diagnostics, and next-state predictions. Multiple pruning criteria (likelihood-ratio G-squared, Kullback-Leibler divergence, and the Akaike and Bayesian information criteria), smoothing for unseen contexts, and sequence sampling are supported. The fit and predictive surface are validated to machine precision against an independent external reference implementation of the model.",
+      "title": "transitiontrees — Transition Trajectories and Dynamics of Variable-Length Pathways or Sequences",
+      "blurb": "Analyzes transition trajectories in event, sequence, and ordered data, focusing on how states follow one another, how far processes unfold, and where pathways branch or converge. Trajectories are modeled using variable-order prediction suffix trees, implemented in both frequency-based and prediction-based forms. The framework includes multiple pruning, validation, and smoothing techniques to ensure model robustness. Visualization options include transition trees, radial sunburst diagrams, transition heatmaps, and forward trajectory trees.",
       "url": "https://pak.dynasite.org/transitiontrees/",
       "links": {
         "cran": "https://CRAN.R-project.org/package=transitiontrees",
@@ -1396,9 +1442,10 @@
         "articles": "https://pak.dynasite.org/transitiontrees/articles/"
       },
       "cran_version": "0.1.2",
-      "version": "0.1.2",
+      "version": "0.1.4",
       "authors": [
-        "Mohammed Saqr"
+        "Mohammed Saqr",
+        "Sonsoles López-Pernas"
       ],
       "owner": "mohsaqr",
       "tags": [
@@ -1408,7 +1455,7 @@
         "trajectory"
       ],
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "transitiontrees::advanced-analysis",
@@ -1419,7 +1466,7 @@
       "links": {
         "article": "https://pak.dynasite.org/transitiontrees/articles/advanced-analysis.html"
       },
-      "date": "2026-06-08",
+      "date": "2026-11-01",
       "owner": "mohsaqr",
       "tags": [
         "transitiontrees",
@@ -1431,7 +1478,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "transitiontrees::analysis-case",
@@ -1442,7 +1489,7 @@
       "links": {
         "article": "https://pak.dynasite.org/transitiontrees/articles/analysis-case.html"
       },
-      "date": "2026-06-08",
+      "date": "2026-11-01",
       "owner": "mohsaqr",
       "tags": [
         "transitiontrees",
@@ -1454,7 +1501,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "transitiontrees::ecosystem-compatibility",
@@ -1465,7 +1512,7 @@
       "links": {
         "article": "https://pak.dynasite.org/transitiontrees/articles/ecosystem-compatibility.html"
       },
-      "date": "2026-06-08",
+      "date": "2026-11-01",
       "owner": "mohsaqr",
       "tags": [
         "transitiontrees",
@@ -1477,7 +1524,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "transitiontrees::getting-started",
@@ -1488,7 +1535,7 @@
       "links": {
         "article": "https://pak.dynasite.org/transitiontrees/articles/getting-started.html"
       },
-      "date": "2026-06-08",
+      "date": "2026-11-01",
       "owner": "mohsaqr",
       "tags": [
         "transitiontrees",
@@ -1500,7 +1547,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "transitiontrees::visualization",
@@ -1511,7 +1558,7 @@
       "links": {
         "article": "https://pak.dynasite.org/transitiontrees/articles/visualization.html"
       },
-      "date": "2026-06-08",
+      "date": "2026-11-01",
       "owner": "mohsaqr",
       "tags": [
         "transitiontrees",
@@ -1523,7 +1570,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "codyna",
@@ -1554,7 +1601,7 @@
         "time-series"
       ],
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "codyna::codyna",
@@ -1565,7 +1612,7 @@
       "links": {
         "article": "https://pak.dynasite.org/codyna/articles/codyna.html"
       },
-      "date": "2026-02-23",
+      "date": "2026-11-01",
       "owner": "santikka",
       "tags": [
         "codyna",
@@ -1577,7 +1624,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "lagdynamics",
@@ -1593,7 +1640,7 @@
         "articles": "https://pak.dynasite.org/lagdynamics/articles/"
       },
       "cran_version": "0.32",
-      "version": "0.32",
+      "version": "0.33",
       "authors": [
         "Mohammed Saqr",
         "Sonsoles López-Pernas"
@@ -1606,7 +1653,7 @@
         "tidy"
       ],
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "lagdynamics::intro",
@@ -1617,7 +1664,7 @@
       "links": {
         "article": "https://pak.dynasite.org/lagdynamics/articles/intro.html"
       },
-      "date": "2026-07-11",
+      "date": "2026-11-01",
       "owner": "mohsaqr",
       "tags": [
         "lagdynamics",
@@ -1629,7 +1676,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "lagdynamics::lagdynamics",
@@ -1640,7 +1687,7 @@
       "links": {
         "article": "https://pak.dynasite.org/lagdynamics/articles/lagdynamics.html"
       },
-      "date": "2026-07-11",
+      "date": "2026-11-01",
       "owner": "mohsaqr",
       "tags": [
         "lagdynamics",
@@ -1652,7 +1699,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "lagdynamics::interop",
@@ -1663,7 +1710,7 @@
       "links": {
         "article": "https://pak.dynasite.org/lagdynamics/articles/interop.html"
       },
-      "date": "2026-07-11",
+      "date": "2026-11-01",
       "owner": "mohsaqr",
       "tags": [
         "lagdynamics",
@@ -1675,7 +1722,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "lagdynamics::workflow",
@@ -1686,7 +1733,7 @@
       "links": {
         "article": "https://pak.dynasite.org/lagdynamics/articles/workflow.html"
       },
-      "date": "2026-07-11",
+      "date": "2026-11-01",
       "owner": "mohsaqr",
       "tags": [
         "lagdynamics",
@@ -1698,7 +1745,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "lagdynamics::lag-transition-networks",
@@ -1709,7 +1756,7 @@
       "links": {
         "article": "https://pak.dynasite.org/lagdynamics/articles/lag-transition-networks.html"
       },
-      "date": "2026-07-11",
+      "date": "2026-11-01",
       "owner": "mohsaqr",
       "tags": [
         "lagdynamics",
@@ -1721,7 +1768,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "lagdynamics::confirmatory",
@@ -1732,7 +1779,7 @@
       "links": {
         "article": "https://pak.dynasite.org/lagdynamics/articles/confirmatory.html"
       },
-      "date": "2026-07-11",
+      "date": "2026-11-01",
       "owner": "mohsaqr",
       "tags": [
         "lagdynamics",
@@ -1744,7 +1791,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "lagdynamics::plotting",
@@ -1755,7 +1802,7 @@
       "links": {
         "article": "https://pak.dynasite.org/lagdynamics/articles/plotting.html"
       },
-      "date": "2026-07-11",
+      "date": "2026-11-01",
       "owner": "mohsaqr",
       "tags": [
         "lagdynamics",
@@ -1767,7 +1814,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "litReview",
@@ -1798,7 +1845,7 @@
         "shiny"
       ],
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "litReview::litReview",
@@ -1821,7 +1868,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "litReview::bar",
@@ -1844,7 +1891,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "litReview::stacked-bar",
@@ -1867,7 +1914,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "litReview::histogram",
@@ -1890,7 +1937,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "litReview::waffle",
@@ -1913,7 +1960,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "litReview::pie",
@@ -1936,7 +1983,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "litReview::overlap",
@@ -1959,7 +2006,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "litReview::upset",
@@ -1982,7 +2029,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "litReview::trend",
@@ -2005,7 +2052,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "litReview::map",
@@ -2028,7 +2075,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "litReview::alluvial",
@@ -2051,7 +2098,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "litReview::treemap",
@@ -2074,7 +2121,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "litReview::matrix",
@@ -2097,7 +2144,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "litReview::tree",
@@ -2120,7 +2167,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "litReview::table",
@@ -2143,13 +2190,13 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "idiographic",
       "type": "package",
       "title": "idiographic — Person-Specific Statistics and Heterogeneous Dynamic Networks",
-      "blurb": "Person-specific and within-person statistical modelling for intensive longitudinal and panel data. Provides descriptive statistics, linear and generalized linear models, machine learning, within-between decomposition, coefficient pooling and shrinkage, subgroup discovery, treatment effects, heterogeneity analysis, and honest temporal validation. Dynamic-network estimators include ordinary and graphical vector autoregression, multilevel and Bayesian vector autoregression, unified Structural Equation Modeling, and Group Iterative Multiple Model Estimation. Core estimators use native clean-room implementations and are validated against authoritative literature. Methods are described in and.",
+      "blurb": "Person-specific and within-person statistical modelling for intensive longitudinal and panel data. Provides descriptive statistics, linear and generalized linear models, machine learning, within-between decomposition, coefficient pooling and shrinkage, subgroup discovery, treatment effects, heterogeneity analysis, and honest temporal validation. Dynamic-network estimators include ordinary and graphical vector autoregression, multilevel and Bayesian vector autoregression, unified Structural Equation Modeling, and Group Iterative Multiple Model Estimation. Core estimators use native clean-room implementations and are validated against authoritative literature. Methods are described in Saqr et al. (2025) and Epskamp et al. (2018).",
       "url": "https://pak.dynasite.org/idiographic/",
       "links": {
         "cran": "https://CRAN.R-project.org/package=idiographic",
@@ -2159,7 +2206,7 @@
         "articles": "https://pak.dynasite.org/idiographic/articles/"
       },
       "cran_version": "0.3.4",
-      "version": "0.4.0.9005",
+      "version": "0.4.0.9006",
       "authors": [
         "Mohammed Saqr",
         "Sonsoles López-Pernas"
@@ -2174,7 +2221,7 @@
         "time-series"
       ],
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "idiographic::bayesian-var-dsem",
@@ -2197,7 +2244,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "idiographic::clean-room-methods",
@@ -2220,7 +2267,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "idiographic::describing-persons",
@@ -2243,7 +2290,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "idiographic::gimme",
@@ -2254,7 +2301,7 @@
       "links": {
         "article": "https://pak.dynasite.org/idiographic/articles/gimme.html"
       },
-      "date": "2026-08-23",
+      "date": "2026-11-01",
       "owner": "mohsaqr",
       "tags": [
         "idiographic",
@@ -2266,7 +2313,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "idiographic::graphical-var",
@@ -2289,7 +2336,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "idiographic::idiographic",
@@ -2312,7 +2359,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "idiographic::mlvar",
@@ -2335,7 +2382,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "idiographic::ordinary-var",
@@ -2358,7 +2405,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "idiographic::pooling-shrinkage",
@@ -2369,7 +2416,7 @@
       "links": {
         "article": "https://pak.dynasite.org/idiographic/articles/pooling-shrinkage.html"
       },
-      "date": "2026-10-16",
+      "date": "2026-11-01",
       "owner": "mohsaqr",
       "tags": [
         "idiographic",
@@ -2381,7 +2428,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "idiographic::prediction",
@@ -2404,7 +2451,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "idiographic::preprocess-panel",
@@ -2427,7 +2474,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "idiographic::preprocessing",
@@ -2438,7 +2485,7 @@
       "links": {
         "article": "https://pak.dynasite.org/idiographic/articles/preprocessing.html"
       },
-      "date": "2026-07-22",
+      "date": "2026-11-01",
       "owner": "mohsaqr",
       "tags": [
         "idiographic",
@@ -2450,7 +2497,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "idiographic::regression-models",
@@ -2473,7 +2520,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "idiographic::rolling-networks",
@@ -2484,7 +2531,7 @@
       "links": {
         "article": "https://pak.dynasite.org/idiographic/articles/rolling-networks.html"
       },
-      "date": "2026-08-23",
+      "date": "2026-11-01",
       "owner": "mohsaqr",
       "tags": [
         "idiographic",
@@ -2496,7 +2543,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "idiographic::statistical-workflows",
@@ -2507,7 +2554,7 @@
       "links": {
         "article": "https://pak.dynasite.org/idiographic/articles/statistical-workflows.html"
       },
-      "date": "2026-10-16",
+      "date": "2026-11-01",
       "owner": "mohsaqr",
       "tags": [
         "idiographic",
@@ -2519,7 +2566,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "idiographic::subgroups-effects",
@@ -2542,7 +2589,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "idiographic::unified-workflow",
@@ -2553,7 +2600,7 @@
       "links": {
         "article": "https://pak.dynasite.org/idiographic/articles/unified-workflow.html"
       },
-      "date": "2026-09-02",
+      "date": "2026-11-01",
       "owner": "mohsaqr",
       "tags": [
         "idiographic",
@@ -2565,7 +2612,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "idiographic::usem",
@@ -2588,13 +2635,13 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "psychnets",
       "type": "package",
       "title": "psychnets — Tidy Clean-Room Psychological Network Modeling",
-      "blurb": "Provides clean-room implementations for estimating psychometric network models, including correlation and partial-correlation networks, Gaussian graphical models with extended Bayesian information criterion (EBIC) regularization, nonparanormal and stepwise selection variants, information-filtering networks (the triangulated maximally filtered graph and the local-global inverse covariance), relative-importance networks, and Ising and mixed graphical models. All methods are implemented from first principles in base R without compiled dependencies and return consistent, tidy outputs. Functions are designed to be transparent and report optimization diagnostics where applicable. For Gaussian graphical models, the graphical lasso stationarity (Karush-Kuhn-Tucker) residual quantifies the deviation of the estimated solution from the optimum of the corresponding convex optimization problem.",
+      "blurb": "Provides clean-room implementations for estimating psychometric network models, including correlation and partial-correlation networks, Gaussian graphical models with extended Bayesian information criterion (EBIC) regularization, nonparanormal and stepwise selection variants, information-filtering networks (the triangulated maximally filtered graph and the local-global inverse covariance), relative-importance networks, Ising and mixed graphical models, and the panel graphical vector-autoregressive model (Epskamp, Borsboom and Fried (2018); Saqr, Beck and Lopez-Pernas (2024); Epskamp (2020) ). All methods are implemented from first principles in base R without compiled dependencies and return consistent, tidy outputs. Functions are designed to be transparent and report optimization diagnostics where applicable. For Gaussian graphical models, the graphical lasso stationarity (Karush-Kuhn-Tucker) residual quantifies the deviation of the estimated solution from the optimum of the corresponding convex optimization problem.",
       "url": "https://pak.dynasite.org/psychnets/",
       "links": {
         "cran": "https://CRAN.R-project.org/package=psychnets",
@@ -2604,7 +2651,7 @@
         "articles": "https://pak.dynasite.org/psychnets/articles/"
       },
       "cran_version": "0.5.2",
-      "version": "0.6.1",
+      "version": "0.7.2",
       "authors": [
         "Mohammed Saqr",
         "Sonsoles López-Pernas"
@@ -2618,7 +2665,7 @@
         "base-r"
       ],
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "psychnets::gaussian-graphical-models",
@@ -2629,7 +2676,7 @@
       "links": {
         "article": "https://pak.dynasite.org/psychnets/articles/gaussian-graphical-models.html"
       },
-      "date": "2026-07-12",
+      "date": "2026-11-01",
       "owner": "mohsaqr",
       "tags": [
         "psychnets",
@@ -2641,7 +2688,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "psychnets::ggm-model-selection",
@@ -2652,7 +2699,7 @@
       "links": {
         "article": "https://pak.dynasite.org/psychnets/articles/ggm-model-selection.html"
       },
-      "date": "2026-07-12",
+      "date": "2026-11-01",
       "owner": "mohsaqr",
       "tags": [
         "psychnets",
@@ -2664,7 +2711,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "psychnets::group-networks-from-event-data",
@@ -2675,7 +2722,7 @@
       "links": {
         "article": "https://pak.dynasite.org/psychnets/articles/group-networks-from-event-data.html"
       },
-      "date": "2026-07-12",
+      "date": "2026-11-01",
       "owner": "mohsaqr",
       "tags": [
         "psychnets",
@@ -2687,7 +2734,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "psychnets::information-filtering-networks",
@@ -2698,7 +2745,7 @@
       "links": {
         "article": "https://pak.dynasite.org/psychnets/articles/information-filtering-networks.html"
       },
-      "date": "2026-07-12",
+      "date": "2026-11-01",
       "owner": "mohsaqr",
       "tags": [
         "psychnets",
@@ -2710,7 +2757,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "psychnets::ising-networks",
@@ -2721,7 +2768,7 @@
       "links": {
         "article": "https://pak.dynasite.org/psychnets/articles/ising-networks.html"
       },
-      "date": "2026-07-12",
+      "date": "2026-11-01",
       "owner": "mohsaqr",
       "tags": [
         "psychnets",
@@ -2733,7 +2780,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "psychnets::mixed-graphical-models",
@@ -2744,7 +2791,7 @@
       "links": {
         "article": "https://pak.dynasite.org/psychnets/articles/mixed-graphical-models.html"
       },
-      "date": "2026-07-12",
+      "date": "2026-11-01",
       "owner": "mohsaqr",
       "tags": [
         "psychnets",
@@ -2756,7 +2803,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "psychnets::network-reliability",
@@ -2767,7 +2814,7 @@
       "links": {
         "article": "https://pak.dynasite.org/psychnets/articles/network-reliability.html"
       },
-      "date": "2026-08-07",
+      "date": "2026-11-01",
       "owner": "mohsaqr",
       "tags": [
         "psychnets",
@@ -2779,7 +2826,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "psychnets::panel-graphical-var",
@@ -2790,7 +2837,7 @@
       "links": {
         "article": "https://pak.dynasite.org/psychnets/articles/panel-graphical-var.html"
       },
-      "date": "2026-10-25",
+      "date": "2026-11-01",
       "owner": "mohsaqr",
       "tags": [
         "psychnets",
@@ -2802,7 +2849,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "psychnets::relative-importance-networks",
@@ -2813,7 +2860,7 @@
       "links": {
         "article": "https://pak.dynasite.org/psychnets/articles/relative-importance-networks.html"
       },
-      "date": "2026-07-12",
+      "date": "2026-11-01",
       "owner": "mohsaqr",
       "tags": [
         "psychnets",
@@ -2825,7 +2872,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "psychnets::visualizing-networks",
@@ -2848,7 +2895,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "psychnets::visualizing-with-cograph",
@@ -2859,7 +2906,7 @@
       "links": {
         "article": "https://pak.dynasite.org/psychnets/articles/visualizing-with-cograph.html"
       },
-      "date": "2026-08-24",
+      "date": "2026-11-01",
       "owner": "mohsaqr",
       "tags": [
         "psychnets",
@@ -2871,7 +2918,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "tsn",
@@ -2885,7 +2932,7 @@
         "reference": "https://pak.dynasite.org/tsn/reference/",
         "articles": "https://pak.dynasite.org/tsn/articles/"
       },
-      "version": "1.4.1",
+      "version": "1.4.2",
       "authors": [
         "Mohammed Saqr",
         "Sonsoles López-Pernas",
@@ -2899,7 +2946,7 @@
         "kNN"
       ],
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "tsn::constructing-time-series-networks",
@@ -2922,7 +2969,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "tsn::plotting-time-series-networks",
@@ -2945,7 +2992,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "tsn::nestimate-workflow",
@@ -2968,7 +3015,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "tsn::group-models",
@@ -2991,7 +3038,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "tsn::nestimate-compatibility",
@@ -3014,7 +3061,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "VaSSTra",
@@ -3042,7 +3089,7 @@
         "lamethods"
       ],
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "VaSSTra::get-started",
@@ -3065,7 +3112,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "VaSSTra::vasstra-tutorial",
@@ -3088,7 +3135,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "VaSSTra::flow-plots",
@@ -3111,7 +3158,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "VaSSTra::plot-review",
@@ -3134,7 +3181,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "VaSSTra::clustering-algorithms",
@@ -3157,7 +3204,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "VaSSTra::standardization",
@@ -3180,7 +3227,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "sbert",
@@ -3196,7 +3243,7 @@
         "articles": "https://pak.dynasite.org/sbert/articles/"
       },
       "cran_version": "0.5.8",
-      "version": "0.5.8",
+      "version": "0.5.12",
       "authors": [
         "Mohammed Saqr",
         "Sonsoles López-Pernas"
@@ -3210,7 +3257,7 @@
         "onnx"
       ],
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "sbert::covid_topics",
@@ -3221,7 +3268,7 @@
       "links": {
         "article": "https://pak.dynasite.org/sbert/articles/covid_topics.html"
       },
-      "date": "2026-10-09",
+      "date": "2026-11-01",
       "owner": "sonsoleslp",
       "tags": [
         "sbert",
@@ -3233,18 +3280,18 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "sbert::math_vignette",
       "type": "vignette",
-      "title": "Semantic Topics in AI-Powered Mathematics Feedback",
+      "title": "Topic Modeling Short Feedback Messages",
       "blurb": "Article on the sbert documentation site.",
       "url": "https://pak.dynasite.org/sbert/articles/math_vignette.html",
       "links": {
         "article": "https://pak.dynasite.org/sbert/articles/math_vignette.html"
       },
-      "date": "2026-09-28",
+      "date": "2026-11-01",
       "owner": "sonsoleslp",
       "tags": [
         "sbert",
@@ -3256,7 +3303,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "sbert::parallel",
@@ -3267,7 +3314,7 @@
       "links": {
         "article": "https://pak.dynasite.org/sbert/articles/parallel.html"
       },
-      "date": "2026-09-05",
+      "date": "2026-11-01",
       "owner": "sonsoleslp",
       "tags": [
         "sbert",
@@ -3279,7 +3326,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "hypergraphs",
@@ -3293,7 +3340,7 @@
         "reference": "https://pak.dynasite.org/hypergraphs/reference/",
         "articles": "https://pak.dynasite.org/hypergraphs/articles/"
       },
-      "version": "0.7.10",
+      "version": "0.7.14",
       "authors": [
         "Mohammed Saqr"
       ],
@@ -3306,7 +3353,7 @@
         "text"
       ],
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "hypergraphs::hypergraphs",
@@ -3317,7 +3364,7 @@
       "links": {
         "article": "https://pak.dynasite.org/hypergraphs/articles/hypergraphs.html"
       },
-      "date": "2026-10-28",
+      "date": "2026-11-15",
       "owner": "mohsaqr",
       "tags": [
         "hypergraphs",
@@ -3329,7 +3376,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "hypergraphs::covid-topics",
@@ -3340,7 +3387,7 @@
       "links": {
         "article": "https://pak.dynasite.org/hypergraphs/articles/covid-topics.html"
       },
-      "date": "2026-10-18",
+      "date": "2026-11-15",
       "owner": "mohsaqr",
       "tags": [
         "hypergraphs",
@@ -3352,7 +3399,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "hypergraphs::topic-mixtures",
@@ -3363,7 +3410,7 @@
       "links": {
         "article": "https://pak.dynasite.org/hypergraphs/articles/topic-mixtures.html"
       },
-      "date": "2026-10-18",
+      "date": "2026-11-15",
       "owner": "mohsaqr",
       "tags": [
         "hypergraphs",
@@ -3375,7 +3422,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "hypergraphs::text-hypergraphs",
@@ -3386,7 +3433,7 @@
       "links": {
         "article": "https://pak.dynasite.org/hypergraphs/articles/text-hypergraphs.html"
       },
-      "date": "2026-10-18",
+      "date": "2026-11-15",
       "owner": "mohsaqr",
       "tags": [
         "hypergraphs",
@@ -3398,7 +3445,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "hypergraphs::text-constructions",
@@ -3409,7 +3456,7 @@
       "links": {
         "article": "https://pak.dynasite.org/hypergraphs/articles/text-constructions.html"
       },
-      "date": "2026-10-18",
+      "date": "2026-11-15",
       "owner": "mohsaqr",
       "tags": [
         "hypergraphs",
@@ -3421,7 +3468,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "hypergraphs::legal-hypergraphs",
@@ -3432,7 +3479,7 @@
       "links": {
         "article": "https://pak.dynasite.org/hypergraphs/articles/legal-hypergraphs.html"
       },
-      "date": "2026-10-18",
+      "date": "2026-11-15",
       "owner": "mohsaqr",
       "tags": [
         "hypergraphs",
@@ -3444,7 +3491,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "hypergraphs::argentina-tribunals",
@@ -3455,7 +3502,7 @@
       "links": {
         "article": "https://pak.dynasite.org/hypergraphs/articles/argentina-tribunals.html"
       },
-      "date": "2026-10-18",
+      "date": "2026-11-15",
       "owner": "mohsaqr",
       "tags": [
         "hypergraphs",
@@ -3467,7 +3514,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "hypergraphs::benchmarks",
@@ -3478,7 +3525,7 @@
       "links": {
         "article": "https://pak.dynasite.org/hypergraphs/articles/benchmarks.html"
       },
-      "date": "2026-10-18",
+      "date": "2026-11-15",
       "owner": "mohsaqr",
       "tags": [
         "hypergraphs",
@@ -3490,7 +3537,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "simulab",
@@ -3506,7 +3553,7 @@
         "articles": "https://pak.dynasite.org/simulab/articles/"
       },
       "cran_version": "0.4.10",
-      "version": "0.4.10",
+      "version": "0.4.11",
       "authors": [
         "Mohammed Saqr",
         "Sonsoles López-Pernas"
@@ -3520,7 +3567,7 @@
         "network"
       ],
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "simulab::getting-started",
@@ -3543,7 +3590,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "dynarules",
@@ -3569,7 +3616,7 @@
         "temporal"
       ],
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "Dynet",
@@ -3585,7 +3632,7 @@
         "articles": "https://pak.dynasite.org/Dynet/articles/"
       },
       "cran_version": "0.5.1",
-      "version": "0.7.3",
+      "version": "0.8.1",
       "authors": [
         "Mohammed Saqr"
       ],
@@ -3598,7 +3645,7 @@
         "base-r"
       ],
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "Dynet::dynet",
@@ -3621,7 +3668,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "Dynet::building-networks",
@@ -3644,7 +3691,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "Dynet::function-catalogue",
@@ -3667,7 +3714,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "Dynet::animating",
@@ -3690,7 +3737,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "Dynet::ch17-temporal-networks",
@@ -3713,7 +3760,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "Dynet::thought-chains",
@@ -3736,13 +3783,13 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "latents",
       "type": "package",
       "title": "latents — Multilevel Latent Profile, Class and Transition Models",
-      "blurb": "Provides functions for fitting multilevel latent profile analysis, latent class, and latent transition models for continuous, categorical, and mixed-type variables. Models are estimated by expectation-maximization, handle missing data, and provide standard and robust standard errors. Model selection is supported by information criteria, entropy, classification diagnostics, and a parametric bootstrap likelihood ratio test. Covariates can be related to latent class membership using three-step methods with correction for classification error. Latent transition models estimate transitions between latent profiles across ordered occasions and are compatible with the 'tna' package for network and sequence analysis. The multilevel mixture formulation follows Vermunt (2003).",
+      "blurb": "Fits single-level and multilevel latent profile and class models, latent transition models, and mixture regression and growth models for studying unobserved heterogeneity. Supported measurement models accommodate continuous, categorical, ordinal, count and mixed indicators. Provides model comparison, parameter inference, classification diagnostics and graphical summaries, with additional methods for membership covariates, staged estimation and analyses of external variables that account for classification error. Observed-data likelihood methods are available for incomplete indicators, and supported transition models can be represented as networks using the 'tna' package. The multilevel latent class formulation follows Vermunt (2003).",
       "url": "https://pak.dynasite.org/latents/",
       "links": {
         "cran": "https://CRAN.R-project.org/package=latents",
@@ -3751,8 +3798,8 @@
         "reference": "https://pak.dynasite.org/latents/reference/",
         "articles": "https://pak.dynasite.org/latents/articles/"
       },
-      "cran_version": "0.9.21",
-      "version": "0.97.1",
+      "cran_version": "1.1.9",
+      "version": "1.3.4",
       "authors": [
         "Mohammed Saqr",
         "Sonsoles López-Pernas"
@@ -3767,7 +3814,7 @@
         "base-r"
       ],
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "latents::lpa",
@@ -3778,7 +3825,7 @@
       "links": {
         "article": "https://pak.dynasite.org/latents/articles/lpa.html"
       },
-      "date": "2026-10-18",
+      "date": "2026-10-30",
       "owner": "mohsaqr",
       "tags": [
         "latents",
@@ -3790,7 +3837,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "latents::lca",
@@ -3801,7 +3848,7 @@
       "links": {
         "article": "https://pak.dynasite.org/latents/articles/lca.html"
       },
-      "date": "2026-10-18",
+      "date": "2026-11-05",
       "owner": "mohsaqr",
       "tags": [
         "latents",
@@ -3813,7 +3860,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "latents::lta",
@@ -3824,7 +3871,7 @@
       "links": {
         "article": "https://pak.dynasite.org/latents/articles/lta.html"
       },
-      "date": "2026-10-18",
+      "date": "2026-10-30",
       "owner": "mohsaqr",
       "tags": [
         "latents",
@@ -3836,7 +3883,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "latents::enumeration",
@@ -3847,7 +3894,7 @@
       "links": {
         "article": "https://pak.dynasite.org/latents/articles/enumeration.html"
       },
-      "date": "2026-10-28",
+      "date": "2026-11-05",
       "owner": "mohsaqr",
       "tags": [
         "latents",
@@ -3859,7 +3906,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "latents::workflow-lpa",
@@ -3870,7 +3917,7 @@
       "links": {
         "article": "https://pak.dynasite.org/latents/articles/workflow-lpa.html"
       },
-      "date": "2026-10-28",
+      "date": "2026-11-05",
       "owner": "mohsaqr",
       "tags": [
         "latents",
@@ -3882,7 +3929,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "latents::workflow-lca",
@@ -3893,7 +3940,7 @@
       "links": {
         "article": "https://pak.dynasite.org/latents/articles/workflow-lca.html"
       },
-      "date": "2026-10-26",
+      "date": "2026-11-05",
       "owner": "mohsaqr",
       "tags": [
         "latents",
@@ -3905,7 +3952,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "latents::class-enumeration",
@@ -3916,7 +3963,7 @@
       "links": {
         "article": "https://pak.dynasite.org/latents/articles/class-enumeration.html"
       },
-      "date": "2026-10-28",
+      "date": "2026-11-05",
       "owner": "mohsaqr",
       "tags": [
         "latents",
@@ -3928,7 +3975,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "latents::model-selection",
@@ -3939,7 +3986,7 @@
       "links": {
         "article": "https://pak.dynasite.org/latents/articles/model-selection.html"
       },
-      "date": "2026-10-28",
+      "date": "2026-11-05",
       "owner": "mohsaqr",
       "tags": [
         "latents",
@@ -3951,7 +3998,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "latents::tree-plot",
@@ -3974,7 +4021,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "latents::evaluation",
@@ -3997,7 +4044,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "latents::covariates",
@@ -4020,7 +4067,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "latents::mixture-regression",
@@ -4043,7 +4090,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "latents::trajectory-classes",
@@ -4054,7 +4101,7 @@
       "links": {
         "article": "https://pak.dynasite.org/latents/articles/trajectory-classes.html"
       },
-      "date": "2026-10-16",
+      "date": "2026-11-05",
       "owner": "mohsaqr",
       "tags": [
         "latents",
@@ -4066,7 +4113,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "latents::growth-mixture",
@@ -4089,7 +4136,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "latents::additive",
@@ -4100,7 +4147,7 @@
       "links": {
         "article": "https://pak.dynasite.org/latents/articles/additive.html"
       },
-      "date": "2026-10-16",
+      "date": "2026-11-05",
       "owner": "mohsaqr",
       "tags": [
         "latents",
@@ -4112,7 +4159,30 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
+    },
+    {
+      "id": "latents::verification",
+      "type": "vignette",
+      "title": "Verification and validation",
+      "blurb": "Article on the latents documentation site.",
+      "url": "https://pak.dynasite.org/latents/articles/verification.html",
+      "links": {
+        "article": "https://pak.dynasite.org/latents/articles/verification.html"
+      },
+      "date": "2026-11-14",
+      "owner": "mohsaqr",
+      "tags": [
+        "latents",
+        "article",
+        "latent profile"
+      ],
+      "packages": [
+        "latents"
+      ],
+      "kind": "article",
+      "status": "VERIFIED",
+      "last_checked": "2026-11-17"
     },
     {
       "id": "latents::case-engagement-profiles",
@@ -4135,7 +4205,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "latents::case-engagement-evaluation",
@@ -4146,7 +4216,7 @@
       "links": {
         "article": "https://pak.dynasite.org/latents/articles/case-engagement-evaluation.html"
       },
-      "date": "2026-10-28",
+      "date": "2026-11-05",
       "owner": "mohsaqr",
       "tags": [
         "latents",
@@ -4158,7 +4228,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "latents::case-engagement-covariates",
@@ -4181,7 +4251,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "latents::case-engagement-transitions",
@@ -4204,7 +4274,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "latents::case-esm-lca",
@@ -4215,7 +4285,7 @@
       "links": {
         "article": "https://pak.dynasite.org/latents/articles/case-esm-lca.html"
       },
-      "date": "2026-10-28",
+      "date": "2026-11-05",
       "owner": "mohsaqr",
       "tags": [
         "latents",
@@ -4227,7 +4297,7 @@
       ],
       "kind": "article",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "tutorial::tna::alluvial",
@@ -4250,7 +4320,7 @@
         "tna"
       ],
       "status": "LOCAL",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "tutorial::tna::tna-tutorial",
@@ -4273,7 +4343,7 @@
         "tna"
       ],
       "status": "LOCAL",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "tutorial::cograph::visualization",
@@ -4296,7 +4366,7 @@
         "cograph"
       ],
       "status": "LOCAL",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "tutorial::codyna::codyna-seq-tutorial",
@@ -4319,7 +4389,7 @@
         "codyna"
       ],
       "status": "LOCAL",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "tutorial::tna::vasstra",
@@ -4342,7 +4412,7 @@
         "tna"
       ],
       "status": "LOCAL",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "tutorial::tna::tna-bern",
@@ -4365,7 +4435,7 @@
         "tna"
       ],
       "status": "LOCAL",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "tutorial::tna::tna-clustering",
@@ -4388,7 +4458,7 @@
         "tna"
       ],
       "status": "LOCAL",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "tutorial::tna::tna-data",
@@ -4411,7 +4481,7 @@
         "tna"
       ],
       "status": "LOCAL",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "tutorial::tna::tna-group",
@@ -4434,7 +4504,7 @@
         "tna"
       ],
       "status": "LOCAL",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "tutorial::tna::tna-compare",
@@ -4457,7 +4527,7 @@
         "tna"
       ],
       "status": "LOCAL",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "post::1::dynalytics-a-framework-",
@@ -4485,7 +4555,7 @@
         "Nestimate"
       ],
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "post::2::cograph-complex-network",
@@ -4507,7 +4577,7 @@
         "cograph"
       ],
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "post::3::human-ai-interaction-a-",
@@ -4531,7 +4601,7 @@
         "cograph"
       ],
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "post::4::jtna-for-transition-netw",
@@ -4553,7 +4623,7 @@
         "tna"
       ],
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "post::5::precision-education-is-t",
@@ -4575,7 +4645,7 @@
         "general"
       ],
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "post::6::rohy-ai-powered-virtual",
@@ -4597,7 +4667,7 @@
         "general"
       ],
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "post::7::book-learning-analytics",
@@ -4619,7 +4689,7 @@
         "general"
       ],
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "post::8::isila-funding-from-era",
@@ -4641,7 +4711,7 @@
         "general"
       ],
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "post::9::iglue-new-funding-from",
@@ -4663,7 +4733,7 @@
         "general"
       ],
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "post::10::cretic-funding-from-th",
@@ -4685,7 +4755,7 @@
         "general"
       ],
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book1::ch01-intro",
@@ -4707,7 +4777,7 @@
       "packages": [],
       "volume": "Vol 1 — LA Methods & Tutorials",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book1::ch02-data",
@@ -4729,7 +4799,7 @@
       "packages": [],
       "volume": "Vol 1 — LA Methods & Tutorials",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book1::ch03-intro-r",
@@ -4752,7 +4822,7 @@
       "packages": [],
       "volume": "Vol 1 — LA Methods & Tutorials",
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book1::ch04-data-cleaning",
@@ -4775,7 +4845,7 @@
       "packages": [],
       "volume": "Vol 1 — LA Methods & Tutorials",
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book1::ch05-basic-stats",
@@ -4798,7 +4868,7 @@
       "packages": [],
       "volume": "Vol 1 — LA Methods & Tutorials",
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book1::ch06-data-visualization",
@@ -4821,7 +4891,7 @@
       "packages": [],
       "volume": "Vol 1 — LA Methods & Tutorials",
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book1::ch07-prediction",
@@ -4844,7 +4914,7 @@
       "packages": [],
       "volume": "Vol 1 — LA Methods & Tutorials",
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book1::ch08-clustering",
@@ -4867,7 +4937,7 @@
       "packages": [],
       "volume": "Vol 1 — LA Methods & Tutorials",
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book1::ch09-model-based-clustering",
@@ -4890,7 +4960,7 @@
       "packages": [],
       "volume": "Vol 1 — LA Methods & Tutorials",
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book1::ch10-sequence-analysis",
@@ -4915,7 +4985,7 @@
       ],
       "volume": "Vol 1 — LA Methods & Tutorials",
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book1::ch11-vasstra",
@@ -4942,7 +5012,7 @@
       ],
       "volume": "Vol 1 — LA Methods & Tutorials",
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book1::ch12-markov",
@@ -4967,7 +5037,7 @@
       ],
       "volume": "Vol 1 — LA Methods & Tutorials",
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book1::ch13-multichannel",
@@ -4990,7 +5060,7 @@
       "packages": [],
       "volume": "Vol 1 — LA Methods & Tutorials",
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book1::ch14-process-mining",
@@ -5013,7 +5083,7 @@
       "packages": [],
       "volume": "Vol 1 — LA Methods & Tutorials",
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book1::ch15-sna",
@@ -5038,7 +5108,7 @@
       ],
       "volume": "Vol 1 — LA Methods & Tutorials",
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book1::ch16-community",
@@ -5063,7 +5133,7 @@
       ],
       "volume": "Vol 1 — LA Methods & Tutorials",
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book1::ch17-temporal-networks",
@@ -5088,7 +5158,7 @@
       ],
       "volume": "Vol 1 — LA Methods & Tutorials",
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book1::ch18-ena-ona",
@@ -5111,7 +5181,7 @@
       "packages": [],
       "volume": "Vol 1 — LA Methods & Tutorials",
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book1::ch19-psychological-networks",
@@ -5136,7 +5206,7 @@
       ],
       "volume": "Vol 1 — LA Methods & Tutorials",
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book1::ch20-factor-analysis",
@@ -5159,7 +5229,7 @@
       "packages": [],
       "volume": "Vol 1 — LA Methods & Tutorials",
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book1::ch21-sem",
@@ -5182,7 +5252,7 @@
       "packages": [],
       "volume": "Vol 1 — LA Methods & Tutorials",
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book1::ch22-conclusion",
@@ -5204,7 +5274,7 @@
       "packages": [],
       "volume": "Vol 1 — LA Methods & Tutorials",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book2::ch01-intro",
@@ -5225,7 +5295,7 @@
       "packages": [],
       "volume": "Vol 2 — Advanced LA Methods",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book2::ch02-AIxAI",
@@ -5246,7 +5316,7 @@
       "packages": [],
       "volume": "Vol 2 — Advanced LA Methods",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book2::ch03-prediction",
@@ -5268,7 +5338,7 @@
       "packages": [],
       "volume": "Vol 2 — Advanced LA Methods",
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book2::ch04-classification",
@@ -5290,7 +5360,7 @@
       "packages": [],
       "volume": "Vol 2 — Advanced LA Methods",
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book2::ch05-regularization",
@@ -5312,7 +5382,7 @@
       "packages": [],
       "volume": "Vol 2 — Advanced LA Methods",
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book2::ch06-xai-global",
@@ -5334,7 +5404,7 @@
       "packages": [],
       "volume": "Vol 2 — Advanced LA Methods",
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book2::ch07-xai-local",
@@ -5356,7 +5426,7 @@
       "packages": [],
       "volume": "Vol 2 — Advanced LA Methods",
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book2::ch08-llms",
@@ -5377,7 +5447,7 @@
       "packages": [],
       "volume": "Vol 2 — Advanced LA Methods",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book2::ch09-nlp",
@@ -5399,7 +5469,7 @@
       "packages": [],
       "volume": "Vol 2 — Advanced LA Methods",
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book2::ch10-bert",
@@ -5421,7 +5491,7 @@
       "packages": [],
       "volume": "Vol 2 — Advanced LA Methods",
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book2::ch11-llmsxai",
@@ -5443,7 +5513,7 @@
       "packages": [],
       "volume": "Vol 2 — Advanced LA Methods",
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book2::ch12-cds",
@@ -5466,7 +5536,7 @@
       ],
       "volume": "Vol 2 — Advanced LA Methods",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book2::ch13-ega",
@@ -5488,7 +5558,7 @@
       "packages": [],
       "volume": "Vol 2 — Advanced LA Methods",
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book2::ch14-rqa",
@@ -5510,7 +5580,7 @@
       "packages": [],
       "volume": "Vol 2 — Advanced LA Methods",
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book2::ch15-tna",
@@ -5534,7 +5604,7 @@
       ],
       "volume": "Vol 2 — Advanced LA Methods",
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book2::ch16-ftna",
@@ -5559,7 +5629,7 @@
       ],
       "volume": "Vol 2 — Advanced LA Methods",
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book2::ch17-tna-clusters",
@@ -5584,7 +5654,7 @@
       ],
       "volume": "Vol 2 — Advanced LA Methods",
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book2::ch18-idio",
@@ -5607,7 +5677,7 @@
       ],
       "volume": "Vol 2 — Advanced LA Methods",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book2::ch19-three-levels",
@@ -5631,7 +5701,7 @@
       ],
       "volume": "Vol 2 — Advanced LA Methods",
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book2::ch20-var",
@@ -5655,7 +5725,7 @@
       ],
       "volume": "Vol 2 — Advanced LA Methods",
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book2::ch21-mle",
@@ -5677,7 +5747,7 @@
       "packages": [],
       "volume": "Vol 2 — Advanced LA Methods",
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book2::ch22-automl",
@@ -5699,7 +5769,7 @@
       "packages": [],
       "volume": "Vol 2 — Advanced LA Methods",
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "paper::1",
@@ -5714,7 +5784,7 @@
       "year": "2026",
       "venue": "SSRN preprint",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "paper::2",
@@ -5729,7 +5799,7 @@
       "year": "2025",
       "venue": "LAK ’25 · ACM (pp. 351–361)",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "paper::3",
@@ -5744,7 +5814,7 @@
       "year": "2025",
       "venue": "Applied Psychological Measurement (pp. 326–328)",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "paper::4",
@@ -5759,7 +5829,7 @@
       "year": "2025",
       "venue": "IEEE Transactions on Learning Technologies",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "paper::5",
@@ -5774,7 +5844,7 @@
       "year": "2025",
       "venue": "Koli Calling ’25 · ACM",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "paper::6",
@@ -5789,7 +5859,7 @@
       "year": "2026",
       "venue": "Computers in Human Behavior Reports",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "paper::7",
@@ -5804,7 +5874,7 @@
       "year": "2025",
       "venue": "CSCL 2025 · ISLS (pp. 276–280)",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "paper::8",
@@ -5819,7 +5889,7 @@
       "year": "2026",
       "venue": "ICSLE 2025",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "paper::9",
@@ -5834,7 +5904,7 @@
       "year": "2025",
       "venue": "ICQE 2025 · Springer (pp. 147–161)",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "paper::10",
@@ -5849,7 +5919,7 @@
       "year": "2025",
       "venue": "SSRN preprint",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "paper::11",
@@ -5864,7 +5934,7 @@
       "year": "2025",
       "venue": "SSRN preprint",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "paper::12",
@@ -5879,7 +5949,7 @@
       "year": "2026",
       "venue": "The Internet and Higher Education, 70, 101087",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "paper::13",
@@ -5894,7 +5964,7 @@
       "year": "2026",
       "venue": "Journal of Computer Assisted Learning",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "paper::14",
@@ -5909,7 +5979,7 @@
       "year": "2026",
       "venue": "arXiv preprint",
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "tool::tnapy",
@@ -5928,7 +5998,7 @@
         "networks"
       ],
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "tool::jtna",
@@ -5949,7 +6019,7 @@
         "no-code"
       ],
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "tool::dynalytics-app",
@@ -5969,7 +6039,7 @@
         "no-code"
       ],
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "tool::tna-app",
@@ -5989,7 +6059,7 @@
         "no-code"
       ],
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book::book1",
@@ -6010,7 +6080,7 @@
         "book1"
       ],
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "book::book2",
@@ -6031,7 +6101,7 @@
         "book2"
       ],
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "news::1",
@@ -6049,7 +6119,7 @@
         "software"
       ],
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "news::2",
@@ -6067,7 +6137,7 @@
         "software"
       ],
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "news::3",
@@ -6085,7 +6155,7 @@
         "website"
       ],
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "news::4",
@@ -6103,7 +6173,7 @@
         "software"
       ],
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "news::5",
@@ -6121,7 +6191,7 @@
         "software"
       ],
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "news::6",
@@ -6139,7 +6209,7 @@
         "software"
       ],
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "news::7",
@@ -6157,7 +6227,7 @@
         "software"
       ],
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "news::8",
@@ -6175,7 +6245,7 @@
         "software"
       ],
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "news::9",
@@ -6193,7 +6263,7 @@
         "book"
       ],
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "news::10",
@@ -6211,7 +6281,7 @@
         "software"
       ],
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "news::11",
@@ -6229,7 +6299,7 @@
         "software"
       ],
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "news::12",
@@ -6247,7 +6317,7 @@
         "software"
       ],
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "news::13",
@@ -6265,7 +6335,7 @@
         "software"
       ],
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "news::14",
@@ -6283,7 +6353,7 @@
         "software"
       ],
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "news::15",
@@ -6301,7 +6371,7 @@
         "software"
       ],
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "news::16",
@@ -6319,7 +6389,7 @@
         "software"
       ],
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "news::17",
@@ -6337,7 +6407,7 @@
         "software"
       ],
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "news::18",
@@ -6355,7 +6425,7 @@
         "paper"
       ],
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "news::19",
@@ -6373,7 +6443,7 @@
         "preprint"
       ],
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "news::20",
@@ -6391,7 +6461,7 @@
         "software"
       ],
       "status": "REDIRECT",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "news::21",
@@ -6409,7 +6479,7 @@
         "software"
       ],
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "news::22",
@@ -6427,7 +6497,7 @@
         "software"
       ],
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "news::23",
@@ -6445,7 +6515,7 @@
         "paper"
       ],
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "news::24",
@@ -6463,7 +6533,7 @@
         "paper"
       ],
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "news::25",
@@ -6481,7 +6551,7 @@
         "software"
       ],
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "news::26",
@@ -6499,7 +6569,7 @@
         "funding"
       ],
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "news::27",
@@ -6517,7 +6587,7 @@
         "funding"
       ],
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "news::28",
@@ -6535,7 +6605,7 @@
         "paper"
       ],
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "news::29",
@@ -6553,7 +6623,7 @@
         "software"
       ],
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "person::saqr",
@@ -6569,7 +6639,7 @@
         "site": "https://saqr.me"
       },
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "person::lopez-pernas",
@@ -6585,7 +6655,7 @@
         "site": "https://sonsoles.me"
       },
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "person::misiejuk",
@@ -6601,7 +6671,7 @@
         "site": "https://kamilamisiejuk.com/"
       },
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "person::oliveira",
@@ -6616,8 +6686,8 @@
       "links": {
         "site": "https://www.eduoliveira.com/"
       },
-      "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "status": "REDIRECT",
+      "last_checked": "2026-11-17"
     },
     {
       "id": "htna-index",
@@ -6635,7 +6705,7 @@
         "link": "https://sonsoles.me/htna/index.html"
       },
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "lamethods-home",
@@ -6653,7 +6723,7 @@
         "link": "https://lamethods.org/"
       },
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "saqr-site",
@@ -6672,7 +6742,7 @@
         "link": "https://saqr.me/"
       },
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     },
     {
       "id": "sonsoles-site",
@@ -6691,13 +6761,13 @@
         "link": "https://sonsoles.me/"
       },
       "status": "VERIFIED",
-      "last_checked": "2026-10-29"
+      "last_checked": "2026-11-17"
     }
   ],
-  "verified_at": "2026-10-29",
+  "verified_at": "2026-11-17",
   "link_summary": {
-    "verified": 353,
-    "redirect": 56,
+    "verified": 355,
+    "redirect": 57,
     "broken": 0
   }
 }
