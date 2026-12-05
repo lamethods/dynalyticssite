@@ -51,15 +51,15 @@
     ]
   },
   "counts": {
-    "total": 350,
-    "packages": 21,
-    "vignettes": 206,
+    "total": 373,
+    "packages": 22,
+    "vignettes": 219,
     "posts": 20,
     "chapters": 44,
     "news": 31,
-    "functions": 1794
+    "functions": 1920
   },
-  "functions_version": "d5a8e4fa",
+  "functions_version": "1e8e0942",
   "entries": [
     {
       "id": "tna",
@@ -1952,6 +1952,333 @@
       ],
       "packages": [
         "bibnets"
+      ],
+      "kind": "article",
+      "status": "VERIFIED",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "scientometrics",
+      "type": "package",
+      "title": "scientometrics — Cleaning, Describing and Mapping Scholarly Literature",
+      "blurb": "A workflow for scientometric studies of a bibliometric data frame, following the methodology of López-Pernas, Saqr and Apiola (2023). Cleans author names, keywords and institutions; describes the literature with the counts of 'bibliometrix' reproduced exactly (main information, most frequent entries, concentration, Lotka's and Bradford's laws, h-index, growth, collaboration); follows entries over time; draws figures sized for print; and builds networks with 'bibnets'. Runs on millions of papers and on several cores.",
+      "url": "https://pak.dynasite.org/scientometrics/",
+      "links": {
+        "github": "https://github.com/mohsaqr/scientometrics",
+        "docs": "https://pak.dynasite.org/scientometrics/",
+        "reference": "https://pak.dynasite.org/scientometrics/reference/",
+        "articles": "https://pak.dynasite.org/scientometrics/articles/"
+      },
+      "version": "0.3.0",
+      "authors": [
+        "Sonsoles López-Pernas",
+        "Mohammed Saqr"
+      ],
+      "owner": "mohsaqr",
+      "tags": [
+        "scientometrics",
+        "bibliometric",
+        "literature",
+        "network",
+        "bibliometrix"
+      ],
+      "status": "VERIFIED",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "scientometrics::reading-data",
+      "type": "vignette",
+      "title": "Reading and preparing bibliographic data",
+      "blurb": "Article on the scientometrics documentation site.",
+      "url": "https://pak.dynasite.org/scientometrics/articles/reading-data.html",
+      "links": {
+        "article": "https://pak.dynasite.org/scientometrics/articles/reading-data.html"
+      },
+      "date": "2026-12-03",
+      "owner": "mohsaqr",
+      "tags": [
+        "scientometrics",
+        "article",
+        "scientometrics"
+      ],
+      "packages": [
+        "scientometrics"
+      ],
+      "kind": "article",
+      "status": "VERIFIED",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "scientometrics::describing-literature",
+      "type": "vignette",
+      "title": "Describing a field",
+      "blurb": "Article on the scientometrics documentation site.",
+      "url": "https://pak.dynasite.org/scientometrics/articles/describing-literature.html",
+      "links": {
+        "article": "https://pak.dynasite.org/scientometrics/articles/describing-literature.html"
+      },
+      "date": "2026-12-03",
+      "owner": "mohsaqr",
+      "tags": [
+        "scientometrics",
+        "article",
+        "scientometrics"
+      ],
+      "packages": [
+        "scientometrics"
+      ],
+      "kind": "article",
+      "status": "VERIFIED",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "scientometrics::field-development",
+      "type": "vignette",
+      "title": "The development of a field over time",
+      "blurb": "Article on the scientometrics documentation site.",
+      "url": "https://pak.dynasite.org/scientometrics/articles/field-development.html",
+      "links": {
+        "article": "https://pak.dynasite.org/scientometrics/articles/field-development.html"
+      },
+      "date": "2026-12-03",
+      "owner": "mohsaqr",
+      "tags": [
+        "scientometrics",
+        "article",
+        "scientometrics"
+      ],
+      "packages": [
+        "scientometrics"
+      ],
+      "kind": "article",
+      "status": "VERIFIED",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "scientometrics::sources",
+      "type": "vignette",
+      "title": "The sources of a field",
+      "blurb": "Article on the scientometrics documentation site.",
+      "url": "https://pak.dynasite.org/scientometrics/articles/sources.html",
+      "links": {
+        "article": "https://pak.dynasite.org/scientometrics/articles/sources.html"
+      },
+      "date": "2026-12-03",
+      "owner": "mohsaqr",
+      "tags": [
+        "scientometrics",
+        "article",
+        "scientometrics"
+      ],
+      "packages": [
+        "scientometrics"
+      ],
+      "kind": "article",
+      "status": "VERIFIED",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "scientometrics::authors",
+      "type": "vignette",
+      "title": "The authors of a field",
+      "blurb": "Article on the scientometrics documentation site.",
+      "url": "https://pak.dynasite.org/scientometrics/articles/authors.html",
+      "links": {
+        "article": "https://pak.dynasite.org/scientometrics/articles/authors.html"
+      },
+      "date": "2026-12-03",
+      "owner": "mohsaqr",
+      "tags": [
+        "scientometrics",
+        "article",
+        "scientometrics"
+      ],
+      "packages": [
+        "scientometrics"
+      ],
+      "kind": "article",
+      "status": "VERIFIED",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "scientometrics::teams-and-gender",
+      "type": "vignette",
+      "title": "How a field authors its papers",
+      "blurb": "Article on the scientometrics documentation site.",
+      "url": "https://pak.dynasite.org/scientometrics/articles/teams-and-gender.html",
+      "links": {
+        "article": "https://pak.dynasite.org/scientometrics/articles/teams-and-gender.html"
+      },
+      "date": "2026-12-03",
+      "owner": "mohsaqr",
+      "tags": [
+        "scientometrics",
+        "article",
+        "scientometrics"
+      ],
+      "packages": [
+        "scientometrics"
+      ],
+      "kind": "article",
+      "status": "VERIFIED",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "scientometrics::keywords",
+      "type": "vignette",
+      "title": "The keywords of a field",
+      "blurb": "Article on the scientometrics documentation site.",
+      "url": "https://pak.dynasite.org/scientometrics/articles/keywords.html",
+      "links": {
+        "article": "https://pak.dynasite.org/scientometrics/articles/keywords.html"
+      },
+      "date": "2026-12-03",
+      "owner": "mohsaqr",
+      "tags": [
+        "scientometrics",
+        "article",
+        "scientometrics"
+      ],
+      "packages": [
+        "scientometrics"
+      ],
+      "kind": "article",
+      "status": "VERIFIED",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "scientometrics::conceptual-structure",
+      "type": "vignette",
+      "title": "The conceptual structure of a field",
+      "blurb": "Article on the scientometrics documentation site.",
+      "url": "https://pak.dynasite.org/scientometrics/articles/conceptual-structure.html",
+      "links": {
+        "article": "https://pak.dynasite.org/scientometrics/articles/conceptual-structure.html"
+      },
+      "date": "2026-12-03",
+      "owner": "mohsaqr",
+      "tags": [
+        "scientometrics",
+        "article",
+        "scientometrics"
+      ],
+      "packages": [
+        "scientometrics"
+      ],
+      "kind": "article",
+      "status": "VERIFIED",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "scientometrics::countries",
+      "type": "vignette",
+      "title": "The countries of a field",
+      "blurb": "Article on the scientometrics documentation site.",
+      "url": "https://pak.dynasite.org/scientometrics/articles/countries.html",
+      "links": {
+        "article": "https://pak.dynasite.org/scientometrics/articles/countries.html"
+      },
+      "date": "2026-12-03",
+      "owner": "mohsaqr",
+      "tags": [
+        "scientometrics",
+        "article",
+        "scientometrics"
+      ],
+      "packages": [
+        "scientometrics"
+      ],
+      "kind": "article",
+      "status": "VERIFIED",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "scientometrics::institutions",
+      "type": "vignette",
+      "title": "The institutions of a field",
+      "blurb": "Article on the scientometrics documentation site.",
+      "url": "https://pak.dynasite.org/scientometrics/articles/institutions.html",
+      "links": {
+        "article": "https://pak.dynasite.org/scientometrics/articles/institutions.html"
+      },
+      "date": "2026-12-03",
+      "owner": "mohsaqr",
+      "tags": [
+        "scientometrics",
+        "article",
+        "scientometrics"
+      ],
+      "packages": [
+        "scientometrics"
+      ],
+      "kind": "article",
+      "status": "VERIFIED",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "scientometrics::cited-references",
+      "type": "vignette",
+      "title": "Cited references: the knowledge base of a field",
+      "blurb": "Article on the scientometrics documentation site.",
+      "url": "https://pak.dynasite.org/scientometrics/articles/cited-references.html",
+      "links": {
+        "article": "https://pak.dynasite.org/scientometrics/articles/cited-references.html"
+      },
+      "date": "2026-12-03",
+      "owner": "mohsaqr",
+      "tags": [
+        "scientometrics",
+        "article",
+        "scientometrics"
+      ],
+      "packages": [
+        "scientometrics"
+      ],
+      "kind": "article",
+      "status": "VERIFIED",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "scientometrics::citation-indicators",
+      "type": "vignette",
+      "title": "The citations of a field",
+      "blurb": "Article on the scientometrics documentation site.",
+      "url": "https://pak.dynasite.org/scientometrics/articles/citation-indicators.html",
+      "links": {
+        "article": "https://pak.dynasite.org/scientometrics/articles/citation-indicators.html"
+      },
+      "date": "2026-12-03",
+      "owner": "mohsaqr",
+      "tags": [
+        "scientometrics",
+        "article",
+        "scientometrics"
+      ],
+      "packages": [
+        "scientometrics"
+      ],
+      "kind": "article",
+      "status": "VERIFIED",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "scientometrics::networks",
+      "type": "vignette",
+      "title": "Bibliometric networks",
+      "blurb": "Article on the scientometrics documentation site.",
+      "url": "https://pak.dynasite.org/scientometrics/articles/networks.html",
+      "links": {
+        "article": "https://pak.dynasite.org/scientometrics/articles/networks.html"
+      },
+      "date": "2026-12-03",
+      "owner": "mohsaqr",
+      "tags": [
+        "scientometrics",
+        "article",
+        "scientometrics"
+      ],
+      "packages": [
+        "scientometrics"
       ],
       "kind": "article",
       "status": "VERIFIED",
@@ -5427,6 +5754,464 @@
       "last_checked": "2026-12-05"
     },
     {
+      "id": "tutorial::tna::alluvial",
+      "type": "post",
+      "kind": "tutorial",
+      "title": "Alluvial plots for transition analysis",
+      "blurb": "Generating transition plots in R with ggalluvial",
+      "url": "tutorials/tna/alluvial.html",
+      "links": {
+        "post": "tutorials/tna/alluvial.html"
+      },
+      "date": "2026-10-16",
+      "owner": null,
+      "source": "dynasite",
+      "packages": [
+        "tna"
+      ],
+      "tags": [
+        "tutorial",
+        "tna"
+      ],
+      "status": "LOCAL",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "tutorial::tna::tna-tutorial",
+      "type": "post",
+      "kind": "tutorial",
+      "title": "An Updated Comprehensive Tutorial on Transition Network Analysis (TNA)",
+      "blurb": "A modern approach to rigorous analysis of behavioral processes",
+      "url": "tutorials/tna/tna-tutorial.html",
+      "links": {
+        "post": "tutorials/tna/tna-tutorial.html"
+      },
+      "date": "2026-10-16",
+      "owner": null,
+      "source": "dynasite",
+      "packages": [
+        "tna"
+      ],
+      "tags": [
+        "tutorial",
+        "tna"
+      ],
+      "status": "LOCAL",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "tutorial::cograph::visualization",
+      "type": "post",
+      "kind": "tutorial",
+      "title": "Data visualization for research",
+      "blurb": "My favorite figures from my papers that are my own creation",
+      "url": "tutorials/cograph/visualization.html",
+      "links": {
+        "post": "tutorials/cograph/visualization.html"
+      },
+      "date": "2026-10-16",
+      "owner": null,
+      "source": "dynasite",
+      "packages": [
+        "cograph"
+      ],
+      "tags": [
+        "tutorial",
+        "cograph"
+      ],
+      "status": "LOCAL",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "tutorial::codyna::codyna-seq-tutorial",
+      "type": "post",
+      "kind": "tutorial",
+      "title": "Sequence Patterns, Outcomes, and Indices with codyna",
+      "blurb": "A Tutorial on dynamics of behavior with codyna",
+      "url": "tutorials/codyna/codyna-seq-tutorial.html",
+      "links": {
+        "post": "tutorials/codyna/codyna-seq-tutorial.html"
+      },
+      "date": "2026-10-16",
+      "owner": null,
+      "source": "dynasite",
+      "packages": [
+        "codyna"
+      ],
+      "tags": [
+        "tutorial",
+        "codyna"
+      ],
+      "status": "LOCAL",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "tutorial::tna::vasstra",
+      "type": "post",
+      "kind": "tutorial",
+      "title": "The VaSSTra method",
+      "blurb": "From Variables to States to Sequences to Trajectories",
+      "url": "tutorials/tna/vasstra.html",
+      "links": {
+        "post": "tutorials/tna/vasstra.html"
+      },
+      "date": "2026-10-16",
+      "owner": null,
+      "source": "dynasite",
+      "packages": [
+        "tna"
+      ],
+      "tags": [
+        "tutorial",
+        "tna"
+      ],
+      "status": "LOCAL",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "tutorial::tna::tna-bern",
+      "type": "post",
+      "kind": "tutorial",
+      "title": "TNA Bern Workshop Resources",
+      "blurb": "A curated hub of R packages, Python ports, interactive apps, hands-on tutorials, and references for the Bern Transition Network Analysis workshop.",
+      "url": "tutorials/tna/tna-bern.html",
+      "links": {
+        "post": "tutorials/tna/tna-bern.html"
+      },
+      "date": "2026-10-16",
+      "owner": null,
+      "source": "dynasite",
+      "packages": [
+        "tna"
+      ],
+      "tags": [
+        "tutorial",
+        "tna"
+      ],
+      "status": "LOCAL",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "tutorial::tna::tna-clustering",
+      "type": "post",
+      "kind": "tutorial",
+      "title": "TNA Clustering: Discovering and Analysis of Clusters",
+      "blurb": "Companion Tutorial for Transition Network Analysis",
+      "url": "tutorials/tna/tna-clustering.html",
+      "links": {
+        "post": "tutorials/tna/tna-clustering.html"
+      },
+      "date": "2026-10-16",
+      "owner": null,
+      "source": "dynasite",
+      "packages": [
+        "tna"
+      ],
+      "tags": [
+        "tutorial",
+        "tna"
+      ],
+      "status": "LOCAL",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "tutorial::tna::tna-data",
+      "type": "post",
+      "kind": "tutorial",
+      "title": "TNA Data Preparation: A Comprehensive Guide to prepare_data()",
+      "blurb": "Companion Tutorial for Transition Network Analysis",
+      "url": "tutorials/tna/tna-data.html",
+      "links": {
+        "post": "tutorials/tna/tna-data.html"
+      },
+      "date": "2026-10-16",
+      "owner": null,
+      "source": "dynasite",
+      "packages": [
+        "tna"
+      ],
+      "tags": [
+        "tutorial",
+        "tna"
+      ],
+      "status": "LOCAL",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "tutorial::tna::tna-group",
+      "type": "post",
+      "kind": "tutorial",
+      "title": "TNA Group Analysis: Analysis and Comparison of Groups",
+      "blurb": "Companion Tutorial for Transition Network Analysis",
+      "url": "tutorials/tna/tna-group.html",
+      "links": {
+        "post": "tutorials/tna/tna-group.html"
+      },
+      "date": "2026-10-16",
+      "owner": null,
+      "source": "dynasite",
+      "packages": [
+        "tna"
+      ],
+      "tags": [
+        "tutorial",
+        "tna"
+      ],
+      "status": "LOCAL",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "tutorial::tna::tna-compare",
+      "type": "post",
+      "kind": "tutorial",
+      "title": "TNA Model Comparison: A Comprehensive Guide to Network Comparison",
+      "blurb": "Companion Tutorial for Transition Network Analysis",
+      "url": "tutorials/tna/tna-compare.html",
+      "links": {
+        "post": "tutorials/tna/tna-compare.html"
+      },
+      "date": "2026-10-16",
+      "owner": null,
+      "source": "dynasite",
+      "packages": [
+        "tna"
+      ],
+      "tags": [
+        "tutorial",
+        "tna"
+      ],
+      "status": "LOCAL",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "post::1::dynalytics-a-framework-",
+      "type": "post",
+      "kind": "blog",
+      "title": "Dynalytics: A Framework for Rigorous Analytics of Dynamical Systems",
+      "blurb": "An overarching framework and methodological ecosystem for the analysis and rigorous validation of dynamical systems — unifying transition, co-occurrence, psychological, and higher-order networks under a single confirmatory philosophy.",
+      "url": "https://saqr.me/blog/2026/dynalytics-framework/",
+      "links": {
+        "post": "https://saqr.me/blog/2026/dynalytics-framework/"
+      },
+      "owner": "mohsaqr",
+      "source": "saqr.me",
+      "packages": [
+        "tna",
+        "cooccure",
+        "psychnets",
+        "Nestimate"
+      ],
+      "tags": [
+        "blog",
+        "tna",
+        "cooccure",
+        "psychnets",
+        "Nestimate"
+      ],
+      "status": "VERIFIED",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "post::2::cograph-complex-network",
+      "type": "post",
+      "kind": "blog",
+      "title": "cograph: Complex Network Analysis and Visualization",
+      "blurb": "A modern R package for analysis, visualization and manipulation of complex networks with publication-ready output.",
+      "url": "https://saqr.me/blog/2026/cograph-network-visualization/",
+      "links": {
+        "post": "https://saqr.me/blog/2026/cograph-network-visualization/"
+      },
+      "owner": "mohsaqr",
+      "source": "saqr.me",
+      "packages": [
+        "cograph"
+      ],
+      "tags": [
+        "blog",
+        "cograph"
+      ],
+      "status": "VERIFIED",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "post::3::human-ai-interaction-a-",
+      "type": "post",
+      "kind": "blog",
+      "title": "Human–AI Interaction: A Transition Network Analysis with cograph",
+      "blurb": "Sequential analysis of 13,002 turns across 429 human–AI coding sessions, mapped with TNA and cograph.",
+      "url": "https://saqr.me/blog/2026/human-ai-interaction-cograph/",
+      "links": {
+        "post": "https://saqr.me/blog/2026/human-ai-interaction-cograph/"
+      },
+      "owner": "mohsaqr",
+      "source": "saqr.me",
+      "packages": [
+        "tna",
+        "cograph"
+      ],
+      "tags": [
+        "blog",
+        "tna",
+        "cograph"
+      ],
+      "status": "VERIFIED",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "post::4::jtna-for-transition-netw",
+      "type": "post",
+      "kind": "blog",
+      "title": "JTNA for Transition Network Analysis",
+      "blurb": "Statistical rigour for sequential behavioural analysis — now in jamovi via JTNA.",
+      "url": "https://saqr.me/blog/2026/jtna-transition-network-analysis/",
+      "links": {
+        "post": "https://saqr.me/blog/2026/jtna-transition-network-analysis/"
+      },
+      "owner": "mohsaqr",
+      "source": "saqr.me",
+      "packages": [
+        "tna"
+      ],
+      "tags": [
+        "blog",
+        "tna"
+      ],
+      "status": "VERIFIED",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "post::5::precision-education-is-t",
+      "type": "post",
+      "kind": "blog",
+      "title": "Precision Education is the Answer",
+      "blurb": "Beyond group averages: a case for precision education.",
+      "url": "https://saqr.me/blog/2026/precision-education/",
+      "links": {
+        "post": "https://saqr.me/blog/2026/precision-education/"
+      },
+      "owner": "mohsaqr",
+      "source": "saqr.me",
+      "packages": [
+        "general"
+      ],
+      "tags": [
+        "blog",
+        "general"
+      ],
+      "status": "VERIFIED",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "post::6::rohy-ai-powered-virtual",
+      "type": "post",
+      "kind": "blog",
+      "title": "Rohy: AI-Powered Virtual Patient Simulator",
+      "blurb": "An open-source medical simulation platform with AI-driven patient conversations.",
+      "url": "https://saqr.me/blog/2026/rohy-virtual-patient-simulator/",
+      "links": {
+        "post": "https://saqr.me/blog/2026/rohy-virtual-patient-simulator/"
+      },
+      "owner": "mohsaqr",
+      "source": "saqr.me",
+      "packages": [
+        "general"
+      ],
+      "tags": [
+        "blog",
+        "general"
+      ],
+      "status": "VERIFIED",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "post::7::book-learning-analytics",
+      "type": "post",
+      "kind": "news",
+      "title": "Book: Learning Analytics Methods and Tutorials",
+      "blurb": "Learning Analytics Methods and Tutorials: a practical guide using R.",
+      "url": "https://sonsoles.me/posts/labook/index.html",
+      "links": {
+        "post": "https://sonsoles.me/posts/labook/index.html"
+      },
+      "owner": "sonsoleslp",
+      "source": "sonsoles.me",
+      "packages": [
+        "general"
+      ],
+      "tags": [
+        "news",
+        "general"
+      ],
+      "status": "VERIFIED",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "post::8::isila-funding-from-era",
+      "type": "post",
+      "kind": "news",
+      "title": "ISILA — Funding from Erasmus+",
+      "blurb": "Early-intervention learning-analytics methods for quality and sustainability.",
+      "url": "https://sonsoles.me/posts/isila/index.html",
+      "links": {
+        "post": "https://sonsoles.me/posts/isila/index.html"
+      },
+      "owner": "sonsoleslp",
+      "source": "sonsoles.me",
+      "packages": [
+        "general"
+      ],
+      "tags": [
+        "news",
+        "general"
+      ],
+      "status": "VERIFIED",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "post::9::iglue-new-funding-from",
+      "type": "post",
+      "kind": "news",
+      "title": "IGLUE — New Funding from Erasmus+",
+      "blurb": "Game-based learning using escape rooms.",
+      "url": "https://sonsoles.me/posts/iglue/index.html",
+      "links": {
+        "post": "https://sonsoles.me/posts/iglue/index.html"
+      },
+      "owner": "sonsoleslp",
+      "source": "sonsoles.me",
+      "packages": [
+        "general"
+      ],
+      "tags": [
+        "news",
+        "general"
+      ],
+      "status": "VERIFIED",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "post::10::cretic-funding-from-th",
+      "type": "post",
+      "kind": "news",
+      "title": "CRETIC — Funding from the Research Council of Finland",
+      "blurb": "Optimising clinical reasoning in time-critical scenarios.",
+      "url": "https://sonsoles.me/posts/cretic/index.html",
+      "links": {
+        "post": "https://sonsoles.me/posts/cretic/index.html"
+      },
+      "owner": "sonsoleslp",
+      "source": "sonsoles.me",
+      "packages": [
+        "general"
+      ],
+      "tags": [
+        "news",
+        "general"
+      ],
+      "status": "VERIFIED",
+      "last_checked": "2026-12-05"
+    },
+    {
       "id": "book1::ch01-intro",
       "type": "chapter",
       "title": "Ch 1 — Introduction",
@@ -5474,7 +6259,7 @@
       "id": "book1::ch03-intro-r",
       "type": "chapter",
       "title": "Ch 3 — Introduction to R",
-      "blurb": "R is a free, versatile, and open source programming language and software environment specifically designed for statistical computing and data analysis.",
+      "blurb": "The R programming language has become a popular tool for conducting data analysis in the field of learning analytics.",
       "url": "https://lamethods.github.io/book1/chapters/ch03-intro-r/ch3-intor.html",
       "links": {
         "read": "https://lamethods.github.io/book1/chapters/ch03-intro-r/ch3-intor.html",
@@ -5497,7 +6282,7 @@
       "id": "book1::ch04-data-cleaning",
       "type": "chapter",
       "title": "Ch 4 — Data Cleaning",
-      "blurb": "When analyzing data, it is crucial that the data is in a suitable format for the tools you will be using.",
+      "blurb": "Data wrangling, also known as data cleaning and preprocessing, is a critical step in the data analysis process, particularly in the context of learning analytics.",
       "url": "https://lamethods.github.io/book1/chapters/ch04-data-cleaning/ch4-datacleaning.html",
       "links": {
         "read": "https://lamethods.github.io/book1/chapters/ch04-data-cleaning/ch4-datacleaning.html",
@@ -5543,7 +6328,7 @@
       "id": "book1::ch06-data-visualization",
       "type": "chapter",
       "title": "Ch 6 — Data Visualization",
-      "blurb": "Data visualization can be defined as “the representation and presentation of data that exploits our visual perception abilities in order to amplify cognition”.",
+      "blurb": "Visualizing data is central in learning analytics research, underpins learning dashboards, and is a prime method for reporting results and insights to stakeholders.",
       "url": "https://lamethods.github.io/book1/chapters/ch06-data-visualization/ch6-viz.html",
       "links": {
         "read": "https://lamethods.github.io/book1/chapters/ch06-data-visualization/ch6-viz.html",
@@ -5660,7 +6445,7 @@
       "id": "book1::ch11-vasstra",
       "type": "chapter",
       "title": "Ch 11 — VaSSTra Method",
-      "blurb": "Modeling a longitudinal process brings a lot of variability over time. The modeling procedure becomes even harder when we use multivariate continuous variables to model a single construct. For…",
+      "blurb": "Modeling a longitudinal process in educational research brings a lot of variability over time.",
       "url": "https://lamethods.github.io/book1/chapters/ch11-vasstra/ch11-vasstra.html",
       "links": {
         "read": "https://lamethods.github.io/book1/chapters/ch11-vasstra/ch11-vasstra.html",
@@ -5687,7 +6472,7 @@
       "id": "book1::ch12-markov",
       "type": "chapter",
       "title": "Ch 12 — Markov Models",
-      "blurb": "In the previous two chapters, we have learned about sequence analysis and its relevance to educational research.",
+      "blurb": "This chapter presents an introduction to Markovian modelling for the analysis of sequence data.",
       "url": "https://lamethods.github.io/book1/chapters/ch12-markov/ch12-markov.html",
       "links": {
         "read": "https://lamethods.github.io/book1/chapters/ch12-markov/ch12-markov.html",
@@ -5735,7 +6520,7 @@
       "id": "book1::ch14-process-mining",
       "type": "chapter",
       "title": "Ch 14 — Process Mining",
-      "blurb": "This chapter presents the topic of process mining applied to learning analytics data. The chapter begins by introducing the fundamental concepts of the method, with a focus on event log construction…",
+      "blurb": "Nowadays, almost all learning platforms generate vast amounts of data that include every interaction a student has with the learning environment.",
       "url": "https://lamethods.github.io/book1/chapters/ch14-process-mining/ch14-process.html",
       "links": {
         "read": "https://lamethods.github.io/book1/chapters/ch14-process-mining/ch14-process.html",
@@ -5758,7 +6543,7 @@
       "id": "book1::ch15-sna",
       "type": "chapter",
       "title": "Ch 15 — Social Network Analysis",
-      "blurb": "This chapter introduces the concept and methods of social network analysis (SNA) with a detailed guide to analysis with real world data using the R programming language.",
+      "blurb": "Social Network Analysis (SNA) has emerged as a computational method for studying interactions, relationships, and connections among a vast array of different entities that include humans, animals…",
       "url": "https://lamethods.github.io/book1/chapters/ch15-sna/ch15-sna.html",
       "links": {
         "read": "https://lamethods.github.io/book1/chapters/ch15-sna/ch15-sna.html",
@@ -5783,7 +6568,7 @@
       "id": "book1::ch16-community",
       "type": "chapter",
       "title": "Ch 16 — Community Detection",
-      "blurb": "In the field of social network analysis, understanding interactions and group structures takes a center stage.",
+      "blurb": "The world is essentially social. Interactions, relationships and connections form the social fabric of the structure that makes it “social”. Nevertheless, the world is far from uniform or random. The…",
       "url": "https://lamethods.github.io/book1/chapters/ch16-community/ch16-comm.html",
       "links": {
         "read": "https://lamethods.github.io/book1/chapters/ch16-community/ch16-comm.html",
@@ -5856,7 +6641,7 @@
       "id": "book1::ch19-psychological-networks",
       "type": "chapter",
       "title": "Ch 19 — Psychological Networks",
-      "blurb": "In the examination of psychological phenomena within educational environments, a multitude of variables come into play, and these variables have the potential to interact with, trigger, and exert influence on one another.",
+      "blurb": "Learning has long been described as a complex system that involves the interactions of several elements across time, persons and contexts.",
       "url": "https://lamethods.github.io/book1/chapters/ch19-psychological-networks/ch19-psych.html",
       "links": {
         "read": "https://lamethods.github.io/book1/chapters/ch19-psychological-networks/ch19-psych.html",
@@ -5881,7 +6666,7 @@
       "id": "book1::ch20-factor-analysis",
       "type": "chapter",
       "title": "Ch 20 — Factor Analysis",
-      "blurb": "Educational scientists are usually after the invisible: sense of belonging, intelligence, math ability, general aptitude, student engagement…the list of crucial, multifaceted, but not directly…",
+      "blurb": "Factor analysis is a method commonly employed to reduce a large number of variables into fewer numbers of factors.",
       "url": "https://lamethods.github.io/book1/chapters/ch20-factor-analysis/ch20-factor.html",
       "links": {
         "read": "https://lamethods.github.io/book1/chapters/ch20-factor-analysis/ch20-factor.html",
@@ -6441,247 +7226,17 @@
       "last_checked": "2026-12-05"
     },
     {
-      "id": "tutorial::tna::alluvial",
-      "type": "post",
-      "kind": "tutorial",
-      "title": "Alluvial plots for transition analysis",
-      "blurb": "Generating transition plots in R with ggalluvial",
-      "url": "tutorials/tna/alluvial.html",
-      "links": {
-        "post": "tutorials/tna/alluvial.html"
-      },
-      "date": "2026-10-16",
-      "owner": null,
-      "source": "dynasite",
-      "packages": [
-        "tna"
-      ],
-      "tags": [
-        "tutorial",
-        "tna"
-      ],
-      "status": "LOCAL",
-      "last_checked": "2026-12-05"
-    },
-    {
-      "id": "tutorial::tna::tna-tutorial",
-      "type": "post",
-      "kind": "tutorial",
-      "title": "An Updated Comprehensive Tutorial on Transition Network Analysis (TNA)",
-      "blurb": "A modern approach to rigorous analysis of behavioral processes",
-      "url": "tutorials/tna/tna-tutorial.html",
-      "links": {
-        "post": "tutorials/tna/tna-tutorial.html"
-      },
-      "date": "2026-10-16",
-      "owner": null,
-      "source": "dynasite",
-      "packages": [
-        "tna"
-      ],
-      "tags": [
-        "tutorial",
-        "tna"
-      ],
-      "status": "LOCAL",
-      "last_checked": "2026-12-05"
-    },
-    {
-      "id": "tutorial::cograph::visualization",
-      "type": "post",
-      "kind": "tutorial",
-      "title": "Data visualization for research",
-      "blurb": "My favorite figures from my papers that are my own creation",
-      "url": "tutorials/cograph/visualization.html",
-      "links": {
-        "post": "tutorials/cograph/visualization.html"
-      },
-      "date": "2026-10-16",
-      "owner": null,
-      "source": "dynasite",
-      "packages": [
-        "cograph"
-      ],
-      "tags": [
-        "tutorial",
-        "cograph"
-      ],
-      "status": "LOCAL",
-      "last_checked": "2026-12-05"
-    },
-    {
-      "id": "tutorial::codyna::codyna-seq-tutorial",
-      "type": "post",
-      "kind": "tutorial",
-      "title": "Sequence Patterns, Outcomes, and Indices with codyna",
-      "blurb": "A Tutorial on dynamics of behavior with codyna",
-      "url": "tutorials/codyna/codyna-seq-tutorial.html",
-      "links": {
-        "post": "tutorials/codyna/codyna-seq-tutorial.html"
-      },
-      "date": "2026-10-16",
-      "owner": null,
-      "source": "dynasite",
-      "packages": [
-        "codyna"
-      ],
-      "tags": [
-        "tutorial",
-        "codyna"
-      ],
-      "status": "LOCAL",
-      "last_checked": "2026-12-05"
-    },
-    {
-      "id": "tutorial::tna::vasstra",
-      "type": "post",
-      "kind": "tutorial",
-      "title": "The VaSSTra method",
-      "blurb": "From Variables to States to Sequences to Trajectories",
-      "url": "tutorials/tna/vasstra.html",
-      "links": {
-        "post": "tutorials/tna/vasstra.html"
-      },
-      "date": "2026-10-16",
-      "owner": null,
-      "source": "dynasite",
-      "packages": [
-        "tna"
-      ],
-      "tags": [
-        "tutorial",
-        "tna"
-      ],
-      "status": "LOCAL",
-      "last_checked": "2026-12-05"
-    },
-    {
-      "id": "tutorial::tna::tna-bern",
-      "type": "post",
-      "kind": "tutorial",
-      "title": "TNA Bern Workshop Resources",
-      "blurb": "A curated hub of R packages, Python ports, interactive apps, hands-on tutorials, and references for the Bern Transition Network Analysis workshop.",
-      "url": "tutorials/tna/tna-bern.html",
-      "links": {
-        "post": "tutorials/tna/tna-bern.html"
-      },
-      "date": "2026-10-16",
-      "owner": null,
-      "source": "dynasite",
-      "packages": [
-        "tna"
-      ],
-      "tags": [
-        "tutorial",
-        "tna"
-      ],
-      "status": "LOCAL",
-      "last_checked": "2026-12-05"
-    },
-    {
-      "id": "tutorial::tna::tna-clustering",
-      "type": "post",
-      "kind": "tutorial",
-      "title": "TNA Clustering: Discovering and Analysis of Clusters",
-      "blurb": "Companion Tutorial for Transition Network Analysis",
-      "url": "tutorials/tna/tna-clustering.html",
-      "links": {
-        "post": "tutorials/tna/tna-clustering.html"
-      },
-      "date": "2026-10-16",
-      "owner": null,
-      "source": "dynasite",
-      "packages": [
-        "tna"
-      ],
-      "tags": [
-        "tutorial",
-        "tna"
-      ],
-      "status": "LOCAL",
-      "last_checked": "2026-12-05"
-    },
-    {
-      "id": "tutorial::tna::tna-data",
-      "type": "post",
-      "kind": "tutorial",
-      "title": "TNA Data Preparation: A Comprehensive Guide to prepare_data()",
-      "blurb": "Companion Tutorial for Transition Network Analysis",
-      "url": "tutorials/tna/tna-data.html",
-      "links": {
-        "post": "tutorials/tna/tna-data.html"
-      },
-      "date": "2026-10-16",
-      "owner": null,
-      "source": "dynasite",
-      "packages": [
-        "tna"
-      ],
-      "tags": [
-        "tutorial",
-        "tna"
-      ],
-      "status": "LOCAL",
-      "last_checked": "2026-12-05"
-    },
-    {
-      "id": "tutorial::tna::tna-group",
-      "type": "post",
-      "kind": "tutorial",
-      "title": "TNA Group Analysis: Analysis and Comparison of Groups",
-      "blurb": "Companion Tutorial for Transition Network Analysis",
-      "url": "tutorials/tna/tna-group.html",
-      "links": {
-        "post": "tutorials/tna/tna-group.html"
-      },
-      "date": "2026-10-16",
-      "owner": null,
-      "source": "dynasite",
-      "packages": [
-        "tna"
-      ],
-      "tags": [
-        "tutorial",
-        "tna"
-      ],
-      "status": "LOCAL",
-      "last_checked": "2026-12-05"
-    },
-    {
-      "id": "tutorial::tna::tna-compare",
-      "type": "post",
-      "kind": "tutorial",
-      "title": "TNA Model Comparison: A Comprehensive Guide to Network Comparison",
-      "blurb": "Companion Tutorial for Transition Network Analysis",
-      "url": "tutorials/tna/tna-compare.html",
-      "links": {
-        "post": "tutorials/tna/tna-compare.html"
-      },
-      "date": "2026-10-16",
-      "owner": null,
-      "source": "dynasite",
-      "packages": [
-        "tna"
-      ],
-      "tags": [
-        "tutorial",
-        "tna"
-      ],
-      "status": "LOCAL",
-      "last_checked": "2026-12-05"
-    },
-    {
       "id": "paper::1",
       "type": "paper",
       "title": "Dynalytics: The Birth of a Framework for Rigorous Analytics of Dynamical Systems",
       "blurb": "Introduces the Dynalytics framework — a family of models, a multi-level confirmatory testing battery, and the scientific-contract philosophy that ties the ecosystem together.",
-      "url": "https://doi.org/10.2139/ssrn.6832584",
+      "url": "https://doi.org/10.1007/978-3-032-34157-0_1",
       "links": {
-        "paper": "https://doi.org/10.2139/ssrn.6832584"
+        "paper": "https://doi.org/10.1007/978-3-032-34157-0_1"
       },
       "authors": "Saqr, López-Pernas & Misiejuk",
       "year": "2026",
-      "venue": "SSRN preprint",
+      "venue": "Innovations in Analytics of Learning Dynamics · Springer (pp. 3–17)",
       "status": "VERIFIED",
       "last_checked": "2026-12-05"
     },
@@ -6718,6 +7273,66 @@
     {
       "id": "paper::4",
       "type": "paper",
+      "title": "Nestimate: An R Package for Dynamic, Probabilistic, and High Order Network Analysis",
+      "blurb": "The software paper for the Nestimate R package — one workflow for estimating psychological, transition, multi-cluster and higher-order networks from scales, event and ESM data. Cite this when you use the package.",
+      "url": "https://doi.org/10.1177/01466216261472019",
+      "links": {
+        "paper": "https://doi.org/10.1177/01466216261472019"
+      },
+      "authors": "Saqr, López-Pernas & Misiejuk",
+      "year": "2026",
+      "venue": "Applied Psychological Measurement",
+      "status": "VERIFIED",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "paper::5",
+      "type": "paper",
+      "title": "Analyzing Complex Dynamic Systems with the R package codyna",
+      "blurb": "The software paper for the codyna R package for complex dynamic systems analysis of time series and sequence data.",
+      "url": "https://doi.org/10.13140/RG.2.2.19126.56646",
+      "links": {
+        "paper": "https://doi.org/10.13140/RG.2.2.19126.56646"
+      },
+      "authors": "Tikka, López-Pernas & Saqr",
+      "year": "2026",
+      "venue": "ResearchGate preprint",
+      "status": "VERIFIED",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "paper::6",
+      "type": "paper",
+      "title": "Modeling Dynamics of Learning and Learners with the Transition Network Analysis Toolkit",
+      "blurb": "A hands-on introduction to the Transition Network Analysis toolkit for modelling the dynamics of learning and learners.",
+      "url": "https://doi.org/10.1007/978-3-032-29794-5_2",
+      "links": {
+        "paper": "https://doi.org/10.1007/978-3-032-29794-5_2"
+      },
+      "authors": "Misiejuk, López-Pernas, Araujo Oliveira & Saqr",
+      "year": "2026",
+      "venue": "Artificial Intelligence in Education (AIED) · Springer (pp. 9–15)",
+      "status": "VERIFIED",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "paper::7",
+      "type": "paper",
+      "title": "Role Dynamics in Student–AI Collaboration: A Heterogeneous Transition Network Analysis Approach",
+      "blurb": "Uses heterogeneous TNA to model role dynamics in student–AI collaboration.",
+      "url": "https://doi.org/10.1007/978-3-032-34157-0_2",
+      "links": {
+        "paper": "https://doi.org/10.1007/978-3-032-34157-0_2"
+      },
+      "authors": "López-Pernas, Misiejuk, Tikka & Saqr",
+      "year": "2026",
+      "venue": "Innovations in Analytics of Learning Dynamics · Springer (pp. 18–33)",
+      "status": "VERIFIED",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "paper::8",
+      "type": "paper",
       "title": "Capturing the Process of Students' AI Interactions When Creating and Learning Complex Network Structures",
       "blurb": "Captures the process of students' AI interactions while creating and learning complex network structures.",
       "url": "https://doi.org/10.1109/TLT.2025.3568599",
@@ -6731,7 +7346,7 @@
       "last_checked": "2026-12-05"
     },
     {
-      "id": "paper::5",
+      "id": "paper::9",
       "type": "paper",
       "title": "The Dynamics of the Self-Regulation Process in Student-AI Interactions: The Case of Problem-Solving in Programming Education",
       "blurb": "Models the dynamics of self-regulation in student–AI interactions during programming problem-solving.",
@@ -6746,7 +7361,7 @@
       "last_checked": "2026-12-05"
     },
     {
-      "id": "paper::6",
+      "id": "paper::10",
       "type": "paper",
       "title": "Cognitive Offloading in Student–AI Collaboration: A Longitudinal Analysis of Prompting Strategies",
       "blurb": "A longitudinal analysis of prompting strategies and cognitive offloading in student–AI collaboration.",
@@ -6761,7 +7376,7 @@
       "last_checked": "2026-12-05"
     },
     {
-      "id": "paper::7",
+      "id": "paper::11",
       "type": "paper",
       "title": "Frequency Transition Network Analysis (FTNA)",
       "blurb": "Introduces Frequency Transition Network Analysis (FTNA) — modelling observed transition frequencies directly, without Markov assumptions.",
@@ -6776,7 +7391,7 @@
       "last_checked": "2026-12-05"
     },
     {
-      "id": "paper::8",
+      "id": "paper::12",
       "type": "paper",
       "title": "JTNA: A Desktop Software for Transition Network Analysis",
       "blurb": "A point-and-click desktop (jamovi) software bringing Transition Network Analysis to non-programmers.",
@@ -6791,7 +7406,7 @@
       "last_checked": "2026-12-05"
     },
     {
-      "id": "paper::9",
+      "id": "paper::13",
       "type": "paper",
       "title": "Expanding the Quantitative Ethnography Toolkit with Transition Network Analysis: Exploring Methodological Synergies and Boundaries",
       "blurb": "Brings Transition Network Analysis into the Quantitative Ethnography toolkit — methodological synergies and boundaries.",
@@ -6806,22 +7421,7 @@
       "last_checked": "2026-12-05"
     },
     {
-      "id": "paper::10",
-      "type": "paper",
-      "title": "Role Dynamics in Student-AI Collaboration: A Heterogeneous Transition Network Analysis Approach",
-      "blurb": "Uses heterogeneous TNA to model role dynamics in student–AI collaboration.",
-      "url": "https://doi.org/10.2139/ssrn.6082190",
-      "links": {
-        "paper": "https://doi.org/10.2139/ssrn.6082190"
-      },
-      "authors": "López-Pernas, Misiejuk, Tikka & Saqr",
-      "year": "2025",
-      "venue": "SSRN preprint",
-      "status": "VERIFIED",
-      "last_checked": "2026-12-05"
-    },
-    {
-      "id": "paper::11",
+      "id": "paper::14",
       "type": "paper",
       "title": "Modeling the Dynamics and Impact of Human-AI Interactions with Attention Transition Network Analysis",
       "blurb": "Applies Attention Transition Network Analysis (ATNA) to the dynamics and impact of human–AI interactions.",
@@ -6836,7 +7436,7 @@
       "last_checked": "2026-12-05"
     },
     {
-      "id": "paper::12",
+      "id": "paper::15",
       "type": "paper",
       "title": "Human-AI Collaboration or Obedient and Often Clueless AI in Instruct, Serve, Repeat Dynamics?",
       "blurb": "A critical examination of human–AI collaboration and the 'instruct, serve, repeat' dynamic.",
@@ -6851,7 +7451,7 @@
       "last_checked": "2026-12-05"
     },
     {
-      "id": "paper::13",
+      "id": "paper::16",
       "type": "paper",
       "title": "How AI-Generated Feedback Hinders or Helps Learning: A Heterogeneous TNA Study of Learning Dynamics",
       "blurb": "A heterogeneous TNA of how first-grade students engage with real-time AI feedback on multimodal mathematics tasks — when it supports learning and when it gets in the way.",
@@ -6866,17 +7466,107 @@
       "last_checked": "2026-12-05"
     },
     {
-      "id": "paper::14",
+      "id": "paper::17",
       "type": "paper",
       "title": "Unpacking Vibe Coding: Help-Seeking Processes in Student–AI Interactions While Programming",
       "blurb": "A Heterogeneous TNA of 19,418 interaction turns from 110 undergraduates, framing AI-assisted 'vibe coding' as help-seeking — top performers pursue instrumental inquiry that elicits tutor-like responses, while low performers fall into more passive patterns.",
-      "url": "https://arxiv.org/abs/2604.27134",
+      "url": "https://doi.org/10.1007/978-3-032-29763-1_35",
       "links": {
-        "paper": "https://arxiv.org/abs/2604.27134"
+        "paper": "https://doi.org/10.1007/978-3-032-29763-1_35"
       },
       "authors": "Rinja, Oliveira, López-Pernas, Saqr, Specht & Misiejuk",
       "year": "2026",
-      "venue": "arXiv preprint",
+      "venue": "LNCS · Springer (pp. 515–530)",
+      "status": "VERIFIED",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "paper::18",
+      "type": "paper",
+      "title": "Modeling Observation Lens in Co-Occurrence Network Analysis: Four Window Approaches and Implementations",
+      "blurb": "Compares four co-occurrence windows (single-message, multi-message, fixed-duration and duration-gap) on dense and sparse collaboration data, showing how the window choice changes the network and its interpretation.",
+      "url": "https://doi.org/10.1007/978-3-032-34157-0_3",
+      "links": {
+        "paper": "https://doi.org/10.1007/978-3-032-34157-0_3"
+      },
+      "authors": "Misiejuk, Oliveira, Song, López-Pernas & Saqr",
+      "year": "2026",
+      "venue": "Innovations in Analytics of Learning Dynamics · Springer (pp. 34–50)",
+      "status": "VERIFIED",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "paper::19",
+      "type": "paper",
+      "title": "A Temporal Network Approach to Reveal the Longitudinal Dynamics of CSCL Group Regulation and Productive Collaboration",
+      "blurb": "Combines the relational and temporal sides of collaboration with temporal network analysis, sequence analysis and multilevel growth models to follow group regulation over time.",
+      "url": "https://doi.org/10.1007/s11412-025-09464-5",
+      "links": {
+        "paper": "https://doi.org/10.1007/s11412-025-09464-5"
+      },
+      "authors": "Saqr, López-Pernas & Törmänen",
+      "year": "2026",
+      "venue": "International Journal of Computer-Supported Collaborative Learning (pp. 237–270)",
+      "status": "VERIFIED",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "paper::20",
+      "type": "paper",
+      "title": "Stable Means, Shifting Patterns: Examining SRL Through a Complex Dynamic Systems Lens",
+      "blurb": "Models self-regulated learning as a complex dynamic system from weekly surveys of 241 students in four courses, showing shifting patterns behind stable averages.",
+      "url": "https://doi.org/10.1016/j.chbr.2026.101038",
+      "links": {
+        "paper": "https://doi.org/10.1016/j.chbr.2026.101038"
+      },
+      "authors": "López-Pernas, Conde, Milić & Saqr",
+      "year": "2026",
+      "venue": "Computers in Human Behavior Reports, 101038",
+      "status": "VERIFIED",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "paper::21",
+      "type": "paper",
+      "title": "Early Warning Signals Appear Long Before Dropping Out: An Idiographic Approach Grounded in Complex Dynamic Systems Theory",
+      "blurb": "Tests whether early warning signals of critical slowing down forecast disengagement before students drop out, using 1.67 million practice attempts.",
+      "url": "https://doi.org/10.1145/3785022.3785050",
+      "links": {
+        "paper": "https://doi.org/10.1145/3785022.3785050"
+      },
+      "authors": "Saqr, López-Pernas, Tikka & Spitzer",
+      "year": "2026",
+      "venue": "LAK ’26 · ACM (pp. 216–226)",
+      "status": "VERIFIED",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "paper::22",
+      "type": "paper",
+      "title": "Comparing Human and LLM Ordered Coding of Qualitative Data: How Coding Differences Cascade Through Temporal Analysis",
+      "blurb": "Compares human and generative-AI coding of ordered qualitative codes and traces how coding differences carry through to temporal analyses.",
+      "url": "https://doi.org/10.1016/j.caeai.2026.100649",
+      "links": {
+        "paper": "https://doi.org/10.1016/j.caeai.2026.100649"
+      },
+      "authors": "Misiejuk, López-Pernas, Oliveira, Eagan & Saqr",
+      "year": "2026",
+      "venue": "Computers and Education: Artificial Intelligence, 100649",
+      "status": "VERIFIED",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "paper::23",
+      "type": "paper",
+      "title": "Mapping the Clinical Reasoning Process in Medical Simulations Using Multi-cluster Multi-layer Transition Network Analysis",
+      "blurb": "Applies multi-cluster, multi-layer transition network analysis to map clinical reasoning in medical simulations.",
+      "url": "https://doi.org/10.1007/978-3-032-37982-5_43",
+      "links": {
+        "paper": "https://doi.org/10.1007/978-3-032-37982-5_43"
+      },
+      "authors": "Zhang, López-Pernas, Wang & Saqr",
+      "year": "2026",
+      "venue": "LNCS · Springer (pp. 267–272)",
       "status": "VERIFIED",
       "last_checked": "2026-12-05"
     },
@@ -6958,6 +7648,48 @@
         "no-code"
       ],
       "status": "VERIFIED",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "book::book1",
+      "type": "book",
+      "title": "Vol 1 — LA Methods & Tutorials",
+      "blurb": "Learning Analytics Methods and Tutorials: a practical guide using R — data, statistics, visualization, clustering, sequence analysis, and networks.",
+      "cover": "https://lamethods.org/book1/1712067211600.jpeg",
+      "url": "https://lamethods.github.io/book1/",
+      "links": {
+        "read": "https://lamethods.github.io/book1/",
+        "code": "https://github.com/lamethods/code"
+      },
+      "chapters": 22,
+      "owner": "saqr/lopez-pernas",
+      "tags": [
+        "book",
+        "lamethods",
+        "book1"
+      ],
+      "status": "REDIRECT",
+      "last_checked": "2026-12-05"
+    },
+    {
+      "id": "book::book2",
+      "type": "book",
+      "title": "Vol 2 — Advanced LA Methods",
+      "blurb": "Advanced Learning Analytics Methods: AI and explainable AI, LLMs and NLP, complex systems, and advanced transition network analysis.",
+      "cover": "https://lamethods.org/book2/cover2.jpg",
+      "url": "https://lamethods.github.io/book2/",
+      "links": {
+        "read": "https://lamethods.github.io/book2/",
+        "code": "https://github.com/lamethods/code2"
+      },
+      "chapters": 22,
+      "owner": "saqr/lopez-pernas",
+      "tags": [
+        "book",
+        "lamethods",
+        "book2"
+      ],
+      "status": "REDIRECT",
       "last_checked": "2026-12-05"
     },
     {
@@ -7191,7 +7923,7 @@
         "news",
         "software"
       ],
-      "status": "REDIRECT",
+      "status": "VERIFIED",
       "last_checked": "2026-12-05"
     },
     {
@@ -7227,7 +7959,7 @@
         "news",
         "software"
       ],
-      "status": "REDIRECT",
+      "status": "VERIFIED",
       "last_checked": "2026-12-05"
     },
     {
@@ -7245,7 +7977,7 @@
         "news",
         "software"
       ],
-      "status": "REDIRECT",
+      "status": "VERIFIED",
       "last_checked": "2026-12-05"
     },
     {
@@ -7335,7 +8067,7 @@
         "news",
         "software"
       ],
-      "status": "REDIRECT",
+      "status": "VERIFIED",
       "last_checked": "2026-12-05"
     },
     {
@@ -7353,7 +8085,7 @@
         "news",
         "software"
       ],
-      "status": "REDIRECT",
+      "status": "VERIFIED",
       "last_checked": "2026-12-05"
     },
     {
@@ -7515,234 +8247,6 @@
         "news",
         "software"
       ],
-      "status": "UNVERIFIED",
-      "last_checked": null
-    },
-    {
-      "id": "post::1::dynalytics-a-framework-f",
-      "type": "post",
-      "kind": "blog",
-      "title": "Dynalytics: A Framework for Rigorous Analytics of Dynamical Systems",
-      "blurb": "An overarching framework and methodological ecosystem for the analysis and rigorous validation of dynamical systems — unifying transition, co-occurrence, psychological, and higher-order networks under a single confirmatory philosophy.",
-      "url": "https://saqr.me/blog/2026/dynalytics-framework/",
-      "links": {
-        "post": "https://saqr.me/blog/2026/dynalytics-framework/"
-      },
-      "owner": null,
-      "source": "saqr.me",
-      "packages": [
-        "tna",
-        "cooccure",
-        "psychnets",
-        "Nestimate"
-      ],
-      "tags": [
-        "blog",
-        "tna",
-        "cooccure",
-        "psychnets",
-        "Nestimate"
-      ],
-      "status": "VERIFIED",
-      "last_checked": "2026-12-05"
-    },
-    {
-      "id": "post::2::cograph-complex-network-",
-      "type": "post",
-      "kind": "blog",
-      "title": "cograph: Complex Network Analysis and Visualization",
-      "blurb": "A modern R package for analysis, visualization and manipulation of complex networks with publication-ready output.",
-      "url": "https://saqr.me/blog/2026/cograph-network-visualization/",
-      "links": {
-        "post": "https://saqr.me/blog/2026/cograph-network-visualization/"
-      },
-      "owner": null,
-      "source": "saqr.me",
-      "packages": [
-        "cograph"
-      ],
-      "tags": [
-        "blog",
-        "cograph"
-      ],
-      "status": "VERIFIED",
-      "last_checked": "2026-12-05"
-    },
-    {
-      "id": "post::3::human-ai-interaction-a-t",
-      "type": "post",
-      "kind": "blog",
-      "title": "Human–AI Interaction: A Transition Network Analysis with cograph",
-      "blurb": "Sequential analysis of 13,002 turns across 429 human–AI coding sessions, mapped with TNA and cograph.",
-      "url": "https://saqr.me/blog/2026/human-ai-interaction-cograph/",
-      "links": {
-        "post": "https://saqr.me/blog/2026/human-ai-interaction-cograph/"
-      },
-      "owner": null,
-      "source": "saqr.me",
-      "packages": [
-        "tna",
-        "cograph"
-      ],
-      "tags": [
-        "blog",
-        "tna",
-        "cograph"
-      ],
-      "status": "VERIFIED",
-      "last_checked": "2026-12-05"
-    },
-    {
-      "id": "post::4::jtna-for-transition-netw",
-      "type": "post",
-      "kind": "blog",
-      "title": "JTNA for Transition Network Analysis",
-      "blurb": "Statistical rigour for sequential behavioural analysis — now in jamovi via JTNA.",
-      "url": "https://saqr.me/blog/2026/jtna-transition-network-analysis/",
-      "links": {
-        "post": "https://saqr.me/blog/2026/jtna-transition-network-analysis/"
-      },
-      "owner": null,
-      "source": "saqr.me",
-      "packages": [
-        "tna"
-      ],
-      "tags": [
-        "blog",
-        "tna"
-      ],
-      "status": "VERIFIED",
-      "last_checked": "2026-12-05"
-    },
-    {
-      "id": "post::5::precision-education-is-t",
-      "type": "post",
-      "kind": "blog",
-      "title": "Precision Education is the Answer",
-      "blurb": "Beyond group averages: a case for precision education.",
-      "url": "https://saqr.me/blog/2026/precision-education/",
-      "links": {
-        "post": "https://saqr.me/blog/2026/precision-education/"
-      },
-      "owner": null,
-      "source": "saqr.me",
-      "packages": [
-        "general"
-      ],
-      "tags": [
-        "blog",
-        "general"
-      ],
-      "status": "VERIFIED",
-      "last_checked": "2026-12-05"
-    },
-    {
-      "id": "post::6::rohy-ai-powered-virtual-",
-      "type": "post",
-      "kind": "blog",
-      "title": "Rohy: AI-Powered Virtual Patient Simulator",
-      "blurb": "An open-source medical simulation platform with AI-driven patient conversations.",
-      "url": "https://saqr.me/blog/2026/rohy-virtual-patient-simulator/",
-      "links": {
-        "post": "https://saqr.me/blog/2026/rohy-virtual-patient-simulator/"
-      },
-      "owner": null,
-      "source": "saqr.me",
-      "packages": [
-        "general"
-      ],
-      "tags": [
-        "blog",
-        "general"
-      ],
-      "status": "VERIFIED",
-      "last_checked": "2026-12-05"
-    },
-    {
-      "id": "post::7::book-learning-analytics-",
-      "type": "post",
-      "kind": "news",
-      "title": "Book: Learning Analytics Methods and Tutorials",
-      "blurb": "Learning Analytics Methods and Tutorials: a practical guide using R.",
-      "url": "https://sonsoles.me/posts/labook/index.html",
-      "links": {
-        "post": "https://sonsoles.me/posts/labook/index.html"
-      },
-      "owner": null,
-      "source": "sonsoles.me",
-      "packages": [
-        "general"
-      ],
-      "tags": [
-        "news",
-        "general"
-      ],
-      "status": "VERIFIED",
-      "last_checked": "2026-12-05"
-    },
-    {
-      "id": "post::8::isila-funding-from-erasm",
-      "type": "post",
-      "kind": "news",
-      "title": "ISILA — Funding from Erasmus+",
-      "blurb": "Early-intervention learning-analytics methods for quality and sustainability.",
-      "url": "https://sonsoles.me/posts/isila/index.html",
-      "links": {
-        "post": "https://sonsoles.me/posts/isila/index.html"
-      },
-      "owner": null,
-      "source": "sonsoles.me",
-      "packages": [
-        "general"
-      ],
-      "tags": [
-        "news",
-        "general"
-      ],
-      "status": "VERIFIED",
-      "last_checked": "2026-12-05"
-    },
-    {
-      "id": "post::9::iglue-new-funding-from-e",
-      "type": "post",
-      "kind": "news",
-      "title": "IGLUE — New Funding from Erasmus+",
-      "blurb": "Game-based learning using escape rooms.",
-      "url": "https://sonsoles.me/posts/iglue/index.html",
-      "links": {
-        "post": "https://sonsoles.me/posts/iglue/index.html"
-      },
-      "owner": null,
-      "source": "sonsoles.me",
-      "packages": [
-        "general"
-      ],
-      "tags": [
-        "news",
-        "general"
-      ],
-      "status": "VERIFIED",
-      "last_checked": "2026-12-05"
-    },
-    {
-      "id": "post::10::cretic-funding-from-the-",
-      "type": "post",
-      "kind": "news",
-      "title": "CRETIC — Funding from the Research Council of Finland",
-      "blurb": "Optimising clinical reasoning in time-critical scenarios.",
-      "url": "https://sonsoles.me/posts/cretic/index.html",
-      "links": {
-        "post": "https://sonsoles.me/posts/cretic/index.html"
-      },
-      "owner": null,
-      "source": "sonsoles.me",
-      "packages": [
-        "general"
-      ],
-      "tags": [
-        "news",
-        "general"
-      ],
       "status": "VERIFIED",
       "last_checked": "2026-12-05"
     },
@@ -7807,48 +8311,6 @@
       "links": {
         "site": "https://www.eduoliveira.com/"
       },
-      "status": "REDIRECT",
-      "last_checked": "2026-12-05"
-    },
-    {
-      "id": "book::book1",
-      "type": "book",
-      "title": "Vol 1 — LA Methods & Tutorials",
-      "blurb": "Learning Analytics Methods and Tutorials: a practical guide using R — data, statistics, visualization, clustering, sequence analysis, and networks.",
-      "cover": "https://lamethods.org/book1/1712067211600.jpeg",
-      "url": "https://lamethods.github.io/book1/",
-      "links": {
-        "read": "https://lamethods.github.io/book1/",
-        "code": "https://github.com/lamethods/code"
-      },
-      "chapters": 22,
-      "owner": "saqr/lopez-pernas",
-      "tags": [
-        "book",
-        "lamethods",
-        "book1"
-      ],
-      "status": "REDIRECT",
-      "last_checked": "2026-12-05"
-    },
-    {
-      "id": "book::book2",
-      "type": "book",
-      "title": "Vol 2 — Advanced LA Methods",
-      "blurb": "Advanced Learning Analytics Methods: AI and explainable AI, LLMs and NLP, complex systems, and advanced transition network analysis.",
-      "cover": "https://lamethods.org/book2/cover2.jpg",
-      "url": "https://lamethods.github.io/book2/",
-      "links": {
-        "read": "https://lamethods.github.io/book2/",
-        "code": "https://github.com/lamethods/code2"
-      },
-      "chapters": 22,
-      "owner": "saqr/lopez-pernas",
-      "tags": [
-        "book",
-        "lamethods",
-        "book2"
-      ],
       "status": "REDIRECT",
       "last_checked": "2026-12-05"
     },
@@ -7929,7 +8391,7 @@
   ],
   "verified_at": "2026-12-05",
   "link_summary": {
-    "verified": 404,
+    "verified": 433,
     "redirect": 57,
     "broken": 0
   }

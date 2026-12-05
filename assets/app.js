@@ -278,7 +278,7 @@
     grid.appendChild(browseCard({
       route: "papers", label: "Selected articles", count: papers.length,
       miniClass: "row-docs", minis: pp.map(miniDoc), extra: papers.length - pp.length,
-      sub: "The foundational and applied papers behind the framework — TNA, FTNA, ATNA, HTNA and the human–AI studies.",
+      sub: "The foundational and applied papers behind the framework — TNA and its variants, the package papers, co-occurrence and temporal networks, complex dynamic systems and the human–AI studies.",
       cta: "All articles"
     }));
 

@@ -59,8 +59,8 @@
       "title": "Dynalytics: The Birth of a Framework for Rigorous Analytics of Dynamical Systems",
       "authors": "Saqr, López-Pernas & Misiejuk",
       "year": "2026",
-      "venue": "SSRN preprint",
-      "url": "https://doi.org/10.2139/ssrn.6832584",
+      "venue": "Innovations in Analytics of Learning Dynamics · Springer (pp. 3–17)",
+      "url": "https://doi.org/10.1007/978-3-032-34157-0_1",
       "blurb": "Introduces the Dynalytics framework — a family of models, a multi-level confirmatory testing battery, and the scientific-contract philosophy that ties the ecosystem together."
     },
     {
@@ -78,6 +78,38 @@
       "venue": "Applied Psychological Measurement (pp. 326–328)",
       "url": "https://doi.org/10.1177/01466216251348840",
       "blurb": "The official software paper for the tna R package — cite this when you use the package."
+    },
+    {
+      "title": "Nestimate: An R Package for Dynamic, Probabilistic, and High Order Network Analysis",
+      "authors": "Saqr, López-Pernas & Misiejuk",
+      "year": "2026",
+      "venue": "Applied Psychological Measurement",
+      "url": "https://doi.org/10.1177/01466216261472019",
+      "blurb": "The software paper for the Nestimate R package — one workflow for estimating psychological, transition, multi-cluster and higher-order networks from scales, event and ESM data. Cite this when you use the package."
+    },
+    {
+      "title": "Analyzing Complex Dynamic Systems with the R package codyna",
+      "authors": "Tikka, López-Pernas & Saqr",
+      "year": "2026",
+      "venue": "ResearchGate preprint",
+      "url": "https://doi.org/10.13140/RG.2.2.19126.56646",
+      "blurb": "The software paper for the codyna R package for complex dynamic systems analysis of time series and sequence data."
+    },
+    {
+      "title": "Modeling Dynamics of Learning and Learners with the Transition Network Analysis Toolkit",
+      "authors": "Misiejuk, López-Pernas, Araujo Oliveira & Saqr",
+      "year": "2026",
+      "venue": "Artificial Intelligence in Education (AIED) · Springer (pp. 9–15)",
+      "url": "https://doi.org/10.1007/978-3-032-29794-5_2",
+      "blurb": "A hands-on introduction to the Transition Network Analysis toolkit for modelling the dynamics of learning and learners."
+    },
+    {
+      "title": "Role Dynamics in Student–AI Collaboration: A Heterogeneous Transition Network Analysis Approach",
+      "authors": "López-Pernas, Misiejuk, Tikka & Saqr",
+      "year": "2026",
+      "venue": "Innovations in Analytics of Learning Dynamics · Springer (pp. 18–33)",
+      "url": "https://doi.org/10.1007/978-3-032-34157-0_2",
+      "blurb": "Uses heterogeneous TNA to model role dynamics in student–AI collaboration."
     },
     {
       "title": "Capturing the Process of Students' AI Interactions When Creating and Learning Complex Network Structures",
@@ -128,14 +160,6 @@
       "blurb": "Brings Transition Network Analysis into the Quantitative Ethnography toolkit — methodological synergies and boundaries."
     },
     {
-      "title": "Role Dynamics in Student-AI Collaboration: A Heterogeneous Transition Network Analysis Approach",
-      "authors": "López-Pernas, Misiejuk, Tikka & Saqr",
-      "year": "2025",
-      "venue": "SSRN preprint",
-      "url": "https://doi.org/10.2139/ssrn.6082190",
-      "blurb": "Uses heterogeneous TNA to model role dynamics in student–AI collaboration."
-    },
-    {
       "title": "Modeling the Dynamics and Impact of Human-AI Interactions with Attention Transition Network Analysis",
       "authors": "López-Pernas, Tikka, Misiejuk, Oliveira & Saqr",
       "year": "2025",
@@ -163,9 +187,57 @@
       "title": "Unpacking Vibe Coding: Help-Seeking Processes in Student–AI Interactions While Programming",
       "authors": "Rinja, Oliveira, López-Pernas, Saqr, Specht & Misiejuk",
       "year": "2026",
-      "venue": "arXiv preprint",
-      "url": "https://arxiv.org/abs/2604.27134",
+      "venue": "LNCS · Springer (pp. 515–530)",
+      "url": "https://doi.org/10.1007/978-3-032-29763-1_35",
       "blurb": "A Heterogeneous TNA of 19,418 interaction turns from 110 undergraduates, framing AI-assisted 'vibe coding' as help-seeking — top performers pursue instrumental inquiry that elicits tutor-like responses, while low performers fall into more passive patterns."
+    },
+    {
+      "title": "Modeling Observation Lens in Co-Occurrence Network Analysis: Four Window Approaches and Implementations",
+      "authors": "Misiejuk, Oliveira, Song, López-Pernas & Saqr",
+      "year": "2026",
+      "venue": "Innovations in Analytics of Learning Dynamics · Springer (pp. 34–50)",
+      "url": "https://doi.org/10.1007/978-3-032-34157-0_3",
+      "blurb": "Compares four co-occurrence windows (single-message, multi-message, fixed-duration and duration-gap) on dense and sparse collaboration data, showing how the window choice changes the network and its interpretation."
+    },
+    {
+      "title": "A Temporal Network Approach to Reveal the Longitudinal Dynamics of CSCL Group Regulation and Productive Collaboration",
+      "authors": "Saqr, López-Pernas & Törmänen",
+      "year": "2026",
+      "venue": "International Journal of Computer-Supported Collaborative Learning (pp. 237–270)",
+      "url": "https://doi.org/10.1007/s11412-025-09464-5",
+      "blurb": "Combines the relational and temporal sides of collaboration with temporal network analysis, sequence analysis and multilevel growth models to follow group regulation over time."
+    },
+    {
+      "title": "Stable Means, Shifting Patterns: Examining SRL Through a Complex Dynamic Systems Lens",
+      "authors": "López-Pernas, Conde, Milić & Saqr",
+      "year": "2026",
+      "venue": "Computers in Human Behavior Reports, 101038",
+      "url": "https://doi.org/10.1016/j.chbr.2026.101038",
+      "blurb": "Models self-regulated learning as a complex dynamic system from weekly surveys of 241 students in four courses, showing shifting patterns behind stable averages."
+    },
+    {
+      "title": "Early Warning Signals Appear Long Before Dropping Out: An Idiographic Approach Grounded in Complex Dynamic Systems Theory",
+      "authors": "Saqr, López-Pernas, Tikka & Spitzer",
+      "year": "2026",
+      "venue": "LAK ’26 · ACM (pp. 216–226)",
+      "url": "https://doi.org/10.1145/3785022.3785050",
+      "blurb": "Tests whether early warning signals of critical slowing down forecast disengagement before students drop out, using 1.67 million practice attempts."
+    },
+    {
+      "title": "Comparing Human and LLM Ordered Coding of Qualitative Data: How Coding Differences Cascade Through Temporal Analysis",
+      "authors": "Misiejuk, López-Pernas, Oliveira, Eagan & Saqr",
+      "year": "2026",
+      "venue": "Computers and Education: Artificial Intelligence, 100649",
+      "url": "https://doi.org/10.1016/j.caeai.2026.100649",
+      "blurb": "Compares human and generative-AI coding of ordered qualitative codes and traces how coding differences carry through to temporal analyses."
+    },
+    {
+      "title": "Mapping the Clinical Reasoning Process in Medical Simulations Using Multi-cluster Multi-layer Transition Network Analysis",
+      "authors": "Zhang, López-Pernas, Wang & Saqr",
+      "year": "2026",
+      "venue": "LNCS · Springer (pp. 267–272)",
+      "url": "https://doi.org/10.1007/978-3-032-37982-5_43",
+      "blurb": "Applies multi-cluster, multi-layer transition network analysis to map clinical reasoning in medical simulations."
     }
   ],
   "news": [
@@ -563,6 +635,21 @@
         "scopus",
         "openalex",
         "citation"
+      ]
+    },
+    {
+      "name": "scientometrics",
+      "dir": "scientometrics",
+      "ref": "origin/main",
+      "owner": "mohsaqr",
+      "docs": "https://pak.dynasite.org/scientometrics/",
+      "cran": false,
+      "tags": [
+        "scientometrics",
+        "bibliometric",
+        "literature",
+        "network",
+        "bibliometrix"
       ]
     },
     {
