@@ -457,9 +457,35 @@
       "title": "Twelve CarmNotes, listed from the CarmNote Store",
       "blurb": "The CarmNotes page now lists every note in the CarmNote Store. TNA, SNA and HTNA Pro estimate transition, social and heterogeneous networks and run offline. Nine AI notes (AI-assisted Coder, Automator, Coder, Documents, Extract, Generate, Multiagents, Process and Screener) support qualitative coding, review screening, extraction and data generation with a language model the researcher configures. Each card shows the latest release and opens the notebook in the browser.",
       "url": "https://dynasite.org/carmnotes"
+    },
+    {
+      "date": "2026-11-30",
+      "tag": "Software",
+      "title": "Centrality catalogue: 284 measures, each with a live example",
+      "blurb": "A new reference site with one page per node centrality measure — definition, formula, original paper, R code for cograph and an example computed in the browser. Upload your own network to compute and compare every measure online.",
+      "url": "https://saqr.me/centralities/"
     }
   ],
   "tools": [
+    {
+      "id": "centralities",
+      "kind": "Web catalogue",
+      "title": "Centrality catalogue — 284 network centrality measures",
+      "blurb": "One page per node centrality measure: definition, formula, original reference, R code for cograph and a live example computed in the browser with snajs. Upload your own network to compute and visualise every measure online.",
+      "url": "https://saqr.me/centralities/",
+      "links": {
+        "site": "https://saqr.me/centralities/",
+        "blog": "https://saqr.me/blog/2026/centrality-catalogue/"
+      },
+      "owner": "mohsaqr",
+      "tags": [
+        "centrality",
+        "networks",
+        "cograph",
+        "snajs",
+        "web"
+      ]
+    },
     {
       "id": "tnapy",
       "kind": "Python",

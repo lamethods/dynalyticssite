@@ -667,7 +667,7 @@
 
   function renderTools(view) {
     view.innerHTML = "";
-    view.appendChild(secHead("", "Tools & apps", "beyond R — Python, jamovi, Shiny"));
+    view.appendChild(secHead("", "Tools & apps", "beyond R — web, Python, jamovi, Shiny"));
     var l = el("div", "list");
     ofType("tool").forEach(function (e) { l.appendChild(linkItem(e.kind, e.title, e.blurb, e.url, "↗")); });
     view.appendChild(l);
