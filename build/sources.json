@@ -337,7 +337,7 @@
       "tag": "Software",
       "title": "htna: Heterogeneous Transition Network Analysis in R",
       "blurb": "The R package behind the Heterogeneous TNA papers. It models sequences that mix two or more actor groups (e.g. human and AI) within one interaction — a thin API over the Nestimate and cograph engines builds a transition network across the combined sequence while preserving the actor partition, so bootstrap, permutation, reliability, centrality and plotting treat each actor's codes as a distinct node group.",
-      "url": "https://sonsoles.me/htna/"
+      "url": "https://pak.dynasite.org/htna/"
     },
     {
       "date": "2026-03-17",
@@ -696,7 +696,7 @@
       "name": "litReview",
       "dir": "litReview",
       "owner": "sonsoleslp",
-      "docs": "https://sonsoles.me/litReview/",
+      "docs": "https://pak.dynasite.org/litReview/",
       "cran": true,
       "tags": [
         "literature-review",
@@ -1080,7 +1080,7 @@
       "type": "docsite",
       "title": "htna — documentation site (index)",
       "blurb": "Heterogeneous Transition Network Analysis pkgdown site.",
-      "url": "https://sonsoles.me/htna/index.html",
+      "url": "https://pak.dynasite.org/htna/index.html",
       "owner": "sonsoleslp",
       "tags": [
         "network",

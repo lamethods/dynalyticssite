@@ -1067,7 +1067,7 @@
       },
       "logo": "https://raw.githubusercontent.com/mohsaqr/Nestimate/main/man/figures/logo.png",
       "cran_version": "1.2.0",
-      "version": "1.3.12",
+      "version": "1.3.13",
       "authors": [
         "Mohammed Saqr",
         "Sonsoles López-Pernas",
@@ -2999,13 +2999,13 @@
       "type": "package",
       "title": "litReview — Summarizing Graphs for Literature Reviews",
       "blurb": "Summarizes and visualizes categorical data extracted during literature reviews and evidence syntheses, starting from a data frame with one row per study. Generates publication-ready bar, stacked bar, histogram, waffle, donut, treemap, alluvial, trend, co-occurrence, 'UpSet', tree, and study-by-criteria matrix figures, together with world maps and formatted summary tables. Plot functions return standard 'ggplot2' objects that can be further customized, and an interactive 'Shiny' application is included for building figures without writing code. Aims to help researchers report study characteristics consistently across many publications.",
-      "url": "https://sonsoles.me/litReview/",
+      "url": "https://pak.dynasite.org/litReview/",
       "links": {
         "cran": "https://CRAN.R-project.org/package=litReview",
         "github": "https://github.com/sonsoleslp/litReview",
-        "docs": "https://sonsoles.me/litReview/",
-        "reference": "https://sonsoles.me/litReview/reference/",
-        "articles": "https://sonsoles.me/litReview/articles/"
+        "docs": "https://pak.dynasite.org/litReview/",
+        "reference": "https://pak.dynasite.org/litReview/reference/",
+        "articles": "https://pak.dynasite.org/litReview/articles/"
       },
       "cran_version": "1.1.0",
       "version": "1.1.0",
@@ -3030,9 +3030,9 @@
       "type": "vignette",
       "title": "Getting Started with litReview",
       "blurb": "Article on the litReview documentation site.",
-      "url": "https://sonsoles.me/litReview/articles/litReview.html",
+      "url": "https://pak.dynasite.org/litReview/articles/litReview.html",
       "links": {
-        "article": "https://sonsoles.me/litReview/articles/litReview.html"
+        "article": "https://pak.dynasite.org/litReview/articles/litReview.html"
       },
       "date": "2026-07-30",
       "owner": "sonsoleslp",
@@ -3053,9 +3053,9 @@
       "type": "vignette",
       "title": "Bar charts",
       "blurb": "Article on the litReview documentation site.",
-      "url": "https://sonsoles.me/litReview/articles/bar.html",
+      "url": "https://pak.dynasite.org/litReview/articles/bar.html",
       "links": {
-        "article": "https://sonsoles.me/litReview/articles/bar.html"
+        "article": "https://pak.dynasite.org/litReview/articles/bar.html"
       },
       "date": "2026-07-30",
       "owner": "sonsoleslp",
@@ -3076,9 +3076,9 @@
       "type": "vignette",
       "title": "Stacked bar charts",
       "blurb": "Article on the litReview documentation site.",
-      "url": "https://sonsoles.me/litReview/articles/stacked-bar.html",
+      "url": "https://pak.dynasite.org/litReview/articles/stacked-bar.html",
       "links": {
-        "article": "https://sonsoles.me/litReview/articles/stacked-bar.html"
+        "article": "https://pak.dynasite.org/litReview/articles/stacked-bar.html"
       },
       "date": "2026-07-30",
       "owner": "sonsoleslp",
@@ -3099,9 +3099,9 @@
       "type": "vignette",
       "title": "Histograms",
       "blurb": "Article on the litReview documentation site.",
-      "url": "https://sonsoles.me/litReview/articles/histogram.html",
+      "url": "https://pak.dynasite.org/litReview/articles/histogram.html",
       "links": {
-        "article": "https://sonsoles.me/litReview/articles/histogram.html"
+        "article": "https://pak.dynasite.org/litReview/articles/histogram.html"
       },
       "date": "2026-07-30",
       "owner": "sonsoleslp",
@@ -3122,9 +3122,9 @@
       "type": "vignette",
       "title": "Waffle charts",
       "blurb": "Article on the litReview documentation site.",
-      "url": "https://sonsoles.me/litReview/articles/waffle.html",
+      "url": "https://pak.dynasite.org/litReview/articles/waffle.html",
       "links": {
-        "article": "https://sonsoles.me/litReview/articles/waffle.html"
+        "article": "https://pak.dynasite.org/litReview/articles/waffle.html"
       },
       "date": "2026-07-30",
       "owner": "sonsoleslp",
@@ -3145,9 +3145,9 @@
       "type": "vignette",
       "title": "Pie and donut charts",
       "blurb": "Article on the litReview documentation site.",
-      "url": "https://sonsoles.me/litReview/articles/pie.html",
+      "url": "https://pak.dynasite.org/litReview/articles/pie.html",
       "links": {
-        "article": "https://sonsoles.me/litReview/articles/pie.html"
+        "article": "https://pak.dynasite.org/litReview/articles/pie.html"
       },
       "date": "2026-07-30",
       "owner": "sonsoleslp",
@@ -3168,9 +3168,9 @@
       "type": "vignette",
       "title": "Co-occurrence heatmaps",
       "blurb": "Article on the litReview documentation site.",
-      "url": "https://sonsoles.me/litReview/articles/overlap.html",
+      "url": "https://pak.dynasite.org/litReview/articles/overlap.html",
       "links": {
-        "article": "https://sonsoles.me/litReview/articles/overlap.html"
+        "article": "https://pak.dynasite.org/litReview/articles/overlap.html"
       },
       "date": "2026-07-30",
       "owner": "sonsoleslp",
@@ -3191,9 +3191,9 @@
       "type": "vignette",
       "title": "UpSet plots",
       "blurb": "Article on the litReview documentation site.",
-      "url": "https://sonsoles.me/litReview/articles/upset.html",
+      "url": "https://pak.dynasite.org/litReview/articles/upset.html",
       "links": {
-        "article": "https://sonsoles.me/litReview/articles/upset.html"
+        "article": "https://pak.dynasite.org/litReview/articles/upset.html"
       },
       "date": "2026-07-30",
       "owner": "sonsoleslp",
@@ -3214,9 +3214,9 @@
       "type": "vignette",
       "title": "Trend charts",
       "blurb": "Article on the litReview documentation site.",
-      "url": "https://sonsoles.me/litReview/articles/trend.html",
+      "url": "https://pak.dynasite.org/litReview/articles/trend.html",
       "links": {
-        "article": "https://sonsoles.me/litReview/articles/trend.html"
+        "article": "https://pak.dynasite.org/litReview/articles/trend.html"
       },
       "date": "2026-07-30",
       "owner": "sonsoleslp",
@@ -3237,9 +3237,9 @@
       "type": "vignette",
       "title": "World maps",
       "blurb": "Article on the litReview documentation site.",
-      "url": "https://sonsoles.me/litReview/articles/map.html",
+      "url": "https://pak.dynasite.org/litReview/articles/map.html",
       "links": {
-        "article": "https://sonsoles.me/litReview/articles/map.html"
+        "article": "https://pak.dynasite.org/litReview/articles/map.html"
       },
       "date": "2026-07-30",
       "owner": "sonsoleslp",
@@ -3260,9 +3260,9 @@
       "type": "vignette",
       "title": "Alluvial diagrams",
       "blurb": "Article on the litReview documentation site.",
-      "url": "https://sonsoles.me/litReview/articles/alluvial.html",
+      "url": "https://pak.dynasite.org/litReview/articles/alluvial.html",
       "links": {
-        "article": "https://sonsoles.me/litReview/articles/alluvial.html"
+        "article": "https://pak.dynasite.org/litReview/articles/alluvial.html"
       },
       "date": "2026-07-30",
       "owner": "sonsoleslp",
@@ -3283,9 +3283,9 @@
       "type": "vignette",
       "title": "Treemaps",
       "blurb": "Article on the litReview documentation site.",
-      "url": "https://sonsoles.me/litReview/articles/treemap.html",
+      "url": "https://pak.dynasite.org/litReview/articles/treemap.html",
       "links": {
-        "article": "https://sonsoles.me/litReview/articles/treemap.html"
+        "article": "https://pak.dynasite.org/litReview/articles/treemap.html"
       },
       "date": "2026-07-30",
       "owner": "sonsoleslp",
@@ -3306,9 +3306,9 @@
       "type": "vignette",
       "title": "Coding matrices",
       "blurb": "Article on the litReview documentation site.",
-      "url": "https://sonsoles.me/litReview/articles/matrix.html",
+      "url": "https://pak.dynasite.org/litReview/articles/matrix.html",
       "links": {
-        "article": "https://sonsoles.me/litReview/articles/matrix.html"
+        "article": "https://pak.dynasite.org/litReview/articles/matrix.html"
       },
       "date": "2026-07-30",
       "owner": "sonsoleslp",
@@ -3329,9 +3329,9 @@
       "type": "vignette",
       "title": "Tree diagrams",
       "blurb": "Article on the litReview documentation site.",
-      "url": "https://sonsoles.me/litReview/articles/tree.html",
+      "url": "https://pak.dynasite.org/litReview/articles/tree.html",
       "links": {
-        "article": "https://sonsoles.me/litReview/articles/tree.html"
+        "article": "https://pak.dynasite.org/litReview/articles/tree.html"
       },
       "date": "2026-07-30",
       "owner": "sonsoleslp",
@@ -3352,9 +3352,9 @@
       "type": "vignette",
       "title": "Summary tables",
       "blurb": "Article on the litReview documentation site.",
-      "url": "https://sonsoles.me/litReview/articles/table.html",
+      "url": "https://pak.dynasite.org/litReview/articles/table.html",
       "links": {
-        "article": "https://sonsoles.me/litReview/articles/table.html"
+        "article": "https://pak.dynasite.org/litReview/articles/table.html"
       },
       "date": "2026-07-30",
       "owner": "sonsoleslp",
@@ -6237,7 +6237,7 @@
       "id": "book1::ch02-data",
       "type": "chapter",
       "title": "Ch 2 — Learning Analytics Data",
-      "blurb": "Learning analytics involves the combination of different types of data such as behavioral data, contextual data, performance data, and self-reported data to gain a comprehensive understanding of the learning process.",
+      "blurb": "In this chapter, we present the main types of data that are used in learning analytics research.",
       "url": "https://lamethods.github.io/book1/chapters/ch02-data/ch2-data.html",
       "links": {
         "read": "https://lamethods.github.io/book1/chapters/ch02-data/ch2-data.html",
@@ -6328,7 +6328,7 @@
       "id": "book1::ch06-data-visualization",
       "type": "chapter",
       "title": "Ch 6 — Data Visualization",
-      "blurb": "Visualizing data is central in learning analytics research, underpins learning dashboards, and is a prime method for reporting results and insights to stakeholders.",
+      "blurb": "Data visualization can be defined as “the representation and presentation of data that exploits our visual perception abilities in order to amplify cognition”.",
       "url": "https://lamethods.github.io/book1/chapters/ch06-data-visualization/ch6-viz.html",
       "links": {
         "read": "https://lamethods.github.io/book1/chapters/ch06-data-visualization/ch6-viz.html",
@@ -6374,7 +6374,7 @@
       "id": "book1::ch08-clustering",
       "type": "chapter",
       "title": "Ch 8 — Dissimilarity-based Clustering",
-      "blurb": "Clustering is a collective term which refers to a broad range of techniques aimed at uncovering patterns and subgroups within data.",
+      "blurb": "Cluster analysis is a term used to describe a broad range of techniques which have the goal of uncovering groups of observations in a data set.",
       "url": "https://lamethods.github.io/book1/chapters/ch08-clustering/ch8-clus.html",
       "links": {
         "read": "https://lamethods.github.io/book1/chapters/ch08-clustering/ch8-clus.html",
@@ -6420,7 +6420,7 @@
       "id": "book1::ch10-sequence-analysis",
       "type": "chapter",
       "title": "Ch 10 — Sequence Analysis",
-      "blurb": "Patterns exist everywhere in our life, from the sequence of genes to the order of steps in cooking recipes.",
+      "blurb": "Sequence analysis is a data mining technique that is increasingly gaining ground in learning analytics.",
       "url": "https://lamethods.github.io/book1/chapters/ch10-sequence-analysis/ch10-seq.html",
       "links": {
         "read": "https://lamethods.github.io/book1/chapters/ch10-sequence-analysis/ch10-seq.html",
@@ -6445,7 +6445,7 @@
       "id": "book1::ch11-vasstra",
       "type": "chapter",
       "title": "Ch 11 — VaSSTra Method",
-      "blurb": "Modeling a longitudinal process in educational research brings a lot of variability over time.",
+      "blurb": "Modeling a longitudinal process brings a lot of variability over time. The modeling procedure becomes even harder when we use multivariate continuous variables to model a single construct. For…",
       "url": "https://lamethods.github.io/book1/chapters/ch11-vasstra/ch11-vasstra.html",
       "links": {
         "read": "https://lamethods.github.io/book1/chapters/ch11-vasstra/ch11-vasstra.html",
@@ -6568,7 +6568,7 @@
       "id": "book1::ch16-community",
       "type": "chapter",
       "title": "Ch 16 — Community Detection",
-      "blurb": "The world is essentially social. Interactions, relationships and connections form the social fabric of the structure that makes it “social”. Nevertheless, the world is far from uniform or random. The…",
+      "blurb": "In the field of social network analysis, understanding interactions and group structures takes a center stage.",
       "url": "https://lamethods.github.io/book1/chapters/ch16-community/ch16-comm.html",
       "links": {
         "read": "https://lamethods.github.io/book1/chapters/ch16-community/ch16-comm.html",
@@ -6712,7 +6712,7 @@
       "id": "book1::ch22-conclusion",
       "type": "chapter",
       "title": "Ch 22 — Future of Learning Analytics",
-      "blurb": "Whereas the field of learning analytics has matured, several methodological and theoretical issues remain unresolved.",
+      "blurb": "Keywords: learning analytics, complex systems, individual differences",
       "url": "https://lamethods.github.io/book1/chapters/ch22-conclusion/ch22-conclusion.html",
       "links": {
         "read": "https://lamethods.github.io/book1/chapters/ch22-conclusion/ch22-conclusion.html",
@@ -7933,9 +7933,9 @@
       "tag": "Software",
       "title": "htna: Heterogeneous Transition Network Analysis in R",
       "blurb": "The R package behind the Heterogeneous TNA papers. It models sequences that mix two or more actor groups (e.g. human and AI) within one interaction — a thin API over the Nestimate and cograph engines builds a transition network across the combined sequence while preserving the actor partition, so bootstrap, permutation, reliability, centrality and plotting treat each actor's codes as a distinct node group.",
-      "url": "https://sonsoles.me/htna/",
+      "url": "https://pak.dynasite.org/htna/",
       "links": {
-        "read": "https://sonsoles.me/htna/"
+        "read": "https://pak.dynasite.org/htna/"
       },
       "tags": [
         "news",
@@ -8319,7 +8319,7 @@
       "type": "docsite",
       "title": "htna — documentation site (index)",
       "blurb": "Heterogeneous Transition Network Analysis pkgdown site.",
-      "url": "https://sonsoles.me/htna/index.html",
+      "url": "https://pak.dynasite.org/htna/index.html",
       "owner": "sonsoleslp",
       "tags": [
         "network",
@@ -8327,7 +8327,7 @@
         "heterogeneous"
       ],
       "links": {
-        "link": "https://sonsoles.me/htna/index.html"
+        "link": "https://pak.dynasite.org/htna/index.html"
       },
       "status": "VERIFIED",
       "last_checked": "2026-12-05"
@@ -8391,7 +8391,7 @@
   ],
   "verified_at": "2026-12-05",
   "link_summary": {
-    "verified": 433,
+    "verified": 432,
     "redirect": 57,
     "broken": 0
   }
