@@ -594,65 +594,99 @@ a.item:hover .ititle { text-decoration: underline; text-underline-offset: 2px; }
 
 /* ---------- CarmNotes overview ---------- */
 .carm-hero {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, .52fr); gap: 54px;
-  align-items: end; padding: 54px 0 42px; border-bottom: 1px solid var(--fg);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, .62fr);
+  column-gap: 56px; row-gap: 14px; align-items: start;
+  padding: 44px 0 38px; border-bottom: 1px solid var(--fg);
 }
+.carm-hero .site-kicker { grid-column: 1 / -1; margin: 0; }
 .carm-hero h2 {
   max-width: 13ch; margin: 0; font-family: var(--display);
-  font-size: clamp(38px, 6.7vw, 68px); font-weight: 600; letter-spacing: -.045em; line-height: .98;
+  font-size: clamp(38px, 6.2vw, 64px); font-weight: 600; letter-spacing: -.04em; line-height: 1;
 }
-.carm-hero-copy { align-self: end; }
+.carm-hero-copy { padding-top: 6px; }
 .carm-hero-copy p {
-  margin: 0 0 22px; color: var(--fg2); font-size: 15.5px; line-height: 1.65;
+  margin: 0 0 22px; color: var(--fg2); font-size: 15px; line-height: 1.6;
 }
 .carm-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .carm-action {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 40px;
-  padding: 9px 15px; border: 1px solid var(--fg); font-family: var(--mono);
-  font-size: 10.5px; letter-spacing: .04em; color: var(--fg); transition: background .15s, color .15s;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 38px;
+  padding: 8px 14px; border: 1px solid var(--fg); font-family: var(--mono);
+  font-size: 10.5px; letter-spacing: .04em; color: var(--fg); white-space: nowrap;
+  transition: background .15s, color .15s;
 }
 .carm-action.primary, .carm-action:hover { background: var(--fg); color: var(--bg); }
 .carm-principles {
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
   border-bottom: 1px solid var(--fg);
 }
-.carm-principle { padding: 24px 18px 25px 0; }
+.carm-principle { padding: 20px 18px 22px 0; }
 .carm-principle + .carm-principle { padding-left: 18px; border-left: 1px solid var(--line); }
 .carm-principle strong {
-  display: block; margin-bottom: 8px; font-family: var(--display); font-size: 20px; font-weight: 600;
+  display: block; margin-bottom: 6px; font-family: var(--display); font-size: 19px;
+  font-weight: 600; line-height: 1.2;
 }
-.carm-principle span { color: var(--fg3); font-size: 12.5px; line-height: 1.5; }
-.carm-section { padding-top: 40px; }
+.carm-principle span { display: block; color: var(--fg3); font-size: 12.5px; line-height: 1.5; }
+.carm-section { padding-top: 44px; scroll-margin-top: 16px; }
 .carm-section-head {
   display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 18px;
 }
 .carm-section-head h2 {
-  margin: 0; font-family: var(--display); font-size: clamp(29px, 4vw, 42px);
-  font-weight: 600; letter-spacing: -.025em;
+  margin: 0; font-family: var(--display); font-size: clamp(28px, 3.6vw, 38px);
+  font-weight: 600; letter-spacing: -.025em; line-height: 1.1; white-space: nowrap;
 }
-.carm-section-head p { max-width: 52ch; margin: 0; color: var(--fg2); font-size: 13.5px; line-height: 1.55; }
-.carm-card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.carm-card-grid .site-description { min-height: 0; -webkit-line-clamp: unset; }
-.carm-monogram {
-  border: 1px solid var(--line); font-family: var(--display); font-size: 25px; font-weight: 600;
+.carm-count {
+  margin-left: 6px; font-family: var(--mono); font-size: 13px; font-weight: 400;
+  letter-spacing: 0; color: var(--fg3); vertical-align: middle;
 }
+.carm-section-head p { max-width: 56ch; margin: 0; color: var(--fg2); font-size: 13.5px; line-height: 1.55; }
+.carm-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--fg); }
+.carm-row {
+  display: grid; grid-template-columns: 240px minmax(0, 1fr) 150px; gap: 28px;
+  padding: 20px 0; border-bottom: 1px solid var(--line);
+}
+.carm-id h3 {
+  margin: 0; font-family: var(--display); font-size: 22px; font-weight: 600;
+  letter-spacing: -.02em; line-height: 1.15;
+}
+.carm-id p {
+  margin: 5px 0 0; color: var(--fg2); font-size: 13px; line-height: 1.4;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.carm-desc {
+  margin: 0; color: var(--fg2); font-size: 14px; line-height: 1.55; min-height: 3.1em;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.carm-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 11px; }
+.carm-link { font-family: var(--mono); font-size: 11px; color: var(--fg3); white-space: nowrap; }
+.carm-link:hover { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+.carm-link.primary { color: var(--fg); font-weight: 700; }
+.carm-meta { margin: 0; display: grid; gap: 5px; align-content: start; }
+.carm-meta div { display: flex; justify-content: space-between; gap: 10px; }
+.carm-meta dt, .carm-meta dd {
+  margin: 0; font-family: var(--mono); font-size: 10.5px; line-height: 1.5; white-space: nowrap;
+}
+.carm-meta dt { color: var(--fg3); }
+.carm-meta dd { color: var(--fg); text-align: right; }
 .carm-note {
-  margin: 34px 0 0; padding: 21px 0; border-top: 1px solid var(--line);
+  margin: 40px 0 0; padding: 21px 0; border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line); color: var(--fg2); font-size: 13.5px; line-height: 1.6;
 }
 .carm-note strong { color: var(--fg); }
 
 @media (max-width: 760px) {
-  .carm-hero { grid-template-columns: 1fr; gap: 26px; }
+  .carm-hero { grid-template-columns: 1fr; row-gap: 18px; }
   .carm-principles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .carm-principle:nth-child(3) { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
   .carm-principle:nth-child(4) { border-top: 1px solid var(--line); }
-  .carm-card-grid { grid-template-columns: 1fr; }
+  .carm-row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .carm-desc { min-height: 0; -webkit-line-clamp: 3; }
+  .carm-meta { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+  .carm-meta div { justify-content: flex-start; }
   .carm-section-head { display: block; }
   .carm-section-head p { margin-top: 10px; }
 }
 @media (max-width: 480px) {
-  .carm-hero { padding-top: 36px; }
+  .carm-hero { padding-top: 32px; }
   .carm-principles { grid-template-columns: 1fr; }
   .carm-principle, .carm-principle + .carm-principle {
     padding: 17px 0; border-left: 0; border-top: 1px solid var(--line);

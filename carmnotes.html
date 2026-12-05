@@ -6,8 +6,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>CarmNotes — Dynalytics</title>
   <link rel="canonical" href="/carmnotes" />
-  <meta name="description" content="CarmNote portable, reproducible, single-file computational notebooks for transition and social network analysis." />
+  <meta name="description" content="CarmNote: portable, reproducible single-file notebooks for transition, heterogeneous and social network analysis, and for research work with language models." />
   <meta name="theme-color" content="#ffffff" id="theme-color" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
   <script>
     (function () {
       try {
@@ -21,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/style.css?v=f01b5c88" />
+  <link rel="stylesheet" href="assets/style.css?v=0ac2d6a6" />
 </head>
 <body class="site-page">
   <div class="wrap">
@@ -54,80 +55,241 @@
 
     <main>
       <section class="carm-hero" aria-labelledby="carm-heading">
-        <div>
-          <p class="site-kicker">CarmNotes · Analysis without installation</p>
-          <h2 id="carm-heading">A notebook you can carry, open, and reproduce.</h2>
-        </div>
+        <p class="site-kicker">CarmNotes · Analysis without installation</p>
+        <h2 id="carm-heading">A notebook you can carry, open, and reproduce.</h2>
         <div class="carm-hero-copy">
-          <p>CarmNote is a family of interactive notebooks for statistical and network analysis. Each notebook is a self-contained HTML file that runs in the browser—even offline—with the analysis, results, and narrative kept together.</p>
+          <p>CarmNote is a family of interactive notebooks for research analysis. Each notebook is a single HTML file that runs in the browser, with the data, the analysis, the results and the narrative kept together. The analytics notes estimate network and sequence models; the AI notes put language models to work on coding, screening, extraction and generation.</p>
           <div class="carm-actions">
-            <a class="carm-action primary" href="https://lacarm.com/CarmNote/">Explore CarmNote ↗</a>
-            <a class="carm-action" href="https://github.com/mohsaqr/CarmNote-TNA">View source ↗</a>
+            <a class="carm-action primary" href="https://carmstore.lacarm.com/">CarmNote Store ↗</a>
+            <a class="carm-action" href="https://lacarm.com/CarmNote/">lacarm.com ↗</a>
           </div>
         </div>
       </section>
 
       <section class="carm-principles" aria-label="CarmNote principles">
-        <div class="carm-principle"><strong>Contained</strong><span>Data, analysis, figures, and notes stay in one portable document.</span></div>
-        <div class="carm-principle"><strong>Architecture-driven</strong><span>Every notebook is built around a clear analytical workflow.</span></div>
-        <div class="carm-principle"><strong>Runnable</strong><span>Open it in a modern browser and work locally, with no server required.</span></div>
-        <div class="carm-principle"><strong>Model-based</strong><span>Purpose-built methods turn raw relational and sequential data into evidence.</span></div>
+        <div class="carm-principle"><strong>Contained</strong><span>Data, analysis, figures and notes stay in one portable document.</span></div>
+        <div class="carm-principle"><strong>Runnable</strong><span>Open it in a modern browser and work locally; nothing to install.</span></div>
+        <div class="carm-principle"><strong>Validated</strong><span>Analytics notes are checked numerically against the reference R packages.</span></div>
+        <div class="carm-principle"><strong>Versioned</strong><span>Every release is published in the CarmNote Store with its version and checksum.</span></div>
       </section>
 
-      <section class="carm-section" aria-labelledby="notebooks-heading">
+      <!-- carmnotes:start -->
+
+      <section class="carm-section" id="analytics" aria-labelledby="analytics-heading">
         <div class="carm-section-head">
-          <h2 id="notebooks-heading">Choose your notebook.</h2>
-          <p>Start in the browser, read the documentation, or download a release for fully offline use.</p>
+          <h2 id="analytics-heading">Analytics <span class="carm-count">3</span></h2>
+          <p>Network and sequence analysis, numerically validated against the reference R packages.</p>
         </div>
-        <div class="carm-card-grid">
-          <article class="site-card">
-            <div class="site-card-top">
-              <div class="site-identity">
-                <div class="site-logo carm-monogram" aria-hidden="true">T</div>
-                <div>
-                  <h3 class="site-name">CarmNote TNA</h3>
-                  <p class="site-title">Transition and sequence analysis</p>
-                </div>
-              </div>
-              <span class="site-status development">Notebook</span>
+        <ol class="carm-list">
+          <li class="carm-row" id="note-tna">
+            <div class="carm-id">
+              <h3>TNA</h3>
+              <p>Transition network analysis of sequence data</p>
             </div>
-            <p class="site-description">Build transition networks, describe and compare sequences, discover patterns, test groups, and explore higher-order structure in one reproducible workspace.</p>
-            <div class="site-card-facts"><span>Offline capable</span><span>Single HTML file</span></div>
-            <div class="site-card-links">
-              <a class="site-link primary" href="https://lacarm.com/CarmNote/tna/">Open notebook <span class="site-link-arrow">↗</span></a>
-              <a class="site-link" href="https://lacarm.com/CarmNote/tna/docs/">Documentation <span class="site-link-arrow">↗</span></a>
-              <a class="site-link" href="https://github.com/mohsaqr/CarmNote-TNA">Source <span class="site-link-arrow">↗</span></a>
+            <div class="carm-body">
+              <p class="carm-desc">CarmNote TNA estimates transition networks from sequence data and analyses them in a single HTML file that runs in the browser. Network estimation is combined with resampling-based validation, group comparison, pattern mining, process mining and higher-order Markov models.</p>
+              <div class="carm-links"><a class="carm-link primary" href="https://lacarm.com/CarmNote/tna/">Open notebook&nbsp;↗</a><a class="carm-link" href="https://carmstore.lacarm.com/#/note/tna">Download&nbsp;↗</a><a class="carm-link" href="https://lacarm.com/CarmNote/tna/docs/">Documentation&nbsp;↗</a><a class="carm-link" href="https://github.com/mohsaqr/CarmNote-TNA">Releases&nbsp;↗</a></div>
             </div>
-          </article>
+            <dl class="carm-meta">
+              <div><dt>Version</dt><dd>2.6.0</dd></div>
+              <div><dt>Released</dt><dd>2 Dec 2026</dd></div>
+              <div><dt>Runs</dt><dd>Offline</dd></div>
+            </dl>
+          </li>
 
-          <article class="site-card">
-            <div class="site-card-top">
-              <div class="site-identity">
-                <div class="site-logo carm-monogram" aria-hidden="true">S</div>
-                <div>
-                  <h3 class="site-name">CarmNote SNA</h3>
-                  <p class="site-title">Social network analysis</p>
-                </div>
-              </div>
-              <span class="site-status development">Notebook</span>
+          <li class="carm-row" id="note-sna">
+            <div class="carm-id">
+              <h3>SNA</h3>
+              <p>Social network analysis of edge lists and co-occurrence data</p>
             </div>
-            <p class="site-description">Move from edge lists to network structure, visualisation, centrality, communities, and reporting in a portable browser-based analysis document.</p>
-            <div class="site-card-facts"><span>Offline capable</span><span>Single HTML file</span></div>
-            <div class="site-card-links">
-              <a class="site-link primary" href="https://lacarm.com/CarmNote/sna/">Open notebook <span class="site-link-arrow">↗</span></a>
-              <a class="site-link" href="https://lacarm.com/CarmNote/sna/docs/">Documentation <span class="site-link-arrow">↗</span></a>
-              <a class="site-link" href="https://github.com/mohsaqr/CarmNote-SNA">Source <span class="site-link-arrow">↗</span></a>
+            <div class="carm-body">
+              <p class="carm-desc">CarmNote SNA is a single-file notebook for social network analysis. Networks are built from an edge list, from co-occurrence data or from a random graph model, and are analysed with graph-level metrics, node centrality indices, community detection and clique enumeration. All computation runs in the browser on the snajs engine.</p>
+              <div class="carm-links"><a class="carm-link primary" href="https://lacarm.com/CarmNote/sna/">Open notebook&nbsp;↗</a><a class="carm-link" href="https://carmstore.lacarm.com/#/note/sna">Download&nbsp;↗</a><a class="carm-link" href="https://lacarm.com/CarmNote/sna/docs/">Documentation&nbsp;↗</a><a class="carm-link" href="https://github.com/mohsaqr/CarmNote-SNA">Releases&nbsp;↗</a></div>
             </div>
-          </article>
-        </div>
+            <dl class="carm-meta">
+              <div><dt>Version</dt><dd>2.1.30</dd></div>
+              <div><dt>Released</dt><dd>23 Nov 2026</dd></div>
+              <div><dt>Runs</dt><dd>Offline</dd></div>
+            </dl>
+          </li>
+
+          <li class="carm-row" id="note-htna-pro">
+            <div class="carm-id">
+              <h3>HTNA Pro</h3>
+              <p>Transition networks for processes with several actor types</p>
+            </div>
+            <div class="carm-body">
+              <p class="carm-desc">CarmNote HTNA Pro estimates heterogeneous transition networks from event data in which each event belongs to an actor type, such as a human or an AI. The actor partition is part of the model and is carried through description, clustering, validation, comparison, pattern mining and higher-order analysis.</p>
+              <div class="carm-links"><a class="carm-link primary" href="https://lacarm.com/CarmNote/htna/">Open notebook&nbsp;↗</a><a class="carm-link" href="https://carmstore.lacarm.com/#/note/htna-pro">Download&nbsp;↗</a><a class="carm-link" href="https://sonsoles.me/htna/">Documentation&nbsp;↗</a></div>
+            </div>
+            <dl class="carm-meta">
+              <div><dt>Version</dt><dd>0.9.42</dd></div>
+              <div><dt>Released</dt><dd>17 Nov 2026</dd></div>
+              <div><dt>Runs</dt><dd>Offline</dd></div>
+            </dl>
+          </li>
+        </ol>
       </section>
 
-      <p class="carm-note"><strong>Private by design.</strong> CarmNotes run locally in your browser. You can keep the notebook, its data, and its working state together without sending the analysis to a hosted computation service.</p>
+      <section class="carm-section" id="handai" aria-labelledby="handai-heading">
+        <div class="carm-section-head">
+          <h2 id="handai-heading">AI notes <span class="carm-count">9</span></h2>
+          <p>Utility notes for research work with language models. Each note calls a model that the researcher configures; API keys stay in memory and are never written to the file.</p>
+        </div>
+        <ol class="carm-list">
+          <li class="carm-row" id="note-coder">
+            <div class="carm-id">
+              <h3>Coder</h3>
+              <p>Deductive qualitative coding with a fixed codebook</p>
+            </div>
+            <div class="carm-body">
+              <p class="carm-desc">CarmNote Coder applies a fixed qualitative codebook to every selected row of a dataset with a language model. Replies are mapped onto the codebook so that labels outside it never enter the results, and the coding is compared per code with a human-coded column by percent agreement, precision, recall, F1, Cohen&#39;s kappa, Gwet&#39;s AC1 and Krippendorff&#39;s alpha.</p>
+              <div class="carm-links"><a class="carm-link primary" href="https://lacarm.com/CarmNote/handai/notebooks/CarmCoder.html">Open notebook&nbsp;↗</a><a class="carm-link" href="https://carmstore.lacarm.com/#/note/coder">Download&nbsp;↗</a><a class="carm-link" href="https://lacarm.com/CarmNote/handai/coder/">About&nbsp;↗</a></div>
+            </div>
+            <dl class="carm-meta">
+              <div><dt>Version</dt><dd>1.29.0</dd></div>
+              <div><dt>Released</dt><dd>14 Nov 2026</dd></div>
+              <div><dt>Runs</dt><dd>With your AI model</dd></div>
+            </dl>
+          </li>
+
+          <li class="carm-row" id="note-documents">
+            <div class="carm-id">
+              <h3>Documents</h3>
+              <p>One instruction applied to many documents</p>
+            </div>
+            <div class="carm-body">
+              <p class="carm-desc">CarmNote Documents applies one instruction to each of many documents with a language model and returns free text, Markdown, a Moodle GIFT question bank or a table with one row per extracted record. PDF and Word files are read in the browser, and a per-cell reading scope sets how much of each document one call sees.</p>
+              <div class="carm-links"><a class="carm-link primary" href="https://lacarm.com/CarmNote/handai/notebooks/CarmDocuments.html">Open notebook&nbsp;↗</a><a class="carm-link" href="https://carmstore.lacarm.com/#/note/documents">Download&nbsp;↗</a><a class="carm-link" href="https://lacarm.com/CarmNote/handai/documents/">About&nbsp;↗</a></div>
+            </div>
+            <dl class="carm-meta">
+              <div><dt>Version</dt><dd>1.31.0</dd></div>
+              <div><dt>Released</dt><dd>14 Nov 2026</dd></div>
+              <div><dt>Runs</dt><dd>With your AI model</dd></div>
+            </dl>
+          </li>
+
+          <li class="carm-row" id="note-extract">
+            <div class="carm-id">
+              <h3>Extract</h3>
+              <p>Structured extraction from dataset rows</p>
+            </div>
+            <div class="carm-body">
+              <p class="carm-desc">CarmNote Extract applies a language model to the rows of a tabular dataset and returns declared fields as new columns. Each selected row is sent as a JSON object of the chosen columns in one call, and the declared schema names the result columns whatever keys the model returns.</p>
+              <div class="carm-links"><a class="carm-link primary" href="https://lacarm.com/CarmNote/handai/notebooks/CarmExtract.html">Open notebook&nbsp;↗</a><a class="carm-link" href="https://carmstore.lacarm.com/#/note/extract">Download&nbsp;↗</a><a class="carm-link" href="https://lacarm.com/CarmNote/handai/extract/">About&nbsp;↗</a></div>
+            </div>
+            <dl class="carm-meta">
+              <div><dt>Version</dt><dd>1.25.0</dd></div>
+              <div><dt>Released</dt><dd>14 Nov 2026</dd></div>
+              <div><dt>Runs</dt><dd>With your AI model</dd></div>
+            </dl>
+          </li>
+
+          <li class="carm-row" id="note-generate">
+            <div class="carm-id">
+              <h3>Generate</h3>
+              <p>Synthetic datasets, documents and question banks</p>
+            </div>
+            <div class="carm-body">
+              <p class="carm-desc">CarmNote Generate produces synthetic records, free text, Markdown or a Moodle GIFT question bank with a language model from a written description. Structured output follows an ordered column schema, is generated in token-sized batches, and is checked afterwards for duplicate records, blank cells and unparseable numbers.</p>
+              <div class="carm-links"><a class="carm-link primary" href="https://lacarm.com/CarmNote/handai/notebooks/CarmGenerate.html">Open notebook&nbsp;↗</a><a class="carm-link" href="https://carmstore.lacarm.com/#/note/generate">Download&nbsp;↗</a><a class="carm-link" href="https://lacarm.com/CarmNote/handai/generate/">About&nbsp;↗</a></div>
+            </div>
+            <dl class="carm-meta">
+              <div><dt>Version</dt><dd>1.24.0</dd></div>
+              <div><dt>Released</dt><dd>14 Nov 2026</dd></div>
+              <div><dt>Runs</dt><dd>With your AI model</dd></div>
+            </dl>
+          </li>
+
+          <li class="carm-row" id="note-process">
+            <div class="carm-id">
+              <h3>Process</h3>
+              <p>AI processing of tabular data, row by row</p>
+            </div>
+            <div class="carm-body">
+              <p class="carm-desc">CarmNote Process applies a language model to every row of a tabular dataset. Each row is read from selected columns, processed under a defined persona and task, and returned as one or more typed outputs that are checked against their declared ranges and allowed values.</p>
+              <div class="carm-links"><a class="carm-link primary" href="https://lacarm.com/CarmNote/handai/notebooks/CarmProcess.html">Open notebook&nbsp;↗</a><a class="carm-link" href="https://carmstore.lacarm.com/#/note/process">Download&nbsp;↗</a><a class="carm-link" href="https://lacarm.com/CarmNote/handai/process/">About&nbsp;↗</a></div>
+            </div>
+            <dl class="carm-meta">
+              <div><dt>Version</dt><dd>2.17.0</dd></div>
+              <div><dt>Released</dt><dd>14 Nov 2026</dd></div>
+              <div><dt>Runs</dt><dd>With your AI model</dd></div>
+            </dl>
+          </li>
+
+          <li class="carm-row" id="note-multiagents">
+            <div class="carm-id">
+              <h3>Multiagents</h3>
+              <p>Multi-agent language-model workflows over a prompt or a dataset</p>
+            </div>
+            <div class="carm-body">
+              <p class="carm-desc">CarmNote Multiagents runs a team of language-model agents over a single prompt or over every row of a dataset. Agents are combined in a sequential chain, as parallel workers whose outputs a judge agent reconciles, or along a custom acyclic dependency graph, and every agent&#39;s output is kept beside the final answer.</p>
+              <div class="carm-links"><a class="carm-link primary" href="https://lacarm.com/CarmNote/handai/notebooks/CarmMultiagents.html">Open notebook&nbsp;↗</a><a class="carm-link" href="https://carmstore.lacarm.com/#/note/multiagents">Download&nbsp;↗</a><a class="carm-link" href="https://lacarm.com/CarmNote/handai/multiagents/">About&nbsp;↗</a></div>
+            </div>
+            <dl class="carm-meta">
+              <div><dt>Version</dt><dd>1.27.0</dd></div>
+              <div><dt>Released</dt><dd>11 Nov 2026</dd></div>
+              <div><dt>Runs</dt><dd>With your AI model</dd></div>
+            </dl>
+          </li>
+
+          <li class="carm-row" id="note-aicoder">
+            <div class="carm-id">
+              <h3>AI-assisted Coder</h3>
+              <p>Human and AI qualitative coding, row by row</p>
+            </div>
+            <div class="carm-body">
+              <p class="carm-desc">CarmNote AI-assisted Coder supports interactive qualitative coding in which a language model suggests codes from a fixed codebook and the researcher decides, one row at a time. Human decisions and AI suggestions are stored separately, and the two coders are compared per code by percent agreement, precision, recall, F1, Cohen&#39;s kappa, Gwet&#39;s AC1 and Krippendorff&#39;s alpha.</p>
+              <div class="carm-links"><a class="carm-link primary" href="https://lacarm.com/CarmNote/handai/notebooks/CarmAiCoder.html">Open notebook&nbsp;↗</a><a class="carm-link" href="https://carmstore.lacarm.com/#/note/aicoder">Download&nbsp;↗</a><a class="carm-link" href="https://lacarm.com/CarmNote/handai/aicoder/">About&nbsp;↗</a></div>
+            </div>
+            <dl class="carm-meta">
+              <div><dt>Version</dt><dd>1.31.0</dd></div>
+              <div><dt>Released</dt><dd>6 Nov 2026</dd></div>
+              <div><dt>Runs</dt><dd>With your AI model</dd></div>
+            </dl>
+          </li>
+
+          <li class="carm-row" id="note-automator">
+            <div class="carm-id">
+              <h3>Automator</h3>
+              <p>Chained AI steps over documents and records</p>
+            </div>
+            <div class="carm-body">
+              <p class="carm-desc">CarmNote Automator applies an ordered pipeline of language-model steps to every unit of a dataset, where a unit is a table row or one document. Each step is a named plain-language task that writes one output column, and each later step can read the unit&#39;s source together with the answers of the earlier steps.</p>
+              <div class="carm-links"><a class="carm-link primary" href="https://lacarm.com/CarmNote/handai/notebooks/CarmAutomator.html">Open notebook&nbsp;↗</a><a class="carm-link" href="https://carmstore.lacarm.com/#/note/automator">Download&nbsp;↗</a><a class="carm-link" href="https://lacarm.com/CarmNote/handai/automator/">About&nbsp;↗</a></div>
+            </div>
+            <dl class="carm-meta">
+              <div><dt>Version</dt><dd>1.24.0</dd></div>
+              <div><dt>Released</dt><dd>6 Nov 2026</dd></div>
+              <div><dt>Runs</dt><dd>With your AI model</dd></div>
+            </dl>
+          </li>
+
+          <li class="carm-row" id="note-screener">
+            <div class="carm-id">
+              <h3>Screener</h3>
+              <p>Title and abstract screening for systematic reviews</p>
+            </div>
+            <div class="carm-body">
+              <p class="carm-desc">CarmNote Screener supports the title and abstract screening stage of a systematic review. References are imported from database and reference-manager exports, deduplicated, and screened by keyboard into include, maybe and exclude, with weighted keywords, an in-page relevance ranking and an optional advisory language-model pass; two reviewers&#39; decisions are compared with Cohen&#39;s kappa, and the counts are reported as a PRISMA flow diagram.</p>
+              <div class="carm-links"><a class="carm-link primary" href="https://lacarm.com/CarmNote/handai/notebooks/CarmScreener.html">Open notebook&nbsp;↗</a><a class="carm-link" href="https://carmstore.lacarm.com/#/note/screener">Download&nbsp;↗</a></div>
+            </div>
+            <dl class="carm-meta">
+              <div><dt>Version</dt><dd>0.19.0</dd></div>
+              <div><dt>Released</dt><dd>6 Nov 2026</dd></div>
+              <div><dt>Runs</dt><dd>With your AI model</dd></div>
+            </dl>
+          </li>
+        </ol>
+      </section>
+      <!-- carmnotes:end -->
+
+      <p class="carm-note"><strong>Where your data goes.</strong> The analytics notes run entirely in your browser and work offline: no data leaves your computer. The AI notes send the text you select only to the language model you configure — a hosted provider or a local model — and keep API keys in memory, never in the file.</p>
     </main>
 
     <footer class="foot">
-      <div>CarmNote · Part of the Dynalytics ecosystem</div>
-      <div><a href="https://lacarm.com/CarmNote/">Canonical CarmNote site ↗</a></div>
+      <div>CarmNote · Part of the Dynalytics ecosystem · Notes and versions from the CarmNote Store</div>
+      <div><a href="https://carmstore.lacarm.com/">CarmNote Store ↗</a></div>
     </footer>
   </div>
 

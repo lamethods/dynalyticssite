@@ -371,6 +371,20 @@
       "title": "CarmNote released: portable analysis in a single HTML file",
       "blurb": "CarmNote is now available: a family of interactive, reproducible notebooks for transition and social network analysis. Each notebook is a self-contained HTML file that runs locally in a browser—even offline—keeping data, analysis, figures, results, and notes together. The first releases include CarmNote TNA and CarmNote SNA, with guided workflows and complete documentation.",
       "url": "https://pak.dynasite.org/carmnotes"
+    },
+    {
+      "date": "2026-11-26",
+      "tag": "Software",
+      "title": "Twelve CRAN releases in November",
+      "blurb": "Twelve packages had new versions on CRAN in November: latents 1.1.9 (1 November), tna 1.5.8 (16 November), bibnets 0.7.0, cooccure 0.5.0, snakeplot 0.4.0, sbert 0.6.0 and transitiontrees 0.2.0 (17 November), lagdynamics 0.35.0 and psychnets 0.8.2 (18 November), cograph 2.7.17 (19 November), htna 0.3.7 (20 November) and Nestimate 1.2.0 (26 November). Their documentation sites now carry 144 articles between them, including new worked cases for htna, snakeplot, cooccure, transitiontrees, lagdynamics and sbert. Update with install.packages(); each documentation site lists what changed.",
+      "url": "https://dynasite.org/#/package-sites"
+    },
+    {
+      "date": "2026-12-05",
+      "tag": "Software",
+      "title": "Twelve CarmNotes, listed from the CarmNote Store",
+      "blurb": "The CarmNotes page now lists every note in the CarmNote Store. TNA, SNA and HTNA Pro estimate transition, social and heterogeneous networks and run offline. Nine AI notes (AI-assisted Coder, Automator, Coder, Documents, Extract, Generate, Multiagents, Process and Screener) support qualitative coding, review screening, extraction and data generation with a language model the researcher configures. Each card shows the latest release and opens the notebook in the browser.",
+      "url": "https://dynasite.org/carmnotes"
     }
   ],
   "tools": [

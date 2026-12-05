@@ -186,6 +186,12 @@ titles{ slug: "Chapter Title" }`.
   (`HANDOFF.md`, `LEARNINGS.md`, `CHANGES.md`).
 - **Re-harvest needs siblings.** `harvest.mjs` reads `../<pkg>/DESCRIPTION`; run
   it from a full workspace checkout, not a standalone clone of this repo.
+- **CarmNotes come from the CarmNote Store, not `sources.json`.** The note cards
+  on `carmnotes.html` (between `<!-- carmnotes:start -->` and `<!-- carmnotes:end -->`)
+  are generated from `https://carmstore.lacarm.com/api/catalogue` by
+  `npm run carmnotes` (also part of `build` and `all`). A new note or release
+  reaches the page once it is pushed to the store and this is rerun; never
+  hand-edit the cards. The rest of the page (hero, principles, note) is hand-written.
 
 ---
 
