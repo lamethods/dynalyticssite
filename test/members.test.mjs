@@ -1,0 +1,290 @@
+// Tests for the membership service (members-service/) and the pages that use it.  `npm test`
+//
+// The pure parts (lib.mjs) are tested directly. The service is run end to end on
+// ephemeral ports against a fake ORCID (OAuth token + public record API), through
+// sign-in, application, review, publication, change and withdrawal.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import {
+  isOrcid, sign, unsign, validateApplication, decodePhoto, jpegSize, fromOrcidRecord, LIMITS
+} from "../members-service/lib.mjs";
+import { createMembersService } from "../members-service/server.mjs";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const SECRET = "s".repeat(40);
+const TOKEN = "t".repeat(32);
+const ORCID = "0000-0002-1825-0097";
+
+// A JPEG header with a start-of-frame segment: enough for the size check, which is all the server reads.
+function fakeJpeg(width, height) {
+  const sof = Buffer.from([0xff, 0xc0, 0x00, 0x11, 0x08, height >> 8, height & 255, width >> 8, width & 255, 0x03, 1, 0x22, 0, 2, 0x11, 1, 3, 0x11, 1]);
+  return Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0x00, 0x04, 0x00, 0x00]), sof, Buffer.from([0xff, 0xd9])]);
+}
+const dataUrl = (buf, type = "image/jpeg") => `data:${type};base64,${buf.toString("base64")}`;
+const goodApplication = (over = {}) => ({
+  name: "Josiah Carberry", role: "Professor", affiliation: "Brown University",
+  bio: "Studies the psychoceramics of cracked pots with transition network analysis and sequence methods.",
+  website: "https://example.org/josiah", email: "josiah@example.org", consent: true, photo: dataUrl(fakeJpeg(400, 400)), ...over
+});
+
+test("isOrcid checks the format and the ISO 7064 11,2 check digit", () => {
+  assert.ok(isOrcid("0000-0002-1825-0097"));
+  assert.ok(isOrcid("0000-0001-5109-3700"));
+  assert.ok(isOrcid("0000-0002-1694-233X"), "check digit X");
+  assert.ok(!isOrcid("0000-0002-1825-0098"), "wrong check digit");
+  assert.ok(!isOrcid("0000000218250097"));
+  assert.ok(!isOrcid("https://orcid.org/0000-0002-1825-0097"));
+  assert.ok(!isOrcid(null));
+});
+
+test("signed values: round trip; altered, foreign or expired ones are refused", () => {
+  const v = sign({ orcid: ORCID, exp: 2000 }, SECRET);
+  assert.deepEqual(unsign(v, SECRET, 1000), { orcid: ORCID, exp: 2000 });
+  assert.equal(unsign(v, SECRET, 3000), null, "expired");
+  assert.equal(unsign(v, "x".repeat(40), 1000), null, "another secret");
+  const [body, mac] = v.split(".");
+  const forged = Buffer.from(JSON.stringify({ orcid: "0000-0001-5109-3700", exp: 2000 })).toString("base64url");
+  assert.equal(unsign(`${forged}.${mac}`, SECRET, 1000), null, "payload swapped");
+  assert.equal(unsign(`${body}.${mac.slice(0, -2)}`, SECRET, 1000), null, "mac cut");
+  assert.equal(unsign("garbage", SECRET), null);
+});
+
+test("validateApplication: every rule has its message; a valid one is cleaned and the email kept apart", () => {
+  const bad = validateApplication({ name: "J", affiliation: "", bio: "too short", website: "javascript:alert(1)", email: "nope", consent: false });
+  assert.equal(bad.ok, false);
+  assert.deepEqual(Object.keys(bad.errors).sort(), ["affiliation", "bio", "consent", "email", "name", "photo", "website"]);
+  assert.match(bad.errors.bio, /at least 50/);
+  assert.equal(validateApplication({ ...goodApplication(), bio: "x".repeat(LIMITS.bio[1] + 1) }).errors.bio, `Short bio can have at most ${LIMITS.bio[1]} characters (now ${LIMITS.bio[1] + 1}).`);
+  const ok = validateApplication({ ...goodApplication(), name: "  Josiah\u0007  Carberry ", website: "https://Example.org", bio: "Line one about methods and software.\r\n\r\n\r\n\r\nLine two, after the gap; with enough text." });
+  assert.equal(ok.ok, true);
+  assert.equal(ok.entry.name, "Josiah Carberry", "control characters and runs of spaces removed");
+  assert.equal(ok.entry.website, "https://example.org/");
+  assert.equal(ok.entry.bio, "Line one about methods and software.\n\nLine two, after the gap; with enough text.");
+  assert.equal(ok.email, "josiah@example.org");
+  assert.ok(!("email" in ok.entry) && !("consent" in ok.entry) && !("photo" in ok.entry));
+  assert.equal(validateApplication({ ...goodApplication(), photo: null }, { hasPhoto: true }).ok, true, "an earlier photo can be kept");
+  assert.equal(validateApplication(null).ok, false);
+});
+
+test("photos: JPEG only, size and dimensions checked", () => {
+  assert.deepEqual(jpegSize(fakeJpeg(640, 480)), { width: 640, height: 480 });
+  assert.equal(jpegSize(Buffer.from("not a jpeg")), null);
+  const ok = decodePhoto(dataUrl(fakeJpeg(512, 512)));
+  assert.equal(ok.ok, true);
+  assert.match(ok.hash, /^[0-9a-f]{12}$/);
+  assert.match(decodePhoto(dataUrl(fakeJpeg(512, 512), "image/png")).error, /JPEG/);
+  assert.match(decodePhoto(dataUrl(fakeJpeg(100, 100))).error, /between 160 and 2048/);
+  assert.match(decodePhoto(dataUrl(Buffer.alloc(LIMITS.photoBytes + 1, 0xff))).error, /too large/);
+  assert.match(decodePhoto(dataUrl(Buffer.from([0xff, 0xd8, 0xff, 0xd9]))).error, /not a readable JPEG/);
+});
+
+const record = {
+  person: { name: { "given-names": { value: "Josiah" }, "family-name": { value: "Carberry" }, "credit-name": null } },
+  "activities-summary": { employments: { "affiliation-group": [
+    { summaries: [{ "employment-summary": { organization: { name: "Wesleyan University" }, "role-title": "Lecturer", "end-date": { year: { value: "2010" } } } }] },
+    { summaries: [{ "employment-summary": { organization: { name: "Brown University" }, "role-title": "Professor", "department-name": "Psychoceramics", "end-date": null } }] },
+    { summaries: [{ "employment-summary": { organization: { name: "Brown University" }, "role-title": "Professor", "end-date": null } }] }
+  ] } }
+};
+
+test("fromOrcidRecord: name, current employments first, duplicates once", () => {
+  const p = fromOrcidRecord(record);
+  assert.equal(p.name, "Josiah Carberry");
+  assert.deepEqual(p.affiliations.map((a) => [a.organization, a.current]), [["Brown University", true], ["Wesleyan University", false]]);
+  assert.equal(fromOrcidRecord({ person: { name: { "credit-name": { value: "J. S. Carberry" } } } }).name, "J. S. Carberry");
+  assert.deepEqual(fromOrcidRecord({}), { name: "", affiliations: [] });
+});
+
+/* ---------- end to end ---------- */
+
+const listen = (handler) => new Promise((resolve) => {
+  const s = createServer(handler).listen(0, "127.0.0.1", () => resolve({ server: s, origin: `http://127.0.0.1:${s.address().port}` }));
+});
+
+async function startAll(overrides = {}) {
+  const orcidCalls = [];
+  const orcid = await listen((req, res) => {
+    let body = "";
+    req.on("data", (c) => { body += c; });
+    req.on("end", () => {
+      orcidCalls.push({ method: req.method, url: req.url, body });
+      if (req.url === "/oauth/token" && req.method === "POST") {
+        const p = new URLSearchParams(body);
+        if (p.get("code") !== "good-code" || p.get("client_secret") !== "secret") { res.writeHead(400); return res.end("{}"); }
+        res.writeHead(200, { "Content-Type": "application/json" });
+        return res.end(JSON.stringify({ access_token: "a", orcid: ORCID, name: "Josiah Carberry" }));
+      }
+      if (req.url === `/v3.0/${ORCID}/record`) { res.writeHead(200, { "Content-Type": "application/json" }); return res.end(JSON.stringify(record)); }
+      res.writeHead(404); res.end();
+    });
+  });
+  const dataDir = mkdtempSync(join(tmpdir(), "members-"));
+  const logs = [];
+  let svc;
+  const pub = await listen((req, res) => svc.publicHandler(req, res));
+  const admin = await listen((req, res) => svc.adminHandler(req, res));
+  const config = {
+    dataDir, publicOrigin: pub.origin, siteOrigin: "https://dynasite.test", applyUrl: "https://dynasite.test/apply",
+    origins: ["https://dynasite.test"], orcidBase: orcid.origin, orcidApi: `${orcid.origin}/v3.0`,
+    orcidClientId: "APP-TEST", orcidClientSecret: "secret", sessionSecret: SECRET, adminToken: TOKEN, ...overrides
+  };
+  svc = createMembersService(config, { log: (m) => logs.push(m) });
+  const close = () => { [orcid, pub, admin].forEach((x) => x.server.close()); rmSync(dataDir, { recursive: true, force: true }); };
+  return { svc, pub: pub.origin, admin: admin.origin, dataDir, logs, orcidCalls, close };
+}
+
+const setCookies = (r) => r.headers.getSetCookie().map((c) => c.split(";")[0]);
+const SITE = { Origin: "https://dynasite.test" };
+
+async function signIn(env) {
+  const start = await fetch(`${env.pub}/members/api/orcid/start`, { redirect: "manual" });
+  const auth = new URL(start.headers.get("location"));
+  const stateCookie = setCookies(start).find((c) => c.startsWith("dm_state="));
+  const cb = await fetch(`${env.pub}/members/api/orcid/callback?code=good-code&state=${auth.searchParams.get("state")}`, { redirect: "manual", headers: { Cookie: stateCookie } });
+  return { start, auth, cb, session: setCookies(cb).find((c) => c.startsWith("dm_session=") && c.length > 12) };
+}
+
+test("end to end: sign in with ORCID, apply, review, publish, change and withdraw", async () => {
+  const env = await startAll();
+  try {
+    // signed out; CORS answers the Apply page's origin only
+    let r = await fetch(`${env.pub}/members/api/me`, { headers: SITE });
+    assert.deepEqual(await r.json(), { configured: true, signedIn: false });
+    assert.equal(r.headers.get("access-control-allow-origin"), "https://dynasite.test");
+    assert.equal(r.headers.get("access-control-allow-credentials"), "true");
+    r = await fetch(`${env.pub}/members/api/me`, { headers: { Origin: "https://evil.test" } });
+    assert.equal(r.headers.get("access-control-allow-origin"), null);
+
+    // sign-in: the authorize redirect, a wrong state refused, then the real callback
+    const { start, auth, cb, session } = await signIn(env);
+    assert.equal(start.status, 302);
+    assert.equal(auth.pathname, "/oauth/authorize");
+    assert.equal(auth.searchParams.get("client_id"), "APP-TEST");
+    assert.equal(auth.searchParams.get("scope"), "/authenticate");
+    assert.equal(auth.searchParams.get("redirect_uri"), `${env.pub}/members/api/orcid/callback`);
+    assert.equal(cb.status, 302);
+    assert.equal(cb.headers.get("location"), "https://dynasite.test/apply");
+    assert.ok(session, "a session cookie is set");
+    const forged = await fetch(`${env.pub}/members/api/orcid/callback?code=good-code&state=other`, { redirect: "manual", headers: { Cookie: setCookies(start)[0] } });
+    assert.equal(forged.headers.get("location"), "https://dynasite.test/apply?error=expired");
+
+    const me = await (await fetch(`${env.pub}/members/api/me`, { headers: { ...SITE, Cookie: session } })).json();
+    assert.equal(me.signedIn, true);
+    assert.equal(me.orcid, ORCID);
+    assert.equal(me.affiliations[0].organization, "Brown University");
+    assert.equal(me.application.status, "none");
+
+    // a change must come from the Apply page, and must be valid
+    const post = (body, headers = SITE) => fetch(`${env.pub}/members/api/application`, { method: "POST", headers: { ...headers, Cookie: session, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    assert.equal((await post(goodApplication(), {})).status, 403, "no Origin");
+    assert.equal((await post(goodApplication(), { Origin: "https://evil.test" })).status, 403, "foreign Origin");
+    r = await post(goodApplication({ bio: "short", photo: dataUrl(fakeJpeg(512, 512), "image/png") }));
+    assert.equal(r.status, 422);
+    assert.deepEqual(Object.keys((await r.json()).errors).sort(), ["bio", "photo"]);
+    const noSession = await fetch(`${env.pub}/members/api/application`, { method: "POST", headers: { ...SITE, "Content-Type": "application/json" }, body: "{}" });
+    assert.equal(noSession.status, 401);
+
+    r = await post(goodApplication());
+    assert.equal(r.status, 200);
+    let app = (await r.json()).application;
+    assert.equal(app.status, "pending");
+    assert.match(app.current.photo, new RegExp(`^${env.pub}/members/photos/${ORCID}-[0-9a-f]{12}\\.jpg$`));
+    assert.equal(readdirSync(join(env.dataDir, "photos")).length, 1);
+    assert.ok(env.logs.some((l) => l.includes(`application new ${ORCID}`)), "a new application is logged for the journal");
+
+    // waiting applications are not public
+    let list = await (await fetch(`${env.pub}/members/api/members`)).json();
+    assert.deepEqual(list.members, []);
+
+    // the review page: token required; then approve
+    assert.equal((await fetch(`${env.admin}/api/records`)).status, 401);
+    assert.equal((await fetch(`${env.admin}/?token=wrong`, { redirect: "manual" })).status, 401);
+    const login = await fetch(`${env.admin}/?token=${TOKEN}`, { redirect: "manual" });
+    const adminCookie = setCookies(login)[0];
+    const records = (await (await fetch(`${env.admin}/api/records`, { headers: { Cookie: adminCookie } })).json()).records;
+    assert.equal(records[0].email, "josiah@example.org", "the reviewer sees the private email");
+    const adminPost = (path, body) => fetch(`${env.admin}/api/records/${ORCID}${path}`, { method: "POST", headers: { Cookie: adminCookie, "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+    assert.equal((await adminPost("/approve")).status, 200);
+    assert.equal((await adminPost("/approve")).status, 409, "nothing left to approve");
+
+    list = await (await fetch(`${env.pub}/members/api/members`)).json();
+    assert.equal(list.members.length, 1);
+    const [m] = list.members;
+    assert.deepEqual(Object.keys(m).sort(), ["affiliation", "bio", "name", "orcid", "photo", "role", "since", "website"], "no email, no internals");
+    const photo = await fetch(m.photo);
+    assert.equal(photo.headers.get("content-type"), "image/jpeg");
+    assert.match(photo.headers.get("cache-control"), /immutable/);
+
+    // a change waits for review while the published entry stays
+    r = await post(goodApplication({ bio: "A revised bio that is still long enough to pass the fifty character rule.", photo: null }));
+    app = (await r.json()).application;
+    assert.equal(app.status, "published+pending");
+    assert.equal(app.pending.photo, app.published.photo, "the photo is kept when none is sent");
+    list = await (await fetch(`${env.pub}/members/api/members`)).json();
+    assert.match(list.members[0].bio, /psychoceramics/);
+    assert.equal((await adminPost("/reject", { reason: "Please describe your Dynalytics work." })).status, 200);
+    app = (await (await fetch(`${env.pub}/members/api/me`, { headers: { ...SITE, Cookie: session } })).json()).application;
+    assert.equal(app.status, "published", "a rejected change leaves the published entry");
+
+    // withdrawal deletes the record and every photo
+    r = await fetch(`${env.pub}/members/api/application`, { method: "DELETE", headers: { ...SITE, Cookie: session } });
+    assert.equal((await r.json()).application.status, "none");
+    list = await (await fetch(`${env.pub}/members/api/members`)).json();
+    assert.deepEqual(list.members, []);
+    assert.deepEqual(readdirSync(join(env.dataDir, "photos")), []);
+
+    // an altered session cookie is not a session
+    const tampered = session.replace(/.$/, (c) => (c === "A" ? "B" : "A"));
+    assert.equal((await (await fetch(`${env.pub}/members/api/me`, { headers: { Cookie: tampered } })).json()).signedIn, false);
+
+    // the store survives a restart: written to disk
+    const saved = JSON.parse(readFileSync(join(env.dataDir, "members.json"), "utf8"));
+    assert.deepEqual(saved.records, {});
+  } finally { env.close(); }
+});
+
+test("an oversized request is refused with 413; a bad ORCID code ends in an error, not a session", async () => {
+  const env = await startAll();
+  try {
+    const { session } = await signIn(env);
+    const big = JSON.stringify({ ...goodApplication(), bio: "x".repeat(1024 * 1024) });
+    const r = await fetch(`${env.pub}/members/api/application`, { method: "POST", headers: { ...SITE, Cookie: session, "Content-Type": "application/json" }, body: big });
+    assert.equal(r.status, 413);
+
+    const start = await fetch(`${env.pub}/members/api/orcid/start`, { redirect: "manual" });
+    const state = new URL(start.headers.get("location")).searchParams.get("state");
+    const cb = await fetch(`${env.pub}/members/api/orcid/callback?code=bad-code&state=${state}`, { redirect: "manual", headers: { Cookie: setCookies(start)[0] } });
+    assert.equal(cb.headers.get("location"), "https://dynasite.test/apply?error=orcid-failed");
+    assert.ok(!setCookies(cb).some((c) => c.startsWith("dm_session=") && c.length > 12));
+  } finally { env.close(); }
+});
+
+test("without ORCID credentials applications are closed, and secrets that are too short are refused", async () => {
+  const env = await startAll({ orcidClientId: "", orcidClientSecret: "", applyUrl: "https://dynasite.test/apply?api=local" });
+  try {
+    const start = await fetch(`${env.pub}/members/api/orcid/start`, { redirect: "manual" });
+    assert.equal(start.headers.get("location"), "https://dynasite.test/apply?api=local&error=not-configured", "the error joins an existing query");
+    assert.equal((await (await fetch(`${env.pub}/members/api/me`)).json()).configured, false);
+  } finally { env.close(); }
+  const dataDir = mkdtempSync(join(tmpdir(), "members-"));
+  assert.throws(() => createMembersService({ dataDir, sessionSecret: "short", adminToken: TOKEN, publicOrigin: "http://x" }), /SESSION_SECRET/);
+  assert.throws(() => createMembersService({ dataDir, sessionSecret: SECRET, adminToken: "short", publicOrigin: "http://x" }), /ADMIN_TOKEN/);
+  rmSync(dataDir, { recursive: true, force: true });
+});
+
+test("the hub's Members page and the Apply page use the same members service", () => {
+  const app = readFileSync(join(root, "assets", "app.js"), "utf8");
+  const apply = readFileSync(join(root, "apply.html"), "utf8");
+  const appApi = /return api && [^:]+\? api : "([^"]+)"/.exec(app)[1];
+  const pageApi = /data-members-api="([^"]+)"/.exec(apply)[1];
+  assert.equal(appApi, pageApi);
+  assert.match(app, /\{ route: "members", label: "Members" \}/);
+  assert.match(apply, /assets\/apply\.js\?v=[0-9a-f]{8}/, "apply.js is cache-stamped");
+  assert.match(apply, /data-dynasite-analytics="G-M4WK9QTCB5"/, "the Apply page is counted like every hub page");
+  assert.doesNotMatch(readFileSync(join(root, "members-service", "admin.html"), "utf8"), /googletagmanager|analytics\.js/, "the review page is never tracked");
+});

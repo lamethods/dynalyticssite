@@ -201,3 +201,12 @@ GitHub Pages serves the repo root on `main`. A push that changes
 `catalog.json` / `assets/catalog.js` triggers a redeploy (~1 min). The committed
 `CNAME` points the custom domain. The weekly `.github/workflows/linkcheck.yml`
 cron re-verifies links and opens an issue on breakage.
+
+---
+
+## Members (applications and the Members page)
+
+Members are **not** in `sources.json`. People apply on `apply.html` (ORCID sign-in), you approve them
+on a private review page, and the Members page reads the approved list live from the members service
+on the server (`pak.dynasite.org/members/`). Review with `npm run members-admin`. Runbook, data and
+setup: **[members-service/README.md](../members-service/README.md)**.

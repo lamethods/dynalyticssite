@@ -1,0 +1,359 @@
+#!/usr/bin/env node
+// Dynalytics membership service. No dependencies (Node built-ins only).
+//
+// Two listeners:
+//   public  (MEMBERS_PORT, behind nginx at https://pak.dynasite.org/members/)
+//     GET    /members/api/members          approved members, for the Members page (CORS *)
+//     GET    /members/photos/<file>.jpg    member photos
+//     GET    /members/api/orcid/start      → Sign in with ORCID
+//     GET    /members/api/orcid/callback   ← ORCID; sets the session, back to the Apply page
+//     GET    /members/api/me               the signed-in applicant and their application
+//     POST   /members/api/application      submit or change an application (waits for review)
+//     DELETE /members/api/application      withdraw: the record and its photos are deleted
+//     POST   /members/api/signout
+//   admin   (MEMBERS_ADMIN_PORT, 127.0.0.1 only, never proxied: reached by an SSH tunnel)
+//     GET  /?token=…   the review page;  /api/records, approve / reject / unpublish / delete
+//
+// Configuration (environment; on the server /etc/dynasite-members.env, see README.md).
+import { createServer } from "node:http";
+import { readFileSync, existsSync } from "node:fs";
+import { readFile } from "node:fs/promises";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { timingSafeEqual } from "node:crypto";
+import {
+  Store, isOrcid, sign, unsign, randomToken, parseCookies, validateApplication, decodePhoto, fromOrcidRecord
+} from "./lib.mjs";
+
+const HERE = dirname(fileURLToPath(import.meta.url));
+const SESSION_MS = 2 * 60 * 60 * 1000;
+const STATE_MS = 10 * 60 * 1000;
+const BODY_LIMIT = 1024 * 1024;
+
+export function configFromEnv(env = process.env) {
+  const siteOrigin = env.MEMBERS_SITE_ORIGIN || "https://dynasite.org";
+  return {
+    port: Number(env.MEMBERS_PORT || 4060),
+    adminPort: Number(env.MEMBERS_ADMIN_PORT || 4061),
+    dataDir: env.MEMBERS_DATA || join(HERE, "..", ".members-data"),
+    publicOrigin: env.MEMBERS_PUBLIC_ORIGIN || "https://pak.dynasite.org",
+    siteOrigin,
+    applyUrl: env.MEMBERS_APPLY_URL || `${siteOrigin}/apply`,
+    // origins allowed to call the signed-in endpoints (the Apply page); comma-separated extras for local work
+    origins: [siteOrigin, "https://www.dynasite.org", ...String(env.MEMBERS_EXTRA_ORIGINS || "").split(",")].map((s) => s.trim()).filter(Boolean),
+    orcidBase: env.ORCID_BASE || "https://orcid.org",
+    orcidApi: env.ORCID_API || "https://pub.orcid.org/v3.0",
+    orcidClientId: env.ORCID_CLIENT_ID || "",
+    orcidClientSecret: env.ORCID_CLIENT_SECRET || "",
+    sessionSecret: env.MEMBERS_SESSION_SECRET || "",
+    adminToken: env.MEMBERS_ADMIN_TOKEN || ""
+  };
+}
+
+export function createMembersService(config, { fetchImpl = fetch, log = console.log } = {}) {
+  if (!config.sessionSecret || config.sessionSecret.length < 32) throw new Error("MEMBERS_SESSION_SECRET must be at least 32 characters");
+  if (!config.adminToken || config.adminToken.length < 24) throw new Error("MEMBERS_ADMIN_TOKEN must be at least 24 characters");
+  const store = new Store(config.dataDir);
+  const secure = config.publicOrigin.startsWith("https:");
+  const configured = Boolean(config.orcidClientId && config.orcidClientSecret);
+  const redirectUri = `${config.publicOrigin}/members/api/orcid/callback`;
+  const profiles = new Map(); // orcid -> { name, affiliations, at }: the ORCID record, kept for an hour
+  const hits = new Map();     // rate-limit buckets: key -> [timestamps]
+
+  // the Apply page address with ?error=<code>, whatever query it already has
+  const applyUrlWith = (error) => { const u = new URL(config.applyUrl); u.searchParams.set("error", error); return u.href; };
+  const photoUrl = (file, base = `${config.publicOrigin}/members/photos/`) => (file ? base + file : null);
+  const withPhotoUrl = (entry, base) => (entry ? { ...entry, photo: photoUrl(entry.photo, base) } : null);
+
+  function limited(key, max, windowMs) {
+    const now = Date.now();
+    const recent = (hits.get(key) || []).filter((t) => now - t < windowMs);
+    recent.push(now);
+    hits.set(key, recent);
+    if (hits.size > 5000) hits.clear(); // a bound on memory; losing the counts only loosens the limit
+    return recent.length > max;
+  }
+
+  /* ---------- HTTP helpers ---------- */
+  const cookie = (name, value, maxAgeS, extra = "") =>
+    `${name}=${encodeURIComponent(value)}; Path=/members/; HttpOnly; SameSite=Lax; Max-Age=${maxAgeS}${secure ? "; Secure" : ""}${extra}`;
+
+  function send(res, code, body, headers = {}) {
+    res.writeHead(code, { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", ...headers });
+    res.end(body);
+  }
+  const json = (res, code, obj, headers = {}) => send(res, code, JSON.stringify(obj), { "Content-Type": "application/json; charset=utf-8", ...headers });
+  const redirect = (res, location, headers = {}) => send(res, 302, "", { Location: location, ...headers });
+
+  function readJson(req) {
+    // Too large: the rest is read and dropped (not the socket cut), so the client still gets the 413.
+    const tooLarge = () => Object.assign(new Error("too large"), { status: 413 });
+    return new Promise((resolve, reject) => {
+      if (Number(req.headers["content-length"]) > BODY_LIMIT) { req.resume(); reject(tooLarge()); return; }
+      let size = 0;
+      let over = false;
+      const chunks = [];
+      req.on("data", (c) => {
+        if (over) return;
+        size += c.length;
+        if (size > BODY_LIMIT) { over = true; chunks.length = 0; return; }
+        chunks.push(c);
+      });
+      req.on("end", () => {
+        if (over) { reject(tooLarge()); return; }
+        try { resolve(JSON.parse(Buffer.concat(chunks).toString("utf8") || "{}")); }
+        catch { reject(Object.assign(new Error("The request is not valid JSON."), { status: 400 })); }
+      });
+      req.on("error", reject);
+    });
+  }
+
+  function corsHeaders(req) {
+    const origin = req.headers.origin;
+    return origin && config.origins.includes(origin)
+      ? { "Access-Control-Allow-Origin": origin, "Access-Control-Allow-Credentials": "true", Vary: "Origin" }
+      : { Vary: "Origin" };
+  }
+  const clientIp = (req) => String(req.headers["x-real-ip"] || req.socket.remoteAddress || "?");
+  const session = (req) => unsign(parseCookies(req.headers.cookie).dm_session, config.sessionSecret);
+
+  async function servePhoto(res, file) {
+    if (!/^[\dX-]{19}-[0-9a-f]{12}\.jpg$/.test(file)) return send(res, 404, "Not found");
+    try {
+      const buf = await readFile(join(store.photos, file));
+      send(res, 200, buf, { "Content-Type": "image/jpeg", "Cache-Control": "public, max-age=31536000, immutable" });
+    } catch (e) {
+      if (e.code !== "ENOENT") throw e;
+      send(res, 404, "Not found");
+    }
+  }
+
+  /* ---------- ORCID ---------- */
+  async function orcidProfile(orcid, fallbackName = "") {
+    const cached = profiles.get(orcid);
+    if (cached && Date.now() - cached.at < 60 * 60 * 1000) return cached;
+    let profile = { name: fallbackName, affiliations: [], at: Date.now() };
+    try {
+      const r = await fetchImpl(`${config.orcidApi}/${orcid}/record`, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(10000) });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const parsed = fromOrcidRecord(await r.json());
+      profile = { name: parsed.name || fallbackName, affiliations: parsed.affiliations, at: Date.now() };
+    } catch (e) {
+      // the public record only pre-fills the form; without it the applicant types their affiliation
+      log(`orcid record ${orcid} unavailable: ${e.message}`);
+    }
+    profiles.set(orcid, profile);
+    return profile;
+  }
+
+  function applicationView(record) {
+    if (!record) return { status: "none" };
+    const status = record.pending ? (record.published ? "published+pending" : "pending")
+      : record.published ? "published" : record.rejected ? "rejected" : "none";
+    return {
+      status,
+      published: withPhotoUrl(record.published),
+      pending: withPhotoUrl(record.pending),
+      rejected: record.rejected ? { reason: record.rejected.reason, at: record.rejected.at } : null,
+      current: withPhotoUrl(record.pending || record.published || record.rejected?.entry || null),
+      email: record.email || ""
+    };
+  }
+
+  /* ---------- public listener ---------- */
+  async function publicHandler(req, res) {
+    const url = new URL(req.url, config.publicOrigin);
+    const path = url.pathname;
+    const method = req.method;
+
+    if (path === "/members/api/members" && method === "GET") {
+      const members = store.publicList().map((m) => ({ ...m, photo: photoUrl(m.photo) }));
+      return json(res, 200, { members }, { "Access-Control-Allow-Origin": "*", "Cache-Control": "public, max-age=60" });
+    }
+    if (path === "/members/api/health") return json(res, 200, { ok: true, orcid: configured });
+    if (path.startsWith("/members/photos/") && method === "GET") return servePhoto(res, path.slice("/members/photos/".length));
+
+    if (path === "/members/api/orcid/start" && method === "GET") {
+      if (!configured) return redirect(res, applyUrlWith("not-configured"));
+      if (limited(`start:${clientIp(req)}`, 30, 10 * 60 * 1000)) return redirect(res, applyUrlWith("busy"));
+      const state = randomToken();
+      const auth = new URL(`${config.orcidBase}/oauth/authorize`);
+      auth.search = new URLSearchParams({ client_id: config.orcidClientId, response_type: "code", scope: "/authenticate", redirect_uri: redirectUri, state });
+      return redirect(res, auth.href, { "Set-Cookie": cookie("dm_state", sign({ state, exp: Date.now() + STATE_MS }, config.sessionSecret), STATE_MS / 1000) });
+    }
+
+    if (path === "/members/api/orcid/callback" && method === "GET") {
+      const clearState = cookie("dm_state", "", 0);
+      const fail = (code) => redirect(res, applyUrlWith(code), { "Set-Cookie": clearState });
+      if (url.searchParams.get("error")) return fail("orcid-cancelled");
+      const saved = unsign(parseCookies(req.headers.cookie).dm_state, config.sessionSecret);
+      const state = url.searchParams.get("state");
+      if (!saved || !state || saved.state !== state) return fail("expired");
+      const code = url.searchParams.get("code");
+      if (!code) return fail("orcid-failed");
+      let token;
+      try {
+        const r = await fetchImpl(`${config.orcidBase}/oauth/token`, {
+          method: "POST",
+          headers: { Accept: "application/json", "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams({ client_id: config.orcidClientId, client_secret: config.orcidClientSecret, grant_type: "authorization_code", code, redirect_uri: redirectUri }).toString(),
+          signal: AbortSignal.timeout(10000)
+        });
+        if (!r.ok) throw new Error(`token HTTP ${r.status}`);
+        token = await r.json();
+      } catch (e) {
+        log(`orcid sign-in failed: ${e.message}`);
+        return fail("orcid-failed");
+      }
+      if (!isOrcid(token?.orcid)) { log(`orcid sign-in: no valid iD in the token response`); return fail("orcid-failed"); }
+      const profile = await orcidProfile(token.orcid, String(token.name || ""));
+      const value = sign({ orcid: token.orcid, name: profile.name, exp: Date.now() + SESSION_MS }, config.sessionSecret);
+      res.setHeader("Set-Cookie", [clearState, cookie("dm_session", value, SESSION_MS / 1000)]);
+      return redirect(res, config.applyUrl);
+    }
+
+    // the signed-in endpoints, called by the Apply page on dynasite.org
+    if (path === "/members/api/me" || path === "/members/api/application" || path === "/members/api/signout") {
+      const cors = corsHeaders(req);
+      if (method === "OPTIONS") {
+        return send(res, 204, "", { ...cors, "Access-Control-Allow-Methods": "GET, POST, DELETE", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "600" });
+      }
+      // a change must come from an allowed page: browsers always send Origin on POST and DELETE
+      if (method !== "GET" && !config.origins.includes(req.headers.origin)) return json(res, 403, { error: "This request must come from the Apply page." }, cors);
+      const who = session(req);
+
+      if (path === "/members/api/me" && method === "GET") {
+        if (!who) return json(res, 200, { configured, signedIn: false }, cors);
+        const profile = await orcidProfile(who.orcid, who.name);
+        return json(res, 200, {
+          configured, signedIn: true, orcid: who.orcid, name: profile.name || who.name,
+          affiliations: profile.affiliations, application: applicationView(store.get(who.orcid))
+        }, cors);
+      }
+      if (path === "/members/api/signout" && method === "POST") {
+        return json(res, 200, { signedIn: false }, { ...cors, "Set-Cookie": cookie("dm_session", "", 0) });
+      }
+      if (!who) return json(res, 401, { error: "Please sign in with ORCID again (sessions last two hours)." }, cors);
+
+      if (path === "/members/api/application" && method === "POST") {
+        if (!String(req.headers["content-type"] || "").startsWith("application/json")) return json(res, 415, { error: "Send the application as JSON." }, cors);
+        if (limited(`apply:${who.orcid}`, 20, 60 * 60 * 1000)) return json(res, 429, { error: "Too many submissions; please try again in an hour." }, cors);
+        let body;
+        try { body = await readJson(req); } catch (e) { return json(res, e.status || 400, { error: e.status === 413 ? "The application is too large (photo included, at most 1 MB)." : e.message }, cors); }
+        const existing = store.get(who.orcid);
+        const keptPhoto = (existing?.pending || existing?.published || existing?.rejected?.entry)?.photo || null;
+        const checked = validateApplication(body, { hasPhoto: Boolean(keptPhoto) });
+        let photo = null;
+        if (body.photo) {
+          photo = decodePhoto(body.photo);
+          if (!photo.ok) return json(res, 422, { errors: { ...(checked.errors || {}), photo: photo.error } }, cors);
+        }
+        if (!checked.ok) return json(res, 422, { errors: checked.errors }, cors);
+        const file = photo ? await store.savePhoto(who.orcid, photo) : keptPhoto;
+        const now = new Date().toISOString();
+        const record = await store.change((records) => {
+          const r = records[who.orcid] || { orcid: who.orcid, createdAt: now, published: null, publishedAt: null, pending: null, rejected: null };
+          Object.assign(r, {
+            orcidName: who.name, email: checked.email, consentAt: now, updatedAt: now, submittedAt: now,
+            pending: { ...checked.entry, photo: file }, rejected: null
+          });
+          records[who.orcid] = r;
+          return r;
+        });
+        log(`application ${record.published ? "change" : "new"} ${who.orcid} (${checked.entry.name}) waits for review`);
+        return json(res, 200, { application: applicationView(record) }, cors);
+      }
+
+      if (path === "/members/api/application" && method === "DELETE") {
+        const had = Boolean(store.get(who.orcid));
+        await store.change((records) => { delete records[who.orcid]; });
+        log(`application ${who.orcid} withdrawn by the member${had ? "" : " (there was none)"}`);
+        return json(res, 200, { application: { status: "none" } }, cors);
+      }
+      return json(res, 405, { error: "Method not allowed" }, cors);
+    }
+    return send(res, 404, "Not found");
+  }
+
+  /* ---------- admin listener (127.0.0.1 only) ---------- */
+  const adminHtml = readFileSync(join(HERE, "admin.html"), "utf8");
+  const tokenOk = (t) => {
+    const a = Buffer.from(String(t || "")), b = Buffer.from(config.adminToken);
+    return a.length === b.length && timingSafeEqual(a, b);
+  };
+
+  async function adminHandler(req, res) {
+    const url = new URL(req.url, "http://127.0.0.1");
+    const path = url.pathname;
+    if (path === "/" && url.searchParams.has("token")) {
+      if (!tokenOk(url.searchParams.get("token"))) return send(res, 401, "Wrong token");
+      return redirect(res, "/", { "Set-Cookie": `dm_admin=${encodeURIComponent(config.adminToken)}; Path=/; HttpOnly; SameSite=Strict; Max-Age=43200` });
+    }
+    if (!tokenOk(parseCookies(req.headers.cookie).dm_admin)) {
+      return send(res, 401, "Open the address the admin tunnel prints (it carries the token).", { "Content-Type": "text/plain; charset=utf-8" });
+    }
+    if (path === "/" && req.method === "GET") return send(res, 200, adminHtml, { "Content-Type": "text/html; charset=utf-8" });
+    if (path.startsWith("/photos/") && req.method === "GET") return servePhoto(res, path.slice("/photos/".length));
+    if (path === "/api/records" && req.method === "GET") {
+      const records = store.all()
+        .map((r) => ({ ...r, published: withPhotoUrl(r.published, "/photos/"), pending: withPhotoUrl(r.pending, "/photos/"),
+          rejected: r.rejected ? { ...r.rejected, entry: withPhotoUrl(r.rejected.entry, "/photos/") } : null }))
+        .sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
+      return json(res, 200, { records, publicOrigin: config.publicOrigin, siteOrigin: config.siteOrigin });
+    }
+    const m = /^\/api\/records\/([\dX-]{19})(?:\/(approve|reject|unpublish))?$/.exec(path);
+    if (m && isOrcid(m[1])) {
+      const [, orcid, action] = m;
+      if (!store.get(orcid)) return json(res, 404, { error: "No such record" });
+      const now = new Date().toISOString();
+      if (req.method === "DELETE" && !action) {
+        await store.change((records) => { delete records[orcid]; });
+        log(`admin deleted ${orcid}`);
+        return json(res, 200, { ok: true });
+      }
+      if (req.method !== "POST" || !action) return json(res, 405, { error: "Method not allowed" });
+      let body = {};
+      if (action === "reject") {
+        try { body = await readJson(req); } catch (e) { return json(res, e.status || 400, { error: e.message }); }
+      }
+      const result = await store.change((records) => {
+        const r = records[orcid];
+        if (action === "approve") {
+          if (!r.pending) return { error: "Nothing waits for review" };
+          r.published = r.pending; r.pending = null; r.rejected = null;
+          r.publishedAt = r.publishedAt || now;
+        } else if (action === "reject") {
+          if (!r.pending) return { error: "Nothing waits for review" };
+          r.rejected = { entry: r.pending, reason: String(body.reason || "").trim().slice(0, 500), at: now }; r.pending = null;
+        } else if (action === "unpublish") {
+          r.published = null; r.publishedAt = null;
+        }
+        r.updatedAt = now;
+        return { ok: true };
+      });
+      if (result.error) return json(res, 409, result);
+      log(`admin ${action} ${orcid}`);
+      return json(res, 200, result);
+    }
+    return send(res, 404, "Not found");
+  }
+
+  const guard = (handler) => (req, res) => handler(req, res).catch((e) => {
+    log(`error ${req.method} ${req.url}: ${e.stack || e.message}`);
+    if (!res.headersSent) json(res, 500, { error: "Something went wrong on the server." });
+    else res.end();
+  });
+  return { store, configured, publicHandler: guard(publicHandler), adminHandler: guard(adminHandler) };
+}
+
+/* ---------- run ---------- */
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  const envFile = process.env.MEMBERS_ENV_FILE;
+  if (envFile && existsSync(envFile)) process.loadEnvFile(envFile);
+  const config = configFromEnv();
+  const svc = createMembersService(config);
+  createServer(svc.publicHandler).listen(config.port, "127.0.0.1", () =>
+    console.log(`members: public on 127.0.0.1:${config.port} (ORCID sign-in ${svc.configured ? "configured" : "NOT configured: applications closed"})`));
+  createServer(svc.adminHandler).listen(config.adminPort, "127.0.0.1", () =>
+    console.log(`members: admin on 127.0.0.1:${config.adminPort} (SSH tunnel only); data in ${config.dataDir}`));
+}

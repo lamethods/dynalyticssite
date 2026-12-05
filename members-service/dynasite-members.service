@@ -1,0 +1,24 @@
+# /etc/systemd/system/dynasite-members.service — Dynalytics membership applications.
+# Code: /opt/dynasite/members-service (the hub checkout, pulled by update-sites.sh, which restarts
+# this unit with dynastudio). Data: /opt/data/dynasite-members. Settings: /etc/dynasite-members.env.
+[Unit]
+Description=Dynalytics membership applications (members-service/server.mjs)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=saqr
+WorkingDirectory=/opt/dynasite
+EnvironmentFile=/etc/dynasite-members.env
+ExecStart=/usr/bin/node members-service/server.mjs
+Restart=always
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/opt/data/dynasite-members
+
+[Install]
+WantedBy=multi-user.target

@@ -20,11 +20,13 @@ const hash = (rel) =>
 const stamps = {
   "assets/style.css": hash("assets/style.css"),
   "assets/app.js": hash("assets/app.js"),
-  "assets/catalog.js": hash("assets/catalog.js")
+  "assets/catalog.js": hash("assets/catalog.js"),
+  "assets/apply.js": hash("assets/apply.js")
 };
 const pages = {
   "index.html": ["assets/style.css", "assets/catalog.js", "assets/app.js"],
-  "carmnotes.html": ["assets/style.css"]
+  "carmnotes.html": ["assets/style.css"],
+  "apply.html": ["assets/style.css", "assets/apply.js"]
 };
 
 let changed = 0;

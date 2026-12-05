@@ -14,7 +14,9 @@
     "serve": "python3 -m http.server 8777",
     "studio": "node server.mjs",
     "tutorials": "node --input-type=module -e \"import('./build/curated.mjs').then(m=>console.log(m.regenCurated(process.cwd())))\"",
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test test/*.test.mjs",
+    "members": "node members-service/server.mjs",
+    "members-admin": "sh members-service/admin-tunnel.sh"
   },
   "engines": {
     "node": ">=18"

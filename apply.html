@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <script src="assets/analytics.js?v=7eb2333a" data-dynasite-analytics="G-M4WK9QTCB5"></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Apply for membership — Dynalytics</title>
+  <link rel="canonical" href="/apply" />
+  <meta name="description" content="Apply to be listed as a member of the Dynalytics community: sign in with ORCID, add your affiliation, a short bio and a photo." />
+  <meta name="theme-color" content="#ffffff" id="theme-color" />
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("dyna-theme");
+        document.documentElement.setAttribute("data-theme", saved === "dark" ? "dark" : "light");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css?v=a73ceb7f" />
+</head>
+<body class="site-page" data-members-api="https://pak.dynasite.org/members">
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">
+        <a class="logo-mark" href="index.html#/" aria-label="Dynalytics overview">
+          <img src="assets/logo-dynalytics.png" alt="" />
+        </a>
+        <div class="brand-text">
+          <h1 class="headline"><a href="index.html#/" aria-label="Home">Dynalytics</a></h1>
+          <p class="subhead">Analytics of dynamics and systems.</p>
+        </div>
+        <div class="mast-tools">
+          <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle light / dark"></button>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Primary navigation">
+        <a class="navlink" href="index.html#/">Overview</a>
+        <a class="navlink" href="index.html#/people">People</a>
+        <a class="navlink active" href="index.html#/members" aria-current="page">Members</a>
+        <a class="navlink" href="index.html#/packages">Packages</a>
+        <a class="navlink" href="package-sites">Package sites</a>
+        <a class="navlink" href="carmnotes">CarmNotes</a>
+        <a class="navlink" href="index.html#/tools">Tools</a>
+        <a class="navlink" href="index.html#/chapters">Chapters</a>
+        <a class="navlink" href="index.html#/writing">Readings</a>
+        <a class="navlink" href="index.html#/papers">Papers</a>
+        <a class="navlink" href="index.html#/news">News</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="carm-hero apply-hero" aria-labelledby="apply-heading">
+        <p class="site-kicker">Members · Join the Dynalytics community</p>
+        <h2 id="apply-heading">Apply for membership.</h2>
+        <div class="carm-hero-copy">
+          <p>Members are researchers, teachers and developers who use, teach or build on the Dynalytics methods and software. Each member is listed on the <a href="index.html#/members">Members page</a> with a photo, position, affiliation, ORCID iD and a short bio.</p>
+          <p>You sign in with ORCID, so we know the application is yours, and every application is reviewed before it appears. You can change or remove your entry at any time by signing in here again.</p>
+        </div>
+      </section>
+
+      <section class="apply" id="apply-app" aria-live="polite">
+        <div class="apply-loading">Loading…</div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div>Dynalytics · Membership · Applications are kept on our own server and used only for the Members page</div>
+      <div><a href="index.html#/members">Members ↗</a></div>
+    </footer>
+  </div>
+
+  <script src="assets/apply.js?v=51f53c01"></script>
+  <script>
+    (function () {
+      var button = document.getElementById("theme-toggle");
+      var meta = document.getElementById("theme-color");
+      var current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      function apply(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#0c0c0d" : "#ffffff");
+      }
+      apply(current);
+      if (button) button.addEventListener("click", function () {
+        current = current === "dark" ? "light" : "dark";
+        apply(current);
+        try { localStorage.setItem("dyna-theme", current); } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -9,16 +9,22 @@
   var NAV = [
     { route: "", label: "Overview" },
     { route: "people", label: "People" },
+    { route: "members", label: "Members" },
     { route: "packages", label: "Packages" },
     { route: "package-sites", label: "Package sites" },
     { href: "carmnotes", label: "CarmNotes" },
     { route: "tools", label: "Tools" },
     { route: "chapters", label: "Chapters" },
     { route: "writing", label: "Readings" },
-    { route: "papers", label: "Selected articles" },
+    { route: "papers", label: "Papers" },
     { route: "news", label: "News" }
   ];
   var TITLE_BASE = "Dynalytics";
+  // the members service (members-service/ in this repo, on the server); ?api=… overrides it on a local address
+  var MEMBERS_API = (function () {
+    var api = new URLSearchParams(location.search).get("api");
+    return api && /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? api : "https://pak.dynasite.org/members";
+  })();
 
   var S = { all: [], byId: {}, packages: [], about: null };
 
@@ -131,7 +137,7 @@
     if (mw) { setActive("writing"); setTitle("Readings"); renderWriting(view, mw[1] || "tutorials"); return; }
     var r = (h === "" || h === "/") ? "" : h;
     setActive(r);
-    var labels = { packages: "Packages", "package-sites": "Package sites", tools: "Tools", chapters: "Book chapters", writing: "Readings", papers: "Selected articles", news: "News", people: "People" };
+    var labels = { packages: "Packages", "package-sites": "Package sites", tools: "Tools", chapters: "Book chapters", writing: "Readings", papers: "Selected articles", news: "News", people: "People", members: "Members" };
     setTitle(labels[r] || "");
     if (r === "packages") renderPackages(view);
     else if (r === "package-sites") renderPackageSites(view);
@@ -141,6 +147,7 @@
     else if (r === "papers") renderPapers(view);
     else if (r === "news") renderNews(view);
     else if (r === "people") renderPeople(view);
+    else if (r === "members") renderMembers(view);
     else renderOverview(view);
   }
 
@@ -758,6 +765,8 @@
       grid.appendChild(card);
     });
     view.appendChild(grid);
+    view.appendChild(el("p", "people-join",
+      'Use Dynalytics methods or software in your research or teaching? <a href="#/members">Meet the members</a> or <a href="apply">apply to join</a>.'));
     if (focusId) {
       var target = grid.querySelector('[data-id="' + focusId.replace(/"/g, '\\"') + '"]');
       if (target) {
@@ -766,6 +775,58 @@
         setTimeout(function () { target.classList.remove("focus"); }, 2400);
       }
     }
+  }
+
+  /* ---------- members (live from the members service) ---------- */
+  var ORCID_ICON = '<svg class="orcid-icon" viewBox="0 0 256 256" aria-hidden="true"><path fill="#A6CE39" d="M256 128c0 70.7-57.3 128-128 128S0 198.7 0 128 57.3 0 128 0s128 57.3 128 128z"/>' +
+    '<path fill="#fff" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7 0-21.5-13.7-39.7-43.7-39.7h-23.7v79.4zM88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1 4.5-10.1 10.1-10.1 10.1 4.6 10.1 10.1z"/></svg>';
+  function memberCard(m) {
+    var card = el("div", "person member");
+    var ph = el("div", "person-photo");
+    if (m.photo) {
+      var img = el("img"); img.src = m.photo; img.alt = m.name; img.loading = "lazy";
+      img.onerror = function () { ph.classList.add("mono"); ph.textContent = monogram(m.name); };
+      ph.appendChild(img);
+    } else { ph.classList.add("mono"); ph.textContent = monogram(m.name); }
+    card.appendChild(ph);
+    var main = el("div", "person-main");
+    var site = "";
+    if (m.website) {
+      var host = m.website; try { host = new URL(m.website).hostname.replace(/^www\./, ""); } catch (e) { /* shown as typed */ }
+      site = ' <a class="member-link" href="' + esc(m.website) + '" target="_blank" rel="noopener nofollow">' + esc(host) + " ↗</a>";
+    }
+    main.innerHTML =
+      '<div class="person-name">' + esc(m.name) + "</div>" +
+      '<div class="person-role">' + esc([m.role, m.affiliation].filter(Boolean).join(" · ")) + "</div>" +
+      '<div class="person-blurb">' + esc(m.bio) + "</div>" +
+      '<div class="member-links"><a class="member-link" href="https://orcid.org/' + esc(m.orcid) + '" target="_blank" rel="noopener">' + ORCID_ICON + esc(m.orcid) + "</a>" + site + "</div>";
+    card.appendChild(main);
+    return card;
+  }
+  function renderMembers(view) {
+    view.innerHTML = "";
+    view.appendChild(secHead("", "Members", "the Dynalytics community"));
+    var intro = el("div", "members-intro");
+    intro.appendChild(el("p", null, "Researchers, teachers and developers who use, teach or build on Dynalytics methods and software."));
+    var cta = el("a", "btn primary", "Apply to join →"); cta.href = "apply";
+    intro.appendChild(cta);
+    view.appendChild(intro);
+    var grid = el("div", "people members");
+    var status = el("div", "empty-note", "Loading members…");
+    view.appendChild(status);
+    fetch(MEMBERS_API + "/api/members", { cache: "no-cache" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (d) {
+        if (!view.contains(status)) return; // the reader moved on to another page meanwhile
+        var members = d.members || [];
+        if (!members.length) { status.innerHTML = 'No members are listed yet. Be the first: <a href="apply">apply to join</a>.'; return; }
+        status.remove();
+        members.forEach(function (m) { grid.appendChild(memberCard(m)); });
+        view.appendChild(grid);
+      })
+      .catch(function () {
+        if (view.contains(status)) status.textContent = "The member list could not be loaded right now. Please try again later.";
+      });
   }
 
   function renderPapers(view) {

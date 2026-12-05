@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Members review — Dynalytics</title>
+<style>
+  :root { --fg: #111; --fg2: #555; --fg3: #888; --line: #e6e6e6; --bg: #fff; --hover: #fafafa; --good: #1a7f37; --bad: #b42318;
+          --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; --mono: ui-monospace, Menlo, Consolas, monospace; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 var(--sans); color: var(--fg); background: var(--bg); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 28px 20px 80px; }
+  h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -.01em; }
+  .sub { color: var(--fg3); font: 12px var(--mono); margin-bottom: 26px; }
+  h2 { font-size: 13px; font: 700 12px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--fg2);
+       border-bottom: 1px solid var(--fg); padding-bottom: 6px; margin: 34px 0 0; }
+  .empty { color: var(--fg3); padding: 16px 0; }
+  .rec { display: grid; grid-template-columns: 96px 1fr; gap: 18px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .rec img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); background: var(--hover); }
+  .name { font-size: 18px; font-weight: 700; }
+  .meta { font: 12px var(--mono); color: var(--fg3); margin-top: 2px; }
+  .meta a { color: inherit; }
+  .bio { margin: 8px 0; white-space: pre-wrap; }
+  .flag { display: inline-block; font: 11px var(--mono); padding: 1px 6px; border: 1px solid currentColor; border-radius: 3px; margin-left: 6px; }
+  .flag.warn { color: var(--bad); } .flag.ok { color: var(--good); }
+  .prev { margin-top: 10px; padding: 10px 12px; background: var(--hover); border-left: 3px solid var(--line); font-size: 13px; color: var(--fg2); }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: flex-start; }
+  button { font: 600 13px var(--sans); padding: 7px 14px; border-radius: 4px; border: 1px solid var(--fg); background: var(--bg); color: var(--fg); cursor: pointer; }
+  button.primary { background: var(--fg); color: var(--bg); }
+  button.danger { border-color: var(--bad); color: var(--bad); }
+  button:disabled { opacity: .5; cursor: default; }
+  textarea { font: 13px var(--sans); width: 320px; max-width: 100%; height: 54px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 4px; }
+  .msg { font: 12px var(--mono); color: var(--bad); margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Members review</h1>
+  <div class="sub" id="sub">loading…</div>
+  <h2 id="h-pending">Waiting for review</h2><div id="pending"></div>
+  <h2 id="h-published">Members on the site</h2><div id="published"></div>
+  <h2 id="h-rejected">Not accepted</h2><div id="rejected"></div>
+</div>
+<script>
+(function () {
+  "use strict";
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function day(iso) { return iso ? String(iso).slice(0, 10) : ""; }
+  var info = { siteOrigin: "" };
+
+  function call(method, path, body) {
+    return fetch(path, { method: method, headers: body ? { "Content-Type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || ("HTTP " + r.status)); return j; }); });
+  }
+
+  function entryBlock(rec, entry) {
+    var box = el("div");
+    var nm = el("div", "name", entry.name);
+    if (rec.orcidName && rec.orcidName.toLowerCase() !== entry.name.toLowerCase()) {
+      var f = el("span", "flag warn", "ORCID name: " + rec.orcidName); nm.appendChild(f);
+    } else { nm.appendChild(el("span", "flag ok", "ORCID verified")); }
+    box.appendChild(nm);
+    var meta = el("div", "meta");
+    meta.appendChild(document.createTextNode([entry.role, entry.affiliation].filter(Boolean).join(" · ") + " · "));
+    var o = el("a", null, rec.orcid); o.href = "https://orcid.org/" + rec.orcid; o.target = "_blank"; o.rel = "noopener"; meta.appendChild(o);
+    if (entry.website) { meta.appendChild(document.createTextNode(" · ")); var w = el("a", null, entry.website); w.href = entry.website; w.target = "_blank"; w.rel = "noopener noreferrer"; meta.appendChild(w); }
+    box.appendChild(meta);
+    box.appendChild(el("div", "bio", entry.bio));
+    return box;
+  }
+
+  function card(rec, entry, kind) {
+    var row = el("div", "rec");
+    var img = el("img"); img.alt = ""; img.src = entry.photo || ""; row.appendChild(img);
+    var main = el("div");
+    main.appendChild(entryBlock(rec, entry));
+    var dates = el("div", "meta",
+      (rec.email ? "email " + rec.email + " · " : "no email · ") +
+      (kind === "pending" ? "submitted " + day(rec.submittedAt) : kind === "published" ? "member since " + day(rec.publishedAt) : "not accepted " + day(rec.rejected && rec.rejected.at)));
+    main.appendChild(dates);
+    if (kind === "pending" && rec.published) {
+      var prev = el("div", "prev");
+      prev.appendChild(el("div", null, "This changes a published entry. Shown now:"));
+      prev.appendChild(entryBlock(rec, rec.published));
+      main.appendChild(prev);
+    }
+    if (kind === "rejected" && rec.rejected.reason) main.appendChild(el("div", "prev", "Reason: " + rec.rejected.reason));
+    var actions = el("div", "actions");
+    var msg = el("div", "msg");
+    function act(label, cls, method, path, bodyFn) {
+      var b = el("button", cls, label);
+      b.addEventListener("click", function () {
+        b.disabled = true; msg.textContent = "";
+        call(method, path, bodyFn ? bodyFn() : null).then(load, function (e) { b.disabled = false; msg.textContent = e.message; });
+      });
+      return b;
+    }
+    function confirmAct(label, method, path) {
+      var b = el("button", "danger", label), armed = false;
+      b.addEventListener("click", function () {
+        if (!armed) { armed = true; b.textContent = "Click again to " + label.toLowerCase(); return; }
+        b.disabled = true;
+        call(method, path).then(load, function (e) { b.disabled = false; msg.textContent = e.message; });
+      });
+      return b;
+    }
+    var base = "/api/records/" + rec.orcid;
+    if (kind === "pending") {
+      actions.appendChild(act("Approve", "primary", "POST", base + "/approve"));
+      var reason = el("textarea"); reason.placeholder = "Reason for not accepting (kept with the record; shown to the applicant)";
+      actions.appendChild(reason);
+      actions.appendChild(act("Not accept", "", "POST", base + "/reject", function () { return { reason: reason.value }; }));
+    }
+    if (kind === "published") actions.appendChild(confirmAct("Unpublish", "POST", base + "/unpublish"));
+    actions.appendChild(confirmAct("Delete", "DELETE", base));
+    main.appendChild(actions); main.appendChild(msg);
+    row.appendChild(main);
+    return row;
+  }
+
+  function fill(id, label, items) {
+    var box = document.getElementById(id); box.innerHTML = "";
+    document.getElementById("h-" + id).textContent = label + " (" + items.length + ")";
+    if (!items.length) box.appendChild(el("div", "empty", "None."));
+    items.forEach(function (x) { box.appendChild(x); });
+  }
+
+  function load() {
+    return call("GET", "/api/records").then(function (d) {
+      info = d;
+      var recs = d.records;
+      fill("pending", "Waiting for review", recs.filter(function (r) { return r.pending; }).map(function (r) { return card(r, r.pending, "pending"); }));
+      fill("published", "Members on the site", recs.filter(function (r) { return r.published; }).map(function (r) { return card(r, r.published, "published"); }));
+      fill("rejected", "Not accepted", recs.filter(function (r) { return r.rejected && !r.pending; }).map(function (r) { return card(r, r.rejected.entry, "rejected"); }));
+      document.getElementById("sub").textContent = "Approved members appear at " + d.siteOrigin + "/#/members within a minute. Updated " + new Date().toLocaleTimeString();
+    }, function (e) { document.getElementById("sub").textContent = "Could not load: " + e.message; });
+  }
+  load();
+})();
+</script>
+</body>
+</html>

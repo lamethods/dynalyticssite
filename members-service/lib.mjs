@@ -1,0 +1,220 @@
+// Dynalytics membership: the parts that need no network or server, so they can be
+// tested on their own. server.mjs wires them to HTTP.
+//
+//   validateApplication  what an applicant may submit, and the errors they see
+//   isOrcid              ORCID iD format and its ISO 7064 11,2 check digit
+//   sign / unsign        HMAC-signed cookie values (the ORCID session, the OAuth state)
+//   decodePhoto          a JPEG data URL: type, size and dimensions checked
+//   fromOrcidRecord      name and affiliations from a public ORCID v3.0 record
+//   Store                members.json + photos/, written atomically, one write at a time
+import { createHmac, timingSafeEqual, createHash, randomBytes } from "node:crypto";
+import { mkdirSync, readFileSync, existsSync, readdirSync } from "node:fs";
+import { writeFile, rename, unlink } from "node:fs/promises";
+import { join } from "node:path";
+
+export const LIMITS = {
+  name: [2, 100], affiliation: [2, 160], role: [0, 100], bio: [50, 600],
+  website: [0, 200], email: [0, 200],
+  photoBytes: 450 * 1024, photoMin: 160, photoMax: 2048
+};
+
+/* ---------- ORCID iD ---------- */
+
+// 0000-0002-1825-0097: four groups of four, the last character a check digit (0-9 or X).
+export function isOrcid(id) {
+  if (typeof id !== "string" || !/^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/.test(id)) return false;
+  const digits = id.replace(/-/g, "");
+  const total = [...digits.slice(0, 15)].reduce((t, d) => (t + Number(d)) * 2, 0);
+  const check = (12 - (total % 11)) % 11;
+  return digits[15] === (check === 10 ? "X" : String(check));
+}
+
+/* ---------- signed values (cookies) ---------- */
+
+const b64url = (buf) => Buffer.from(buf).toString("base64url");
+
+export function sign(payload, secret) {
+  const body = b64url(JSON.stringify(payload));
+  const mac = createHmac("sha256", secret).update(body).digest("base64url");
+  return `${body}.${mac}`;
+}
+
+// The payload, or null when the value was altered, signed with another secret or has expired (`exp`, ms).
+export function unsign(value, secret, now = Date.now()) {
+  if (typeof value !== "string" || !value.includes(".")) return null;
+  const [body, mac] = value.split(".", 2);
+  const want = createHmac("sha256", secret).update(body).digest();
+  const got = Buffer.from(mac, "base64url");
+  if (got.length !== want.length || !timingSafeEqual(got, want)) return null;
+  let payload;
+  try { payload = JSON.parse(Buffer.from(body, "base64url").toString("utf8")); } catch { return null; }
+  if (!payload || typeof payload !== "object") return null;
+  if (typeof payload.exp === "number" && payload.exp < now) return null;
+  return payload;
+}
+
+export const randomToken = (bytes = 24) => randomBytes(bytes).toString("base64url");
+
+export function parseCookies(header) {
+  const out = {};
+  String(header || "").split(";").forEach((part) => {
+    const i = part.indexOf("=");
+    if (i > 0) out[part.slice(0, i).trim()] = decodeURIComponent(part.slice(i + 1).trim());
+  });
+  return out;
+}
+
+/* ---------- the application ---------- */
+
+// Text as typed, without control characters; newlines kept only where `multiline`.
+function clean(value, multiline = false) {
+  if (value == null) return "";
+  const s = String(value).normalize("NFC");
+  const stripped = multiline ? s.replace(/\r\n?/g, "\n").replace(/[^\P{Cc}\n]/gu, "") : s.replace(/\p{Cc}/gu, " ");
+  return (multiline ? stripped.replace(/\n{3,}/g, "\n\n") : stripped.replace(/\s+/g, " ")).trim();
+}
+
+const LABEL = { name: "Name", affiliation: "Affiliation", role: "Position", bio: "Short bio", website: "Website", email: "Email" };
+
+// { ok: true, entry, email } or { ok: false, errors: { field: message } }.
+// `hasPhoto`: an earlier submission's photo can be kept, so a new one is optional.
+export function validateApplication(input, { hasPhoto = false } = {}) {
+  const src = input && typeof input === "object" ? input : {};
+  const v = {
+    name: clean(src.name), affiliation: clean(src.affiliation), role: clean(src.role),
+    bio: clean(src.bio, true), website: clean(src.website), email: clean(src.email)
+  };
+  const errors = {};
+  for (const [field, [min, max]] of Object.entries(LIMITS).filter(([k]) => k in LABEL)) {
+    const n = [...v[field]].length;
+    if (min > 0 && n === 0) errors[field] = `${LABEL[field]} is required.`;
+    else if (n > 0 && n < min) errors[field] = `${LABEL[field]} needs at least ${min} characters (now ${n}).`;
+    else if (n > max) errors[field] = `${LABEL[field]} can have at most ${max} characters (now ${n}).`;
+  }
+  if (v.website && !errors.website) {
+    let url = null;
+    try { url = new URL(v.website); } catch { /* reported below */ }
+    if (!url || !/^https?:$/.test(url.protocol) || !url.hostname.includes(".")) errors.website = "Website must be a full address starting with https://.";
+    else v.website = url.href;
+  }
+  if (v.email && !errors.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) errors.email = "Email does not look like an address.";
+  if (src.consent !== true) errors.consent = "Please agree to your entry being shown publicly.";
+  if (!src.photo && !hasPhoto) errors.photo = "Please add a photo.";
+  if (Object.keys(errors).length) return { ok: false, errors };
+  const { email, ...entry } = v;
+  return { ok: true, entry, email };
+}
+
+/* ---------- photo ---------- */
+
+// The page crops and re-encodes every photo to a JPEG in the browser (which also drops
+// its EXIF data, location included); the server accepts nothing else.
+export function decodePhoto(dataUrl) {
+  const m = /^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(String(dataUrl || ""));
+  if (!m) return { ok: false, error: "The photo must be a JPEG image." };
+  const buf = Buffer.from(m[1], "base64");
+  if (buf.length > LIMITS.photoBytes) return { ok: false, error: `The photo is too large (${Math.round(buf.length / 1024)} KB; at most ${LIMITS.photoBytes / 1024} KB).` };
+  const size = jpegSize(buf);
+  if (!size) return { ok: false, error: "The photo is not a readable JPEG image." };
+  const { width, height } = size;
+  if (Math.min(width, height) < LIMITS.photoMin || Math.max(width, height) > LIMITS.photoMax) {
+    return { ok: false, error: `The photo must be between ${LIMITS.photoMin} and ${LIMITS.photoMax} pixels on each side (it is ${width}×${height}).` };
+  }
+  return { ok: true, buf, width, height, hash: createHash("sha256").update(buf).digest("hex").slice(0, 12) };
+}
+
+// Width and height from the first start-of-frame marker, or null when the bytes are not a JPEG.
+export function jpegSize(buf) {
+  if (buf.length < 4 || buf[0] !== 0xff || buf[1] !== 0xd8) return null;
+  let i = 2;
+  while (i + 9 < buf.length) {
+    if (buf[i] !== 0xff) return null;
+    const marker = buf[i + 1];
+    if (marker === 0xd8 || (marker >= 0xd0 && marker <= 0xd7) || marker === 0x01) { i += 2; continue; }
+    const len = buf.readUInt16BE(i + 2);
+    const isFrame = marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker);
+    if (isFrame) return { height: buf.readUInt16BE(i + 5), width: buf.readUInt16BE(i + 7) };
+    i += 2 + len;
+  }
+  return null;
+}
+
+/* ---------- ORCID public record ---------- */
+
+const val = (o) => (o && typeof o === "object" ? o.value : undefined);
+
+// { name, affiliations: [{ organization, role, department, current }] } from GET /v3.0/{id}/record.
+// Current employments first, then past ones; an employment with no end date is current.
+export function fromOrcidRecord(record) {
+  const person = record?.person?.name || {};
+  const name = clean(val(person["credit-name"]) || [val(person["given-names"]), val(person["family-name"])].filter(Boolean).join(" "));
+  const groups = record?.["activities-summary"]?.employments?.["affiliation-group"] || [];
+  const seen = new Set();
+  const affiliations = groups
+    .flatMap((g) => (g.summaries || []).map((s) => s["employment-summary"]).filter(Boolean))
+    .map((s) => ({
+      organization: clean(s.organization?.name), role: clean(s["role-title"]), department: clean(s["department-name"]),
+      current: !s["end-date"]
+    }))
+    .filter((a) => a.organization && !seen.has(a.organization + "|" + a.role) && seen.add(a.organization + "|" + a.role))
+    .sort((a, b) => Number(b.current) - Number(a.current));
+  return { name, affiliations };
+}
+
+/* ---------- store ---------- */
+
+// members.json holds one record per ORCID iD:
+//   { orcid, orcidName, email, consentAt, createdAt, updatedAt,
+//     published: Entry|null, publishedAt, pending: Entry|null, submittedAt, rejected: {entry, reason, at}|null }
+// Entry = { name, affiliation, role, bio, website, photo }. A change to a published entry waits in
+// `pending` while the published one stays on the site, until it is approved.
+export class Store {
+  constructor(dir) {
+    this.dir = dir;
+    this.photos = join(dir, "photos");
+    mkdirSync(this.photos, { recursive: true });
+    this.file = join(dir, "members.json");
+    this.data = existsSync(this.file) ? JSON.parse(readFileSync(this.file, "utf8")) : { version: 1, records: {} };
+    if (!this.data.records || typeof this.data.records !== "object") throw new Error(`${this.file}: no records object`);
+    this.queue = Promise.resolve();
+  }
+
+  get(orcid) { return this.data.records[orcid] || null; }
+  all() { return Object.values(this.data.records); }
+
+  // Runs `fn(records)` and saves, one change at a time, so two requests never interleave a write.
+  change(fn) {
+    const run = this.queue.then(async () => {
+      const result = await fn(this.data.records);
+      const tmp = `${this.file}.${process.pid}.tmp`;
+      await writeFile(tmp, JSON.stringify(this.data, null, 1));
+      await rename(tmp, this.file);
+      await this.prunePhotos();
+      return result;
+    });
+    this.queue = run.catch(() => {});
+    return run;
+  }
+
+  async savePhoto(orcid, photo) {
+    const name = `${orcid}-${photo.hash}.jpg`;
+    await writeFile(join(this.photos, name), photo.buf);
+    return name;
+  }
+
+  // Deletes every photo no record refers to (replaced, rejected and removed applications).
+  async prunePhotos() {
+    const used = new Set(this.all().flatMap((r) => [r.published?.photo, r.pending?.photo, r.rejected?.entry?.photo]).filter(Boolean));
+    const stale = readdirSync(this.photos).filter((f) => f.endsWith(".jpg") && !used.has(f));
+    // a photo already gone (two prunes racing) is fine; any other failure is reported
+    await Promise.all(stale.map((f) => unlink(join(this.photos, f)).catch((e) => { if (e.code !== "ENOENT") throw e; })));
+  }
+
+  // What the Members page shows: published entries only, never the email, newest member last.
+  publicList() {
+    return this.all()
+      .filter((r) => r.published)
+      .sort((a, b) => String(a.publishedAt).localeCompare(String(b.publishedAt)) || a.orcid.localeCompare(b.orcid))
+      .map((r) => ({ orcid: r.orcid, ...r.published, since: String(r.publishedAt).slice(0, 10) }));
+  }
+}

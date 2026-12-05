@@ -16,3 +16,6 @@ tmp/
 # studio (local editor) — secret/credentials never committed
 .studio-auth.json
 .playwright-mcp/
+
+# members service: local data (photos, applications) when MEMBERS_DATA is not set
+.members-data/
