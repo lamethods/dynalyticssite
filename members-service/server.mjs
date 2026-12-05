@@ -11,6 +11,8 @@
 //     POST   /members/api/application      submit or change an application (waits for review)
 //     DELETE /members/api/application      withdraw: the record and its photos are deleted
 //     POST   /members/api/signout
+//     POST   /members/api/subscribe        newsletter: add an email address (Join page, hub newsletter box)
+//     POST   /members/api/unsubscribe      newsletter: remove one
 //   admin   (MEMBERS_ADMIN_PORT, 127.0.0.1 only, never proxied: reached by an SSH tunnel)
 //     GET  /?token=…   the review page;  /api/records, approve / reject / unpublish / delete
 //
@@ -22,7 +24,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { timingSafeEqual } from "node:crypto";
 import {
-  Store, isOrcid, sign, unsign, randomToken, parseCookies, validateApplication, decodePhoto, fromOrcidRecord
+  Store, Subscribers, isOrcid, isEmail, sign, unsign, randomToken, parseCookies, validateApplication, decodePhoto, fromOrcidRecord
 } from "./lib.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -54,6 +56,7 @@ export function createMembersService(config, { fetchImpl = fetch, log = console.
   if (!config.sessionSecret || config.sessionSecret.length < 32) throw new Error("MEMBERS_SESSION_SECRET must be at least 32 characters");
   if (!config.adminToken || config.adminToken.length < 24) throw new Error("MEMBERS_ADMIN_TOKEN must be at least 24 characters");
   const store = new Store(config.dataDir);
+  const subscribers = new Subscribers(config.dataDir);
   const secure = config.publicOrigin.startsWith("https:");
   const configured = Boolean(config.orcidClientId && config.orcidClientSecret);
   const redirectUri = `${config.publicOrigin}/members/api/orcid/callback`;
@@ -212,6 +215,33 @@ export function createMembersService(config, { fetchImpl = fetch, log = console.
       return redirect(res, config.applyUrl);
     }
 
+    // the newsletter: anyone may subscribe or unsubscribe from the site's pages; the owner sends it
+    if (path === "/members/api/subscribe" || path === "/members/api/unsubscribe") {
+      const cors = corsHeaders(req);
+      if (method === "OPTIONS") {
+        return send(res, 204, "", { ...cors, "Access-Control-Allow-Methods": "POST", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "600" });
+      }
+      if (method !== "POST") return json(res, 405, { error: "Method not allowed" }, cors);
+      if (!config.origins.includes(req.headers.origin)) return json(res, 403, { error: "This request must come from dynasite.org." }, cors);
+      if (limited(`news:${clientIp(req)}`, 20, 60 * 60 * 1000)) return json(res, 429, { error: "Too many requests; please try again in an hour." }, cors);
+      let body;
+      try { body = await readJson(req); } catch (e) { return json(res, e.status || 400, { error: e.message }, cors); }
+      const email = String(body.email || "").trim();
+      if (!isEmail(email)) return json(res, 422, { error: "Please enter a valid email address." }, cors);
+      if (path === "/members/api/subscribe") {
+        // a filled honeypot is a bot: answer as if it worked, keep nothing
+        if (body.company) return json(res, 200, { ok: true }, cors);
+        const source = ["join", "home", "news"].includes(body.source) ? body.source : "site";
+        const { added } = await subscribers.add(email, source);
+        if (added) log(`newsletter: new subscriber from ${source} (${subscribers.list().length} on the list)`);
+        // the same answer either way, so the form does not tell who is already on the list
+        return json(res, 200, { ok: true }, cors);
+      }
+      const { removed } = await subscribers.remove(email);
+      if (removed) log(`newsletter: one unsubscribed (${subscribers.list().length} on the list)`);
+      return json(res, 200, { ok: true }, cors);
+    }
+
     // the signed-in endpoints, called by the Apply page on dynasite.org
     if (path === "/members/api/me" || path === "/members/api/application" || path === "/members/api/signout") {
       const cors = corsHeaders(req);
@@ -294,6 +324,20 @@ export function createMembersService(config, { fetchImpl = fetch, log = console.
     }
     if (path === "/" && req.method === "GET") return send(res, 200, adminHtml, { "Content-Type": "text/html; charset=utf-8" });
     if (path.startsWith("/photos/") && req.method === "GET") return servePhoto(res, path.slice("/photos/".length));
+    if (path === "/api/subscribers" && req.method === "GET") {
+      return json(res, 200, { subscribers: subscribers.list(), line: subscribers.line() });
+    }
+    if (path === "/api/subscribers" && req.method === "DELETE") {
+      const result = await subscribers.remove(url.searchParams.get("email"));
+      return json(res, result.removed ? 200 : 404, result);
+    }
+    if (path === "/api/subscribers/import" && req.method === "POST") {
+      let body;
+      try { body = await readJson(req); } catch (e) { return json(res, e.status || 400, { error: e.message }); }
+      const result = await subscribers.importText(body.text);
+      log(`newsletter: imported ${result.added} of ${result.found} addresses`);
+      return json(res, 200, result);
+    }
     if (path === "/api/records" && req.method === "GET") {
       const records = store.all()
         .map((r) => ({ ...r, published: withPhotoUrl(r.published, "/photos/"), pending: withPhotoUrl(r.pending, "/photos/"),
@@ -343,7 +387,7 @@ export function createMembersService(config, { fetchImpl = fetch, log = console.
     if (!res.headersSent) json(res, 500, { error: "Something went wrong on the server." });
     else res.end();
   });
-  return { store, configured, publicHandler: guard(publicHandler), adminHandler: guard(adminHandler) };
+  return { store, subscribers, configured, publicHandler: guard(publicHandler), adminHandler: guard(adminHandler) };
 }
 
 /* ---------- run ---------- */

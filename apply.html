@@ -4,9 +4,9 @@
   <script src="assets/analytics.js?v=7eb2333a" data-dynasite-analytics="G-M4WK9QTCB5"></script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Apply for membership — Dynalytics</title>
+  <title>Join — Dynalytics</title>
   <link rel="canonical" href="/apply" />
-  <meta name="description" content="Apply to be listed as a member of the Dynalytics community: sign in with ORCID, add your affiliation, a short bio and a photo." />
+  <meta name="description" content="Join Dynalytics: apply to be listed as a member (sign in with ORCID, affiliation, short bio and photo), or subscribe to the newsletter only." />
   <meta name="theme-color" content="#ffffff" id="theme-color" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <script>
@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/style.css?v=a73ceb7f" />
+  <link rel="stylesheet" href="assets/style.css?v=3c6a8c5b" />
 </head>
 <body class="site-page" data-members-api="https://pak.dynasite.org/members">
   <div class="wrap">
@@ -56,26 +56,66 @@
 
     <main>
       <section class="carm-hero apply-hero" aria-labelledby="apply-heading">
-        <p class="site-kicker">Members · Join the Dynalytics community</p>
-        <h2 id="apply-heading">Apply for membership.</h2>
+        <p class="site-kicker">Join · Membership or newsletter</p>
+        <h2 id="apply-heading">Join Dynalytics.</h2>
         <div class="carm-hero-copy">
-          <p>Members are researchers, teachers and developers who use, teach or build on the Dynalytics methods and software. Each member is listed on the <a href="index.html#/members">Members page</a> with a photo, position, affiliation, ORCID iD and a short bio.</p>
-          <p>You sign in with ORCID, so we know the application is yours, and every application is reviewed before it appears. You can change or remove your entry at any time by signing in here again.</p>
+          <p>Two ways to stay connected with the people and software behind Dynalytics. Become a <strong>member</strong> and be listed on the <a href="index.html#/members">Members page</a>, or get the <strong>newsletter only</strong>: occasional news about packages, releases, papers and tutorials.</p>
+          <p>Choose one, or both.</p>
         </div>
       </section>
 
-      <section class="apply" id="apply-app" aria-live="polite">
-        <div class="apply-loading">Loading…</div>
+      <section class="join-options" id="join-options">
+        <div class="join-card join-member" id="member">
+          <p class="site-kicker">Option 1</p>
+          <h3>Become a member</h3>
+          <ul class="join-points">
+            <li>Listed on the Members page with your photo, position, affiliation, ORCID iD and a short bio.</li>
+            <li>Sign in with ORCID, so we know the application is yours; every application is reviewed.</li>
+            <li>Change or remove your entry at any time by signing in here again.</li>
+          </ul>
+          <div class="apply" id="apply-app" aria-live="polite">
+            <div class="apply-loading">Loading…</div>
+          </div>
+        </div>
+
+        <div class="join-card join-newsletter" id="newsletter">
+          <p class="site-kicker">Option 2</p>
+          <h3>Newsletter only</h3>
+          <ul class="join-points">
+            <li>New packages, releases, papers and tutorials, a few times a year.</li>
+            <li>Just your email address: no account, no listing. Unsubscribe here at any time.</li>
+          </ul>
+          <form class="nl-own" id="nl-form" novalidate>
+            <label class="apply-field-label" for="nl-email">Email address</label>
+            <div class="nl-own-row">
+              <input class="apply-input" id="nl-email" type="email" autocomplete="email" placeholder="you@example.org" maxlength="200" required>
+              <button class="nl-btn" type="submit">Subscribe</button>
+            </div>
+            <input class="nl-hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="apply-status" id="nl-status" aria-live="polite"></div>
+            <p class="apply-hint">Your address is kept on our own server and used only to send this newsletter.</p>
+          </form>
+          <details class="nl-unsub" id="unsubscribe">
+            <summary>Unsubscribe</summary>
+            <form id="unsub-form" novalidate>
+              <div class="nl-own-row">
+                <input class="apply-input" id="unsub-email" type="email" autocomplete="email" placeholder="The address you subscribed with" maxlength="200" required>
+                <button class="nl-btn" type="submit">Unsubscribe</button>
+              </div>
+              <div class="apply-status" id="unsub-status" aria-live="polite"></div>
+            </form>
+          </details>
+        </div>
       </section>
     </main>
 
     <footer class="foot">
-      <div>Dynalytics · Membership · Applications are kept on our own server and used only for the Members page</div>
+      <div>Dynalytics · Applications and newsletter addresses are kept on our own server, never shared</div>
       <div><a href="index.html#/members">Members ↗</a></div>
     </footer>
   </div>
 
-  <script src="assets/apply.js?v=51f53c01"></script>
+  <script src="assets/apply.js?v=5d3527a6"></script>
   <script>
     (function () {
       var button = document.getElementById("theme-toggle");

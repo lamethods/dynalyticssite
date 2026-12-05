@@ -25,6 +25,8 @@
     var api = new URLSearchParams(location.search).get("api");
     return api && /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? api : "https://pak.dynasite.org/members";
   })();
+  // the Apply page, keeping a local ?api= override so local work stays on the local service
+  var APPLY_HREF = MEMBERS_API === "https://pak.dynasite.org/members" ? "apply" : "apply?api=" + encodeURIComponent(MEMBERS_API);
 
   var S = { all: [], byId: {}, packages: [], about: null };
 
@@ -766,7 +768,7 @@
     });
     view.appendChild(grid);
     view.appendChild(el("p", "people-join",
-      'Use Dynalytics methods or software in your research or teaching? <a href="#/members">Meet the members</a> or <a href="apply">apply to join</a>.'));
+      'Use Dynalytics methods or software in your research or teaching? <a href="#/members">Meet the members</a>, <a href="' + APPLY_HREF + '">apply to join</a>, or get the <a href="' + APPLY_HREF + '#newsletter">newsletter only</a>.'));
     if (focusId) {
       var target = grid.querySelector('[data-id="' + focusId.replace(/"/g, '\\"') + '"]');
       if (target) {
@@ -808,8 +810,11 @@
     view.appendChild(secHead("", "Members", "the Dynalytics community"));
     var intro = el("div", "members-intro");
     intro.appendChild(el("p", null, "Researchers, teachers and developers who use, teach or build on Dynalytics methods and software."));
-    var cta = el("a", "btn primary", "Apply to join →"); cta.href = "apply";
-    intro.appendChild(cta);
+    var ctas = el("div", "members-ctas");
+    var cta = el("a", "btn primary", "Apply to join →"); cta.href = APPLY_HREF;
+    var nl = el("a", "btn", "Newsletter only"); nl.href = APPLY_HREF + "#newsletter";
+    ctas.appendChild(cta); ctas.appendChild(nl);
+    intro.appendChild(ctas);
     view.appendChild(intro);
     var grid = el("div", "people members");
     var status = el("div", "empty-note", "Loading members…");
@@ -819,7 +824,7 @@
       .then(function (d) {
         if (!view.contains(status)) return; // the reader moved on to another page meanwhile
         var members = d.members || [];
-        if (!members.length) { status.innerHTML = 'No members are listed yet. Be the first: <a href="apply">apply to join</a>.'; return; }
+        if (!members.length) { status.innerHTML = 'No members are listed yet. Be the first: <a href="' + APPLY_HREF + '">apply to join</a>.'; return; }
         status.remove();
         members.forEach(function (m) { grid.appendChild(memberCard(m)); });
         view.appendChild(grid);
@@ -860,30 +865,15 @@
     } else {
       view.appendChild(el("div", "empty", "No news yet — check back soon."));
     }
-    view.appendChild(newsletterBlock());
+    view.appendChild(newsletterBlock("news"));
   }
 
-  // Newsletter signup. Static site, so the email is captured inline and POSTed
-  // straight to EmailOctopus's public embed endpoint (no API key in the page,
-  // no redirect). Order of preference: EmailOctopus action → hosted form → mailto.
-  function newsletterBlock() {
+  // Newsletter signup. The list is kept on our own server by the members service
+  // (members-service/, POST /members/api/subscribe); the owner exports it from the
+  // review page and sends the newsletter. Text comes from sources.json about.newsletter.
+  function newsletterBlock(source) {
     var n = (S.about && S.about.newsletter) || {};
     var box = el("div", "newsletter");
-    // EmailOctopus embeds via an async <script> widget that renders its own
-    // self-contained, titled card. Mount it standalone (its title/subtitle/button
-    // are edited in the EmailOctopus form designer) so we don't duplicate headings.
-    // The script must be a real element — innerHTML <script> doesn't execute.
-    if (n.widget) {
-      box.classList.add("has-embed");
-      var mount = el("div", "nl-embed");
-      var s = document.createElement("script");
-      s.async = true; s.src = n.widget;
-      if (n.widgetId) s.setAttribute("data-form", n.widgetId);
-      mount.appendChild(s);
-      box.appendChild(mount);
-      return box;
-    }
-
     var txt = el("div", "nl-text");
     txt.appendChild(el("div", "nl-head", esc(n.heading || "Get updates")));
     if (n.blurb) txt.appendChild(el("div", "nl-sub", esc(n.blurb)));
@@ -892,42 +882,30 @@
     var form = el("form", "nl-form");
     form.setAttribute("novalidate", "");
     form.innerHTML =
-      '<input class="nl-input" type="email" name="email" placeholder="you@example.com" aria-label="Email address" autocomplete="email" required>' +
+      '<input class="nl-input" type="email" name="email" placeholder="you@example.com" aria-label="Email address" autocomplete="email" maxlength="200" required>' +
+      '<input class="nl-hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">' +
       '<button class="nl-btn" type="submit">' + esc(n.cta || "Subscribe") + " →</button>";
     box.appendChild(form);
-    if (n.note) box.appendChild(el("div", "nl-note", esc(n.note)));
+    if (n.note) box.appendChild(el("div", "nl-note", esc(n.note) + ' <a href="' + APPLY_HREF + '#unsubscribe">Unsubscribe</a>'));
 
     var status = el("div", "nl-status"); status.hidden = true; box.appendChild(status);
     function setStatus(ok, msg) { status.hidden = false; status.className = "nl-status " + (ok ? "ok" : "err"); status.textContent = msg; }
 
-    var action = n.action && String(n.action).trim();
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
       var input = form.querySelector(".nl-input");
       var btn = form.querySelector(".nl-btn");
-      var email = (input && input.value || "").trim();
-      if (!email || email.indexOf("@") < 1) { setStatus(false, "Please enter a valid email address."); if (input) input.focus(); return; }
-
-      if (action) {
-        btn.disabled = true; btn.textContent = "…";
-        var data = new FormData();
-        data.append(n.emailField || "field_0", email);
-        // EmailOctopus anti-bot honeypot field is "hp" + the list UUID in the action URL.
-        var uuid = (action.match(/lists\/([0-9a-fA-F-]+)/) || [])[1];
-        if (uuid) data.append("hp" + uuid, "");
-        // no-cors: the embed endpoint returns an opaque response we can't read, so we
-        // treat a completed request as success and only surface true network failures.
-        fetch(action, { method: "POST", mode: "no-cors", body: data })
-          .then(function () { form.reset(); setStatus(true, n.success || "Thanks — please check your inbox to confirm."); })
-          .catch(function () { setStatus(false, "Couldn’t reach the signup service — please try again in a moment."); })
-          .then(function () { btn.disabled = false; btn.innerHTML = esc(n.cta || "Subscribe") + " →"; });
-        return;
-      }
-      if (n.form) { window.open(n.form, "_blank", "noopener"); return; }
-      // last-resort fallback while no provider is configured
-      var subject = encodeURIComponent("Subscribe to Dynalytics updates");
-      var bodyText = encodeURIComponent("Please add me to the Dynalytics updates list: " + email + ".");
-      window.location.href = "mailto:" + (n.email || "") + "?subject=" + subject + "&body=" + bodyText;
+      var email = (input.value || "").trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setStatus(false, "Please enter a valid email address."); input.focus(); return; }
+      btn.disabled = true; btn.textContent = "…";
+      fetch(MEMBERS_API + "/api/subscribe", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email, source: source || "home", company: form.querySelector(".nl-hp").value })
+      })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || "HTTP " + r.status); }); })
+        .then(function () { form.reset(); setStatus(true, n.success || "Thank you. You are on the list."); },
+              function (e) { setStatus(false, /HTTP|fetch|network/i.test(e.message) ? "Couldn’t reach the signup service — please try again in a moment." : e.message); })
+        .then(function () { btn.disabled = false; btn.innerHTML = esc(n.cta || "Subscribe") + " →"; });
     });
     return box;
   }

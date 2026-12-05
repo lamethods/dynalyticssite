@@ -23,6 +23,7 @@ Node built-ins only, no dependencies. Code: `server.mjs` (HTTP, ORCID, review pa
 | name, position, affiliation, short bio, website, photo, ORCID iD | approved entries | yes | `members.json`, `photos/` |
 | email (optional) | never | yes | `members.json` |
 | name on the ORCID record | never | yes (flagged when it differs) | `members.json` |
+| newsletter email address, date, page it came from | never | yes | `subscribers.json` |
 
 - ORCID sign-in uses the `/authenticate` scope: the service learns the iD and reads the public
   record (name, employments) to fill in the form. It cannot write to anyone's ORCID record.
@@ -40,6 +41,22 @@ npm run members-admin      # from this repo on the Mac: opens the tunnel and the
 
 Approve, Not accept (with a reason the applicant sees), Unpublish, Delete. New applications are also
 logged: `journalctl -u dynasite-members | grep application`.
+
+## Newsletter
+
+The newsletter box on the home page, the News page and the Join page (`/apply#newsletter`) posts to
+`/members/api/subscribe`; the list is kept in `subscribers.json`, one entry per address (any case).
+The server sends no email: you do.
+
+1. `npm run members-admin`, then **Copy all addresses** under *Newsletter subscribers*: one
+   comma-separated line.
+2. Paste it into the **Bcc** field of your email, so subscribers do not see each other.
+3. End every newsletter with the unsubscribe link `https://dynasite.org/apply#unsubscribe`.
+
+People unsubscribe themselves there; you can also **Remove** an address on the review page.
+**Import** adds every address found in pasted text (for example the CSV export of the old
+EmailOctopus list). Subscribing is single opt-in (no confirmation email), so the site answers the
+same whether an address was new or already listed, and a hidden field turns bots away.
 
 ## Setup on the server (done once)
 

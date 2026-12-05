@@ -32,12 +32,31 @@
   button:disabled { opacity: .5; cursor: default; }
   textarea { font: 13px var(--sans); width: 320px; max-width: 100%; height: 54px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 4px; }
   .msg { font: 12px var(--mono); color: var(--bad); margin-top: 8px; }
+  .msg.ok { color: var(--good); }
+  .line { width: 100%; height: 84px; font: 13px var(--mono); padding: 8px 10px; border: 1px solid var(--line); border-radius: 4px; resize: vertical; }
+  .hint { font-size: 13px; color: var(--fg2); margin: 8px 0 12px; }
+  details { margin-top: 14px; } summary { cursor: pointer; font: 600 13px var(--sans); }
+  .sub-row { display: flex; gap: 12px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .sub-row .meta { margin: 0; flex: 1; }
+  .sub-row button { padding: 3px 10px; font-size: 12px; }
+  .import { width: 100%; height: 70px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>Members review</h1>
   <div class="sub" id="sub">loading…</div>
+  <h2 id="h-news">Newsletter subscribers</h2>
+  <div id="news">
+    <textarea class="line" id="news-line" readonly placeholder="No subscribers yet."></textarea>
+    <div class="actions"><button class="primary" id="news-copy">Copy all addresses</button><span class="msg" id="news-msg"></span></div>
+    <div class="hint">Paste them into the <strong>Bcc</strong> field, so subscribers do not see each other's addresses. End each newsletter with the unsubscribe link: <span id="unsub-link" class="meta"></span></div>
+    <details><summary id="news-sum">Every subscriber</summary><div id="news-list"></div></details>
+    <details><summary>Import addresses (for example an export from EmailOctopus)</summary>
+      <textarea class="import" id="news-import" placeholder="Paste addresses or a CSV export; every email address in the text is added once."></textarea>
+      <div class="actions"><button id="news-import-go">Import</button><span class="msg" id="news-import-msg"></span></div>
+    </details>
+  </div>
   <h2 id="h-pending">Waiting for review</h2><div id="pending"></div>
   <h2 id="h-published">Members on the site</h2><div id="published"></div>
   <h2 id="h-rejected">Not accepted</h2><div id="rejected"></div>
@@ -136,7 +155,45 @@
       document.getElementById("sub").textContent = "Approved members appear at " + d.siteOrigin + "/#/members within a minute. Updated " + new Date().toLocaleTimeString();
     }, function (e) { document.getElementById("sub").textContent = "Could not load: " + e.message; });
   }
-  load();
+  /* ---------- newsletter ---------- */
+  function loadNews() {
+    return call("GET", "/api/subscribers").then(function (d) {
+      document.getElementById("h-news").textContent = "Newsletter subscribers (" + d.subscribers.length + ")";
+      document.getElementById("news-line").value = d.line;
+      var list = document.getElementById("news-list"); list.innerHTML = "";
+      d.subscribers.slice().reverse().forEach(function (sub) {
+        var row = el("div", "sub-row");
+        row.appendChild(el("span", null, sub.email));
+        row.appendChild(el("span", "meta", day(sub.at) + " · " + sub.source));
+        var b = el("button", "danger", "Remove"), armed = false;
+        b.addEventListener("click", function () {
+          if (!armed) { armed = true; b.textContent = "Click again"; return; }
+          b.disabled = true;
+          call("DELETE", "/api/subscribers?email=" + encodeURIComponent(sub.email)).then(loadNews, function (e) { b.disabled = false; b.textContent = e.message; });
+        });
+        row.appendChild(b);
+        list.appendChild(row);
+      });
+      if (!d.subscribers.length) list.appendChild(el("div", "empty", "None."));
+    });
+  }
+  document.getElementById("news-copy").addEventListener("click", function () {
+    var text = document.getElementById("news-line").value, msg = document.getElementById("news-msg");
+    if (!text) { msg.className = "msg"; msg.textContent = "Nothing to copy yet."; return; }
+    var done = function () { msg.className = "msg ok"; msg.textContent = "Copied " + text.split(", ").length + " addresses."; };
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject(new Error("no clipboard")))
+      .then(done, function () { var t = document.getElementById("news-line"); t.select(); document.execCommand("copy"); done(); });
+  });
+  document.getElementById("news-import-go").addEventListener("click", function () {
+    var box = document.getElementById("news-import"), msg = document.getElementById("news-import-msg");
+    call("POST", "/api/subscribers/import", { text: box.value }).then(function (r) {
+      msg.className = "msg ok"; msg.textContent = "Found " + r.found + ": " + r.added + " added, " + r.already + " already on the list.";
+      box.value = ""; loadNews();
+    }, function (e) { msg.className = "msg"; msg.textContent = e.message; });
+  });
+
+  load().then(function () { document.getElementById("unsub-link").textContent = info.siteOrigin + "/apply#unsubscribe"; });
+  loadNews();
 })();
 </script>
 </body>

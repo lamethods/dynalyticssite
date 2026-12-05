@@ -16,7 +16,7 @@
   var LIMITS = { bio: [50, 600] };
   var PHOTO_SIDE = 512, PHOTO_MIN = 160;
   var ERRORS = {
-    "not-configured": "Applications are not open yet. Please come back soon.",
+    "not-configured": "Membership applications open soon. Meanwhile, the newsletter is open.",
     "busy": "Too many sign-in attempts from your network; please try again in a few minutes.",
     "orcid-cancelled": "ORCID sign-in was cancelled.",
     "expired": "The sign-in took too long or was started in another browser. Please try again.",
@@ -50,22 +50,27 @@
       render(r.body);
     }).catch(function () {
       root.innerHTML = "";
-      root.appendChild(notice("The membership service cannot be reached right now. Please try again later.", "err"));
+      root.appendChild(notice("The membership service cannot be reached right now. Please try again later; the newsletter works meanwhile.", "err"));
     });
   }
 
   function render(me) {
     root.innerHTML = "";
+    // signed in: the form takes the full width and the newsletter card moves below it
+    var options = document.getElementById("join-options");
+    if (options) options.classList.toggle("signed-in", Boolean(me.signedIn));
     if (flash) { root.appendChild(notice(flash, "err")); flash = ""; }
-    if (!me.configured) { root.appendChild(notice("Applications are not open yet. Please come back soon.")); return; }
-    if (!me.signedIn) { root.appendChild(signInBlock()); return; }
-    root.appendChild(form(me));
+    if (!me.configured) { root.appendChild(notice("Membership applications open soon. Meanwhile, the newsletter is open.")); return; }
+    if (!me.signedIn) root.appendChild(signInBlock());
+    else root.appendChild(form(me));
+    // apply#newsletter: the form above may have grown after the browser jumped there
+    var target = (location.hash === "#newsletter" || location.hash === "#unsubscribe") && document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView();
   }
 
   function signInBlock() {
     var box = el("div", "apply-signin");
-    box.appendChild(el("h3", null, "Start with your ORCID iD"));
-    box.appendChild(el("p", null, "Signing in with ORCID confirms that the application is yours. We read only your public ORCID record: your name and your employment, to fill in your affiliation. We cannot change anything in your ORCID record."));
+    box.appendChild(el("p", null, "We read only your public ORCID record (your name and employment, to fill in the form) and cannot change anything in it."));
     var a = el("a", "orcid-btn", ORCID_ICON + "<span>Sign in with ORCID</span>");
     a.href = API + "/api/orcid/start";
     box.appendChild(a);
@@ -252,6 +257,32 @@
       img.src = url;
     });
   }
+
+  /* ---------- newsletter (the list is kept by the members service; the owner sends it) ---------- */
+  function newsletterForm(formId, inputId, statusId, path, done) {
+    var f = document.getElementById(formId);
+    if (!f) return;
+    var input = document.getElementById(inputId), status = document.getElementById(statusId), btn = f.querySelector("button");
+    f.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var email = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { status.className = "apply-status err"; status.textContent = "Please enter a valid email address."; input.focus(); return; }
+      var hp = f.querySelector(".nl-hp");
+      btn.disabled = true; status.className = "apply-status"; status.textContent = "Sending…";
+      call("POST", path, { email: email, source: "join", company: hp ? hp.value : "" }).then(function (r) {
+        btn.disabled = false;
+        if (!r.ok) { status.className = "apply-status err"; status.textContent = r.body.error || "That did not work (" + r.status + ")."; return; }
+        f.reset(); status.className = "apply-status ok"; status.textContent = done;
+      }, function () { btn.disabled = false; status.className = "apply-status err"; status.textContent = "The service cannot be reached right now; please try again later."; });
+    });
+  }
+  newsletterForm("nl-form", "nl-email", "nl-status", "/api/subscribe", "Thank you. You are on the list.");
+  newsletterForm("unsub-form", "unsub-email", "unsub-status", "/api/unsubscribe", "Done. If that address was on the list, it has been removed.");
+  // apply#unsubscribe (the link at the end of every newsletter) opens the unsubscribe form
+  var unsub = document.getElementById("unsubscribe");
+  function openUnsub() { if (unsub && location.hash === "#unsubscribe") { unsub.open = true; unsub.scrollIntoView(); var i = document.getElementById("unsub-email"); if (i) i.focus(); } }
+  window.addEventListener("hashchange", openUnsub);
+  openUnsub();
 
   load();
 })();

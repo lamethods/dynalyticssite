@@ -218,3 +218,75 @@ export class Store {
       .map((r) => ({ orcid: r.orcid, ...r.published, since: String(r.publishedAt).slice(0, 10) }));
   }
 }
+
+/* ---------- newsletter subscribers ---------- */
+
+const EMAIL_RE = /^[^\s@,;<>"]+@[^\s@,;<>"]+\.[^\s@,;<>"]+$/;
+export const isEmail = (s) => typeof s === "string" && s.length <= 200 && EMAIL_RE.test(s);
+
+// Every address in a pasted text (an export from another newsletter service, one per line, with
+// names or quotes around them), each once, in the order found.
+export function emailsIn(text) {
+  const found = String(text || "").match(/[^\s@,;<>"'()[\]]+@[^\s@,;<>"'()[\]]+\.[^\s@,;<>"'()[\].]+/g) || [];
+  const seen = new Set();
+  return found.filter((e) => isEmail(e) && !seen.has(e.toLowerCase()) && seen.add(e.toLowerCase()));
+}
+
+// subscribers.json: { version, subscribers: { <lowercase email>: { email, at, source } } }.
+// The owner sends the newsletter; this only keeps the list.
+export class Subscribers {
+  constructor(dir) {
+    mkdirSync(dir, { recursive: true });
+    this.file = join(dir, "subscribers.json");
+    this.data = existsSync(this.file) ? JSON.parse(readFileSync(this.file, "utf8")) : { version: 1, subscribers: {} };
+    if (!this.data.subscribers || typeof this.data.subscribers !== "object") throw new Error(`${this.file}: no subscribers object`);
+    this.queue = Promise.resolve();
+  }
+
+  change(fn) {
+    const run = this.queue.then(async () => {
+      const result = fn(this.data.subscribers);
+      const tmp = `${this.file}.${process.pid}.tmp`;
+      await writeFile(tmp, JSON.stringify(this.data, null, 1));
+      await rename(tmp, this.file);
+      return result;
+    });
+    this.queue = run.catch(() => {});
+    return run;
+  }
+
+  // { added: true } for a new address; an address already on the list (any case) is kept as it was.
+  async add(email, source, now = new Date().toISOString()) {
+    const e = String(email).trim();
+    if (!isEmail(e)) throw new Error(`not an email address: ${e}`);
+    return this.change((subs) => {
+      const key = e.toLowerCase();
+      if (subs[key]) return { added: false };
+      subs[key] = { email: e, at: now, source };
+      return { added: true };
+    });
+  }
+
+  remove(email) {
+    const key = String(email || "").trim().toLowerCase();
+    return this.change((subs) => { const had = Boolean(subs[key]); delete subs[key]; return { removed: had }; });
+  }
+
+  // Adds every address in `text`: { added, already, found }.
+  importText(text, now = new Date().toISOString()) {
+    const emails = emailsIn(text);
+    return this.change((subs) => {
+      let added = 0;
+      emails.forEach((e) => { const key = e.toLowerCase(); if (!subs[key]) { subs[key] = { email: e, at: now, source: "import" }; added++; } });
+      return { found: emails.length, added, already: emails.length - added };
+    });
+  }
+
+  // Oldest first, ties by address, so the list and the pasted line read the same every time.
+  list() {
+    return Object.values(this.data.subscribers).sort((a, b) => String(a.at).localeCompare(String(b.at)) || a.email.localeCompare(b.email));
+  }
+
+  // "a@x.org, b@y.org": ready to paste into an email's Bcc field.
+  line() { return this.list().map((s) => s.email).join(", "); }
+}

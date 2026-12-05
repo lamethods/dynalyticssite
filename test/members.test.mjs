@@ -11,7 +11,7 @@ import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  isOrcid, sign, unsign, validateApplication, decodePhoto, jpegSize, fromOrcidRecord, LIMITS
+  isOrcid, sign, unsign, validateApplication, decodePhoto, jpegSize, fromOrcidRecord, LIMITS, Subscribers, emailsIn, isEmail
 } from "../members-service/lib.mjs";
 import { createMembersService } from "../members-service/server.mjs";
 
@@ -287,4 +287,73 @@ test("the hub's Members page and the Apply page use the same members service", (
   assert.match(apply, /assets\/apply\.js\?v=[0-9a-f]{8}/, "apply.js is cache-stamped");
   assert.match(apply, /data-dynasite-analytics="G-M4WK9QTCB5"/, "the Apply page is counted like every hub page");
   assert.doesNotMatch(readFileSync(join(root, "members-service", "admin.html"), "utf8"), /googletagmanager|analytics\.js/, "the review page is never tracked");
+});
+
+/* ---------- newsletter ---------- */
+
+test("emailsIn finds every address once in a pasted export", () => {
+  const csv = 'Email address,First name\n"Ann <ann@uni.example>",Ann\nBOB@x.org;bob@x.org, carl@y.co.uk\nnot-an-email\n';
+  assert.deepEqual(emailsIn(csv), ["ann@uni.example", "BOB@x.org", "carl@y.co.uk"]);
+  assert.deepEqual(emailsIn(""), []);
+  assert.ok(isEmail("a@b.org") && !isEmail("a@b") && !isEmail("a b@c.org") && !isEmail("x".repeat(200) + "@b.org"));
+});
+
+test("Subscribers: one entry per address in any case, oldest first, a comma-separated line, removal, import", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "subs-"));
+  try {
+    const subs = new Subscribers(dir);
+    assert.deepEqual(await subs.add("b@x.org", "join", "2026-12-02T00:00:00Z"), { added: true });
+    assert.deepEqual(await subs.add("A@x.org", "home", "2026-12-01T00:00:00Z"), { added: true });
+    assert.deepEqual(await subs.add("B@X.ORG", "home"), { added: false }, "the same address in another case");
+    assert.equal(subs.line(), "A@x.org, b@x.org");
+    await assert.rejects(subs.add("nope", "join"), /not an email/);
+    assert.deepEqual(await subs.importText("a@x.org\nc@x.org, d@x.org", "2026-12-03T00:00:00Z"), { found: 3, added: 2, already: 1 });
+    assert.equal(subs.line(), "A@x.org, b@x.org, c@x.org, d@x.org");
+    assert.deepEqual(await subs.remove(" C@X.org "), { removed: true });
+    assert.deepEqual(await subs.remove("c@x.org"), { removed: false });
+    assert.equal(new Subscribers(dir).line(), "A@x.org, b@x.org, d@x.org", "kept on disk");
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test("newsletter end to end: subscribe from the site only, same answer for repeats, bots kept out, unsubscribe, owner's list", async () => {
+  const env = await startAll();
+  try {
+    const post = (path, body, headers = SITE) => fetch(`${env.pub}/members/api/${path}`, { method: "POST", headers: { ...headers, "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const pre = await fetch(`${env.pub}/members/api/subscribe`, { method: "OPTIONS", headers: SITE });
+    assert.equal(pre.status, 204);
+    assert.equal(pre.headers.get("access-control-allow-origin"), "https://dynasite.test");
+    assert.equal((await post("subscribe", { email: "ann@uni.example" }, { Origin: "https://evil.test" })).status, 403);
+    assert.equal((await post("subscribe", { email: "not an email" })).status, 422);
+    assert.deepEqual(await (await post("subscribe", { email: "ann@uni.example", source: "join" })).json(), { ok: true });
+    assert.deepEqual(await (await post("subscribe", { email: "ANN@uni.example", source: "home" })).json(), { ok: true }, "a repeat looks the same");
+    assert.equal((await post("subscribe", { email: "bot@spam.example", company: "Acme" })).status, 200, "the honeypot answers like success");
+    await post("subscribe", { email: "bo@uni.example", source: "made-up" });
+    const login = await fetch(`${env.admin}/?token=${TOKEN}`, { redirect: "manual" });
+    const cookie = { Cookie: setCookies(login)[0] };
+    let list = await (await fetch(`${env.admin}/api/subscribers`, { headers: cookie })).json();
+    assert.equal(list.line, "ann@uni.example, bo@uni.example");
+    assert.deepEqual(list.subscribers.map((x) => x.source), ["join", "site"], "unknown sources are stored as 'site'");
+    assert.ok(env.logs.some((l) => /newsletter: new subscriber from join/.test(l)) && !env.logs.some((l) => l.includes("ann@")), "logged without the address");
+
+    assert.deepEqual(await (await post("unsubscribe", { email: "Ann@Uni.example" })).json(), { ok: true });
+    assert.deepEqual(await (await post("unsubscribe", { email: "never@x.org" })).json(), { ok: true }, "the same answer for an address not on the list");
+    const imp = await (await fetch(`${env.admin}/api/subscribers/import`, { method: "POST", headers: { ...cookie, "Content-Type": "application/json" }, body: JSON.stringify({ text: "Email\ncarl@y.co.uk\nbo@uni.example" }) })).json();
+    assert.deepEqual(imp, { found: 2, added: 1, already: 1 });
+    assert.equal((await fetch(`${env.admin}/api/subscribers?email=carl%40y.co.uk`, { method: "DELETE", headers: cookie })).status, 200);
+    list = await (await fetch(`${env.admin}/api/subscribers`, { headers: cookie })).json();
+    assert.equal(list.line, "bo@uni.example");
+    assert.equal((await fetch(`${env.admin}/api/subscribers`)).status, 401, "the list needs the review token");
+    assert.equal((await fetch(`${env.pub}/members/api/subscribers`)).status, 404, "and is not on the public side");
+  } finally { env.close(); }
+});
+
+test("the Join page offers both options, and no page still loads EmailOctopus", () => {
+  const apply = readFileSync(join(root, "apply.html"), "utf8");
+  assert.match(apply, /id="member"[\s\S]*id="apply-app"/, "membership option holds the application");
+  assert.match(apply, /id="newsletter"[\s\S]*id="nl-form"[\s\S]*id="unsubscribe"/, "newsletter option: subscribe, then unsubscribe");
+  for (const f of ["apply.html", "index.html", "carmnotes.html", "assets/app.js", "assets/apply.js", "build/sources.json", "assets/catalog.js"]) {
+    assert.doesNotMatch(readFileSync(join(root, f), "utf8"), /eomail|emailoctopus/i, f);
+  }
+  const app = readFileSync(join(root, "assets", "app.js"), "utf8");
+  assert.match(app, /MEMBERS_API \+ "\/api\/subscribe"/, "the hub box posts to the members service");
 });
