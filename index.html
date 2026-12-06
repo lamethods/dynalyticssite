@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src="assets/analytics.js?v=7eb2333a" data-dynasite-analytics="G-M4WK9QTCB5"></script>
   <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://*.googletagmanager.com; connect-src 'self' https://pak.dynasite.org https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com http://localhost:* http://127.0.0.1:*; img-src 'self' data: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'" />
+  <script src="assets/analytics.js?v=7eb2333a" data-dynasite-analytics="G-M4WK9QTCB5"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Dynalytics — Analytics of dynamics and systems</title>
   <meta name="description" content="A framework for the rigorous analytics of dynamical systems — the packages, tutorials, papers, and book chapters of the Saqr & López-Pernas ecosystem behind the Dynalytics framework." />
@@ -11,16 +12,7 @@
   <!-- Dark mode is opt-in only: light by default, dark only if the user has
        explicitly chosen it (toggle saves to localStorage) or passes ?theme=dark.
        Set before first paint to avoid a flash. The OS setting is never consulted. -->
-  <script>
-    (function () {
-      try {
-        var q = (location.search.match(/[?&]theme=(dark|light)/) || [])[1];
-        if (q) localStorage.setItem("dyna-theme", q);
-        var saved = q || localStorage.getItem("dyna-theme");
-        document.documentElement.setAttribute("data-theme", saved === "dark" ? "dark" : "light");
-      } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
-    })();
-  </script>
+  <script src="assets/theme.js?v=b9b66e4c"></script>
   <!-- Editorial type: Fraunces (display) + Hanken Grotesk (body) + Space Mono (labels). -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -59,6 +51,6 @@
 
   <script src="assets/catalog.js?v=ef61ed88"></script>
   <script src="assets/navmenu.js?v=059d054d"></script>
-  <script src="assets/app.js?v=3f5a4d88"></script>
+  <script src="assets/app.js?v=2b40efd2"></script>
 </body>
 </html>

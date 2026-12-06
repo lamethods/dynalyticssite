@@ -23,6 +23,9 @@ const analyticsPath = join(repoRoot, "assets", "analytics.js");
 const version = createHash("sha256").update(readFileSync(analyticsPath)).digest("hex").slice(0, 8);
 const measurementId = "G-M4WK9QTCB5";
 const skipDirs = new Set([".git", "node_modules", "tmp", "members-service", ".members-data"]);  // tmp/ is gitignored scratch; the members review page is private and untracked
+// Pages that are never tracked, relative to the repository: the Join page, where applicants type
+// their email and bio while signed in, runs no third-party script. Any include there is removed.
+const untracked = new Set(["apply.html"]);
 
 let root = repoRoot;
 let publicSrc = null;
@@ -79,6 +82,7 @@ let changed = 0, missing = 0;
 for (const file of files) {
   let html = readFileSync(file, "utf8");
   if (checkOnly) {
+    if (root === repoRoot && untracked.has(relative(repoRoot, file).split(sep).join("/"))) continue;
     if (!hasAnalyticsInclude.test(html)) {
       console.error(`missing ${relative(root, file)}`);
       missing++;
@@ -88,8 +92,14 @@ for (const file of files) {
 
   const nextInclude = includeFor(file);
   let next = html.replace(legacySnippet, "\n").replace(analyticsInclude, "\n");
+  const csp = /(<meta\b[^>]*http-equiv=["']Content-Security-Policy["'][^>]*>[ \t]*\n)/i;
 
-  if (/<head\b[^>]*>/i.test(next)) {
+  if (root === repoRoot && untracked.has(relative(repoRoot, file).split(sep).join("/"))) {
+    // nothing to add; the removal above is the whole change
+  } else if (csp.test(next)) {
+    // after the page's Content-Security-Policy, so the policy covers the script it loads
+    next = next.replace(csp, `$1${nextInclude}\n`);
+  } else if (/<head\b[^>]*>/i.test(next)) {
     next = next.replace(/(<head\b[^>]*>)(?!\n)/i, "$1\n");
     next = next.replace(/(<head\b[^>]*>\n)(?:[ \t]*\n)+/i, "$1");
     next = next.replace(/(<head\b[^>]*>\n)/i, `$1${nextInclude}\n`);

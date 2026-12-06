@@ -21,7 +21,7 @@ Node built-ins only, no dependencies. Code: `server.mjs` (HTTP, ORCID, review pa
 | | public (Members page) | review page | stored |
 |---|---|---|---|
 | name, position, affiliation, short bio, website, photo, ORCID iD | approved entries | yes | `members.json`, `photos/` |
-| email (optional) | never | yes | `members.json` |
+| email (required; filled in from a public ORCID email) | never | yes | `members.json` |
 | name on the ORCID record | never | yes (flagged when it differs) | `members.json` |
 | newsletter email address, date, page it came from | never | yes | `subscribers.json` |
 
@@ -32,6 +32,26 @@ Node built-ins only, no dependencies. Code: `server.mjs` (HTTP, ORCID, review pa
 - A member can change their entry (the change waits for review; the published one stays until then)
   or delete it: **Withdraw / Remove my entry** deletes the record and its photos at once.
 - Applicants agree, with a checkbox, to the public fields being shown; the time is kept (`consentAt`).
+
+## Security
+
+- **Only the Apply page.** Every signed-in request (`/me`, application, withdrawal, sign-out) must carry
+  an `Origin` from `MEMBERS_SITE_ORIGIN` (or `MEMBERS_EXTRA_ORIGINS`). Browsers always send it on the
+  Apply page's cross-origin calls; a page on pak.dynasite.org itself (package sites, Shiny apps) sends
+  none on a GET, or its own, so it cannot read a signed-in applicant's details.
+- **Sessions** last two hours. **Sign out** ends that session and every earlier one of the same
+  applicant (`signedOutAt` on the record). Changing `MEMBERS_SESSION_SECRET` ends them all.
+- **Writes** are one at a time and atomic; a write that fails is undone in memory too. A
+  `members.json` that does not parse stops the service with a message: restore it from the backup.
+- **Backup:** `/opt/data/dynasite-members` is in the nightly `backup-to-disk.sh config` archive (deploy
+  repo, since 2026-12-06), with its settings through `/etc`.
+- **Newsletter:** subscribing is single opt-in and the `Origin` check stops browsers only, so a script
+  can add or remove an address (10 an hour from one address). A confirmation email and signed
+  unsubscribe links need the server to send email, which it does not do yet.
+- **nginx** serves `/members/` from this service and hides the checkout's dot-files and source folders
+  (`/members-service/`, `/build/`, `/studio/`, `/test/`, `server.mjs`, `package.json`).
+- The **Studio** (`npm run studio`) is for the Mac: it refuses to start without a password on any
+  address but 127.0.0.1, and never serves a dot-file. It does not run on the server.
 
 ## Reviewing applications
 

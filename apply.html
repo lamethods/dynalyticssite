@@ -1,24 +1,15 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-  <script src="assets/analytics.js?v=7eb2333a" data-dynasite-analytics="G-M4WK9QTCB5"></script>
   <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' https://pak.dynasite.org http://localhost:* http://127.0.0.1:*; img-src 'self' data: blob: https://pak.dynasite.org http://localhost:* http://127.0.0.1:*; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Join — Dynalytics</title>
   <link rel="canonical" href="/apply" />
   <meta name="description" content="Join Dynalytics: apply to be listed as a member (sign in with ORCID, affiliation, short bio and photo), or subscribe to the newsletter only." />
   <meta name="theme-color" content="#ffffff" id="theme-color" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
-  <script>
-    (function () {
-      try {
-        var saved = localStorage.getItem("dyna-theme");
-        document.documentElement.setAttribute("data-theme", saved === "dark" ? "dark" : "light");
-      } catch (e) {
-        document.documentElement.setAttribute("data-theme", "light");
-      }
-    })();
-  </script>
+  <script src="assets/theme.js?v=b9b66e4c"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
@@ -122,22 +113,6 @@
 
   <script src="assets/navmenu.js?v=059d054d"></script>
   <script src="assets/apply.js?v=85ed2e24"></script>
-  <script>
-    (function () {
-      var button = document.getElementById("theme-toggle");
-      var meta = document.getElementById("theme-color");
-      var current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
-      function apply(theme) {
-        document.documentElement.setAttribute("data-theme", theme);
-        if (meta) meta.setAttribute("content", theme === "dark" ? "#0c0c0d" : "#ffffff");
-      }
-      apply(current);
-      if (button) button.addEventListener("click", function () {
-        current = current === "dark" ? "light" : "dark";
-        apply(current);
-        try { localStorage.setItem("dyna-theme", current); } catch (e) {}
-      });
-    })();
-  </script>
+  <script src="assets/theme-toggle.js?v=a08bc81f"></script>
 </body>
 </html>

@@ -6,12 +6,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync, chmodSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  isOrcid, sign, unsign, validateApplication, decodePhoto, jpegSize, fromOrcidRecord, LIMITS, Subscribers, emailsIn, isEmail
+  isOrcid, sign, unsign, validateApplication, decodePhoto, jpegSize, fromOrcidRecord, LIMITS, Subscribers, emailsIn, isEmail, Store, loadJson
 } from "../members-service/lib.mjs";
 import { createMembersService } from "../members-service/server.mjs";
 
@@ -169,7 +169,10 @@ test("end to end: sign in with ORCID, apply, review, publish, change and withdra
     assert.deepEqual(await r.json(), { configured: true, signedIn: false });
     assert.equal(r.headers.get("access-control-allow-origin"), "https://dynasite.test");
     assert.equal(r.headers.get("access-control-allow-credentials"), "true");
+    assert.equal(r.headers.get("x-frame-options"), "DENY");
+    assert.equal(r.headers.get("referrer-policy"), "no-referrer");
     r = await fetch(`${env.pub}/members/api/me`, { headers: { Origin: "https://evil.test" } });
+    assert.equal(r.status, 403, "a foreign page cannot read it");
     assert.equal(r.headers.get("access-control-allow-origin"), null);
 
     // sign-in: the authorize redirect, a wrong state refused, then the real callback
@@ -187,6 +190,10 @@ test("end to end: sign in with ORCID, apply, review, publish, change and withdra
 
     const me = await (await fetch(`${env.pub}/members/api/me`, { headers: { ...SITE, Cookie: session } })).json();
     assert.equal(me.signedIn, true);
+    // a page on the service's own origin (pak.dynasite.org: package sites, apps) sends no Origin on a
+    // GET, or its own: it cannot read a signed-in applicant's details
+    assert.equal((await fetch(`${env.pub}/members/api/me`, { headers: { Cookie: session } })).status, 403, "no Origin");
+    assert.equal((await fetch(`${env.pub}/members/api/me`, { headers: { Cookie: session, Origin: env.pub } })).status, 403, "its own origin");
     assert.equal(me.orcid, ORCID);
     assert.equal(me.affiliations[0].organization, "Brown University");
     assert.equal(me.email, "josiah@brown.example", "a public ORCID email fills in the form");
@@ -253,7 +260,7 @@ test("end to end: sign in with ORCID, apply, review, publish, change and withdra
 
     // an altered session cookie is not a session
     const tampered = session.replace(/.$/, (c) => (c === "A" ? "B" : "A"));
-    assert.equal((await (await fetch(`${env.pub}/members/api/me`, { headers: { Cookie: tampered } })).json()).signedIn, false);
+    assert.equal((await (await fetch(`${env.pub}/members/api/me`, { headers: { ...SITE, Cookie: tampered } })).json()).signedIn, false);
 
     // the store survives a restart: written to disk
     const saved = JSON.parse(readFileSync(join(env.dataDir, "members.json"), "utf8"));
@@ -277,12 +284,65 @@ test("an oversized request is refused with 413; a bad ORCID code ends in an erro
   } finally { env.close(); }
 });
 
+test("signing out ends every earlier session of that applicant, and a new sign-in works again", async () => {
+  const env = await startAll();
+  try {
+    const first = (await signIn(env)).session;
+    const copy = (await signIn(env)).session;   // the same applicant in another browser
+    const me = (cookie) => fetch(`${env.pub}/members/api/me`, { headers: { ...SITE, Cookie: cookie } }).then((r) => r.json());
+    const apply = await fetch(`${env.pub}/members/api/application`, { method: "POST", headers: { ...SITE, Cookie: first, "Content-Type": "application/json" }, body: JSON.stringify(goodApplication()) });
+    assert.equal(apply.status, 200);
+    assert.equal((await me(copy)).signedIn, true);
+
+    const out = await fetch(`${env.pub}/members/api/signout`, { method: "POST", headers: { ...SITE, Cookie: first } });
+    assert.equal(out.status, 200);
+    assert.equal((await me(first)).signedIn, false, "the cookie that signed out");
+    assert.equal((await me(copy)).signedIn, false, "and the copy in the other browser");
+    const again = (await signIn(env)).session;
+    assert.equal((await me(again)).signedIn, true, "a new sign-in, even in the same millisecond, is a session");
+    assert.equal((await me(again)).application.status, "pending", "the application is untouched");
+    assert.equal((await fetch(`${env.pub}/members/api/signout`, { method: "POST", headers: { Cookie: again } })).status, 403, "sign-out also needs the Apply page");
+  } finally { env.close(); }
+});
+
+test("Store: a change that fails, in its own code or on disk, leaves memory as it was", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "store-"));
+  try {
+    const store = new Store(dir);
+    await store.change((rs) => { rs.a = { orcid: "a", published: null }; });
+    await assert.rejects(store.change((rs) => { rs.a.published = { name: "X" }; rs.b = {}; throw new Error("boom"); }), /boom/);
+    assert.deepEqual(store.all(), [{ orcid: "a", published: null }], "the half-made change is undone");
+
+    const runsAsRoot = typeof process.getuid === "function" && process.getuid() === 0;
+    if (!runsAsRoot) {
+      chmodSync(dir, 0o555);   // the temporary file cannot be created
+      try {
+        await assert.rejects(store.change((rs) => { rs.c = { orcid: "c" }; }));
+        assert.equal(store.get("c"), null, "a failed write is undone in memory");
+      } finally { chmodSync(dir, 0o755); }
+    }
+    await store.change((rs) => { rs.d = { orcid: "d" }; });
+    assert.deepEqual(Object.keys(new Store(dir).data.records).sort(), ["a", "d"], "the queue goes on after a failure; the disk has only what was saved");
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test("loadJson: missing gives the empty value; a damaged file stops with where to restore it from", () => {
+  const dir = mkdtempSync(join(tmpdir(), "json-"));
+  try {
+    assert.deepEqual(loadJson(join(dir, "none.json"), { records: {} }), { records: {} });
+    writeFileSync(join(dir, "bad.json"), "{ not json");
+    assert.throws(() => loadJson(join(dir, "bad.json"), {}), /does not parse.*nightly backup/);
+    writeFileSync(join(dir, "members.json"), "{");
+    assert.throws(() => new Store(dir), /members\.json does not parse/);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
 test("without ORCID credentials applications are closed, and secrets that are too short are refused", async () => {
   const env = await startAll({ orcidClientId: "", orcidClientSecret: "", applyUrl: "https://dynasite.test/apply?api=local" });
   try {
     const start = await fetch(`${env.pub}/members/api/orcid/start`, { redirect: "manual" });
     assert.equal(start.headers.get("location"), "https://dynasite.test/apply?api=local&error=not-configured", "the error joins an existing query");
-    assert.equal((await (await fetch(`${env.pub}/members/api/me`)).json()).configured, false);
+    assert.equal((await (await fetch(`${env.pub}/members/api/me`, { headers: SITE })).json()).configured, false);
   } finally { env.close(); }
   const dataDir = mkdtempSync(join(tmpdir(), "members-"));
   assert.throws(() => createMembersService({ dataDir, sessionSecret: "short", adminToken: TOKEN, publicOrigin: "http://x" }), /SESSION_SECRET/);
@@ -299,7 +359,7 @@ test("the hub's Members page and the Apply page use the same members service", (
   assert.match(readFileSync(join(root, "index.html"), "utf8"), /class="mast-link" href="#\/members" data-route="members"/, "Members is linked beside search");
   assert.match(app, /else if \(r === "members"\) renderMembers\(view\)/, "and its route still renders");
   assert.match(apply, /assets\/apply\.js\?v=[0-9a-f]{8}/, "apply.js is cache-stamped");
-  assert.match(apply, /data-dynasite-analytics="G-M4WK9QTCB5"/, "the Apply page is counted like every hub page");
+  assert.doesNotMatch(apply, /googletagmanager|analytics\.js|data-dynasite-analytics/, "the Join page runs no third-party script");
   assert.doesNotMatch(readFileSync(join(root, "members-service", "admin.html"), "utf8"), /googletagmanager|analytics\.js/, "the review page is never tracked");
 });
 

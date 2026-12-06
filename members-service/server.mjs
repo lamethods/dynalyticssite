@@ -7,10 +7,10 @@
 //     GET    /members/photos/<file>.jpg    member photos
 //     GET    /members/api/orcid/start      → Sign in with ORCID
 //     GET    /members/api/orcid/callback   ← ORCID; sets the session, back to the Apply page
-//     GET    /members/api/me               the signed-in applicant and their application
+//     GET    /members/api/me               the signed-in applicant and their application (the Apply page only)
 //     POST   /members/api/application      submit or change an application (waits for review)
 //     DELETE /members/api/application      withdraw: the record and its photos are deleted
-//     POST   /members/api/signout
+//     POST   /members/api/signout          ends this session, and every earlier one of the same applicant
 //     POST   /members/api/subscribe        newsletter: add an email address (Join page, hub newsletter box)
 //     POST   /members/api/unsubscribe      newsletter: remove one
 //   admin   (MEMBERS_ADMIN_PORT, 127.0.0.1 only, never proxied: reached by an SSH tunnel)
@@ -60,20 +60,30 @@ export function createMembersService(config, { fetchImpl = fetch, log = console.
   const secure = config.publicOrigin.startsWith("https:");
   const configured = Boolean(config.orcidClientId && config.orcidClientSecret);
   const redirectUri = `${config.publicOrigin}/members/api/orcid/callback`;
-  const profiles = new Map(); // orcid -> { name, affiliations, at }: the ORCID record, kept for an hour
+  const profiles = new Map(); // orcid -> { name, affiliations, email, at }: the ORCID record, kept for an hour
   const hits = new Map();     // rate-limit buckets: key -> [timestamps]
+  const PROFILE_MS = 60 * 60 * 1000;
+  const LONGEST_WINDOW_MS = 60 * 60 * 1000; // the longest window any limit below uses
 
   // the Apply page address with ?error=<code>, whatever query it already has
   const applyUrlWith = (error) => { const u = new URL(config.applyUrl); u.searchParams.set("error", error); return u.href; };
   const photoUrl = (file, base = `${config.publicOrigin}/members/photos/`) => (file ? base + file : null);
   const withPhotoUrl = (entry, base) => (entry ? { ...entry, photo: photoUrl(entry.photo, base) } : null);
 
+  // Drops the entries older than `ms` from a Map of { at } or of [timestamps], so it stays small.
+  function prune(map, ms, now = Date.now()) {
+    for (const [k, v] of map) {
+      const last = Array.isArray(v) ? v.at(-1) : v.at;
+      if (!(now - last < ms)) map.delete(k);
+    }
+  }
+
   function limited(key, max, windowMs) {
     const now = Date.now();
+    if (hits.size > 5000) prune(hits, LONGEST_WINDOW_MS, now); // only the buckets no window still needs
     const recent = (hits.get(key) || []).filter((t) => now - t < windowMs);
     recent.push(now);
     hits.set(key, recent);
-    if (hits.size > 5000) hits.clear(); // a bound on memory; losing the counts only loosens the limit
     return recent.length > max;
   }
 
@@ -82,7 +92,7 @@ export function createMembersService(config, { fetchImpl = fetch, log = console.
     `${name}=${encodeURIComponent(value)}; Path=/members/; HttpOnly; SameSite=Lax; Max-Age=${maxAgeS}${secure ? "; Secure" : ""}${extra}`;
 
   function send(res, code, body, headers = {}) {
-    res.writeHead(code, { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", ...headers });
+    res.writeHead(code, { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer", ...headers });
     res.end(body);
   }
   const json = (res, code, obj, headers = {}) => send(res, code, JSON.stringify(obj), { "Content-Type": "application/json; charset=utf-8", ...headers });
@@ -118,7 +128,13 @@ export function createMembersService(config, { fetchImpl = fetch, log = console.
       : { Vary: "Origin" };
   }
   const clientIp = (req) => String(req.headers["x-real-ip"] || req.socket.remoteAddress || "?");
-  const session = (req) => unsign(parseCookies(req.headers.cookie).dm_session, config.sessionSecret);
+  // The signed session, unless its applicant signed out after it was issued (`signedOutAt` on their record).
+  const session = (req) => {
+    const s = unsign(parseCookies(req.headers.cookie).dm_session, config.sessionSecret);
+    if (!s || !isOrcid(s.orcid)) return null;
+    const out = store.get(s.orcid)?.signedOutAt;
+    return out && !(s.iat > out) ? null : s;
+  };
 
   async function servePhoto(res, file) {
     if (!/^[\dX-]{19}-[0-9a-f]{12}\.jpg$/.test(file)) return send(res, 404, "Not found");
@@ -134,7 +150,8 @@ export function createMembersService(config, { fetchImpl = fetch, log = console.
   /* ---------- ORCID ---------- */
   async function orcidProfile(orcid, fallbackName = "") {
     const cached = profiles.get(orcid);
-    if (cached && Date.now() - cached.at < 60 * 60 * 1000) return cached;
+    if (cached && Date.now() - cached.at < PROFILE_MS) return cached;
+    if (profiles.size > 500) prune(profiles, PROFILE_MS);
     let profile = { name: fallbackName, affiliations: [], email: "", at: Date.now() };
     try {
       const r = await fetchImpl(`${config.orcidApi}/${orcid}/record`, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(10000) });
@@ -210,7 +227,9 @@ export function createMembersService(config, { fetchImpl = fetch, log = console.
       }
       if (!isOrcid(token?.orcid)) { log(`orcid sign-in: no valid iD in the token response`); return fail("orcid-failed"); }
       const profile = await orcidProfile(token.orcid, String(token.name || ""));
-      const value = sign({ orcid: token.orcid, name: profile.name, exp: Date.now() + SESSION_MS }, config.sessionSecret);
+      // issued after any earlier sign-out of this applicant, even within the same millisecond
+      const iat = Math.max(Date.now(), (store.get(token.orcid)?.signedOutAt || 0) + 1);
+      const value = sign({ orcid: token.orcid, name: profile.name, iat, exp: Date.now() + SESSION_MS }, config.sessionSecret);
       res.setHeader("Set-Cookie", [clearState, cookie("dm_session", value, SESSION_MS / 1000)]);
       return redirect(res, config.applyUrl);
     }
@@ -223,7 +242,7 @@ export function createMembersService(config, { fetchImpl = fetch, log = console.
       }
       if (method !== "POST") return json(res, 405, { error: "Method not allowed" }, cors);
       if (!config.origins.includes(req.headers.origin)) return json(res, 403, { error: "This request must come from dynasite.org." }, cors);
-      if (limited(`news:${clientIp(req)}`, 20, 60 * 60 * 1000)) return json(res, 429, { error: "Too many requests; please try again in an hour." }, cors);
+      if (limited(`news:${clientIp(req)}`, 10, 60 * 60 * 1000)) return json(res, 429, { error: "Too many requests; please try again in an hour." }, cors);
       let body;
       try { body = await readJson(req); } catch (e) { return json(res, e.status || 400, { error: e.message }, cors); }
       const email = String(body.email || "").trim();
@@ -248,8 +267,10 @@ export function createMembersService(config, { fetchImpl = fetch, log = console.
       if (method === "OPTIONS") {
         return send(res, 204, "", { ...cors, "Access-Control-Allow-Methods": "GET, POST, DELETE", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "600" });
       }
-      // a change must come from an allowed page: browsers always send Origin on POST and DELETE
-      if (method !== "GET" && !config.origins.includes(req.headers.origin)) return json(res, 403, { error: "This request must come from the Apply page." }, cors);
+      // Every request must come from an allowed page. Browsers send Origin on every cross-origin
+      // request, so the Apply page always has it; a page on this service's own origin (the package
+      // sites and apps on pak.dynasite.org) sends none on a GET, or its own, and is refused.
+      if (!config.origins.includes(req.headers.origin)) return json(res, 403, { error: "This request must come from the Apply page." }, cors);
       const who = session(req);
 
       if (path === "/members/api/me" && method === "GET") {
@@ -261,6 +282,11 @@ export function createMembersService(config, { fetchImpl = fetch, log = console.
         }, cors);
       }
       if (path === "/members/api/signout" && method === "POST") {
+        // an applicant's earlier sessions end too (a copied cookie, another browser)
+        if (who && store.get(who.orcid)) {
+          const at = Math.max(Date.now(), who.iat || 0);
+          await store.change((records) => { if (records[who.orcid]) records[who.orcid].signedOutAt = at; });
+        }
         return json(res, 200, { signedIn: false }, { ...cors, "Set-Cookie": cookie("dm_session", "", 0) });
       }
       if (!who) return json(res, 401, { error: "Please sign in with ORCID again (sessions last two hours)." }, cors);

@@ -7,6 +7,7 @@
 //   decodePhoto          a JPEG data URL: type, size and dimensions checked
 //   fromOrcidRecord      name and affiliations from a public ORCID v3.0 record
 //   Store                members.json + photos/, written atomically, one write at a time
+//   loadJson, queuedWriter  the read and write both stores use (atomic, undone when a write fails)
 import { createHmac, timingSafeEqual, createHash, randomBytes } from "node:crypto";
 import { mkdirSync, readFileSync, existsSync, readdirSync } from "node:fs";
 import { writeFile, rename, unlink } from "node:fs/promises";
@@ -166,6 +167,43 @@ export function fromOrcidRecord(record) {
   return { name, affiliations, email: best ? clean(best.email) : "" };
 }
 
+/* ---------- JSON files ---------- */
+
+// The parsed file, or `empty` when there is none. A file that does not parse stops the service with
+// a message saying where the copy is: writes are atomic, so only a damaged disk or a hand edit does this.
+// (No older copy is kept beside it: a withdrawn application must be gone at once.)
+export function loadJson(file, empty) {
+  if (!existsSync(file)) return empty;
+  try { return JSON.parse(readFileSync(file, "utf8")); } catch (e) {
+    throw new Error(`${file} does not parse (${e.message}): restore it from the nightly backup (backup-to-disk.sh config)`);
+  }
+}
+
+// Runs `fn(data)` and writes `data` to `file`, one change at a time, as one serialised queue.
+// The write is atomic (a temporary file, then rename). When `fn` or the write fails, `data` is put
+// back as it was, so memory never runs ahead of the disk. `after` runs once the file is written.
+export function queuedWriter(owner, file, getData, setData) {
+  return (fn, after) => {
+    const run = owner.queue.then(async () => {
+      const before = JSON.stringify(getData());
+      let result;
+      try {
+        result = await fn();
+        const tmp = `${file}.${process.pid}.tmp`;
+        await writeFile(tmp, JSON.stringify(getData(), null, 1));
+        await rename(tmp, file);
+      } catch (e) {
+        setData(JSON.parse(before));
+        throw e;
+      }
+      if (after) await after();
+      return result;
+    });
+    owner.queue = run.catch(() => {});
+    return run;
+  };
+}
+
 /* ---------- store ---------- */
 
 // members.json holds one record per ORCID iD:
@@ -179,26 +217,19 @@ export class Store {
     this.photos = join(dir, "photos");
     mkdirSync(this.photos, { recursive: true });
     this.file = join(dir, "members.json");
-    this.data = existsSync(this.file) ? JSON.parse(readFileSync(this.file, "utf8")) : { version: 1, records: {} };
+    this.data = loadJson(this.file, { version: 1, records: {} });
     if (!this.data.records || typeof this.data.records !== "object") throw new Error(`${this.file}: no records object`);
     this.queue = Promise.resolve();
+    this.write = queuedWriter(this, this.file, () => this.data, (d) => { this.data = d; });
   }
 
   get(orcid) { return this.data.records[orcid] || null; }
   all() { return Object.values(this.data.records); }
 
-  // Runs `fn(records)` and saves, one change at a time, so two requests never interleave a write.
+  // Runs `fn(records)` and saves, one change at a time, so two requests never interleave a write;
+  // a failed write leaves the records as they were.
   change(fn) {
-    const run = this.queue.then(async () => {
-      const result = await fn(this.data.records);
-      const tmp = `${this.file}.${process.pid}.tmp`;
-      await writeFile(tmp, JSON.stringify(this.data, null, 1));
-      await rename(tmp, this.file);
-      await this.prunePhotos();
-      return result;
-    });
-    this.queue = run.catch(() => {});
-    return run;
+    return this.write(() => fn(this.data.records), () => this.prunePhotos());
   }
 
   async savePhoto(orcid, photo) {
@@ -243,21 +274,14 @@ export class Subscribers {
   constructor(dir) {
     mkdirSync(dir, { recursive: true });
     this.file = join(dir, "subscribers.json");
-    this.data = existsSync(this.file) ? JSON.parse(readFileSync(this.file, "utf8")) : { version: 1, subscribers: {} };
+    this.data = loadJson(this.file, { version: 1, subscribers: {} });
     if (!this.data.subscribers || typeof this.data.subscribers !== "object") throw new Error(`${this.file}: no subscribers object`);
     this.queue = Promise.resolve();
+    this.write = queuedWriter(this, this.file, () => this.data, (d) => { this.data = d; });
   }
 
   change(fn) {
-    const run = this.queue.then(async () => {
-      const result = fn(this.data.subscribers);
-      const tmp = `${this.file}.${process.pid}.tmp`;
-      await writeFile(tmp, JSON.stringify(this.data, null, 1));
-      await rename(tmp, this.file);
-      return result;
-    });
-    this.queue = run.catch(() => {});
-    return run;
+    return this.write(() => fn(this.data.subscribers));
   }
 
   // { added: true } for a new address; an address already on the list (any case) is kept as it was.

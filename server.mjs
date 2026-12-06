@@ -22,7 +22,14 @@ import { regenCurated, EDITABLE_SECTIONS } from "./build/curated.mjs";
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const STUDIO = join(ROOT, "studio");
 const PORT = Number(process.env.PORT || 8780);
+const HOST = process.env.STUDIO_HOST || "127.0.0.1";
 const AUTH = ensureAuth(ROOT);
+// Open mode (no password) is for this machine only: on any other address the Studio would let
+// everyone on that network rewrite the site, so it refuses to start.
+if (AUTH.open === true && !["127.0.0.1", "localhost", "::1"].includes(HOST)) {
+  console.error(`Studio: refusing to listen on ${HOST} without a password. Set STUDIO_PASSWORD, or use 127.0.0.1.`);
+  process.exit(1);
+}
 
 const MIME = {
   ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8",
@@ -62,6 +69,8 @@ const run = (cmd, args, opts = {}) => new Promise((res) =>
 function serveStatic(res, baseDir, relPath, fallbackIndex = false) {
   let rel = decodeURIComponent(relPath).replace(/\?.*$/, "");
   if (rel === "/" || rel === "") rel = "/index.html";
+  // never a dot-file or dot-folder: .git, .studio-auth.json (the password hash and session secret)
+  if (rel.split("/").some((seg) => seg.startsWith("."))) return send(res, 404, "Not found");
   const full = normalize(join(baseDir, rel));
   if (!full.startsWith(resolve(baseDir))) return send(res, 403, "Forbidden");
   const isFile = (path) => {
@@ -150,7 +159,7 @@ createServer(async (req, res) => {
   } catch (e) {
     json(res, 500, { error: e.message });
   }
-}).listen(PORT, process.env.STUDIO_HOST || "127.0.0.1", () => {
+}).listen(PORT, HOST, () => {
   console.log(`\n  Dynasite Studio running${AUTH.open ? " (open — no password)" : ""}`);
   console.log(`  Public site : http://localhost:${PORT}/`);
   console.log(`  Studio      : http://localhost:${PORT}/studio\n`);
