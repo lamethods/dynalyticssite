@@ -913,12 +913,17 @@
     if (news.length) {
       var l = el("div", "news");
       news.forEach(function (e) {
-        var a = el("a", "news-item"); a.href = e.url; a.target = "_blank"; a.rel = "noopener";
+        // the title link covers the whole card (.news-link::after); extra links sit above it
+        var more = (e.more || []).map(function (m) {
+          return '<a href="' + esc(m.url) + '" target="_blank" rel="noopener">' + esc(m.label) + " ↗</a>";
+        }).join("");
+        var a = el("div", "news-item");
         a.innerHTML =
           '<div class="news-when"><span class="news-date">' + esc(fmtDate(e.date)) + "</span>" +
             (e.tag ? '<span class="news-tag">' + esc(e.tag) + "</span>" : "") + "</div>" +
-          '<div class="news-main"><div class="news-title">' + esc(e.title) + "</div>" +
-            (e.blurb ? '<div class="news-blurb">' + esc(e.blurb) + "</div>" : "") + "</div>" +
+          '<div class="news-main"><a class="news-title news-link" href="' + esc(e.url) + '" target="_blank" rel="noopener">' + esc(e.title) + "</a>" +
+            (e.blurb ? '<div class="news-blurb">' + esc(e.blurb) + "</div>" : "") +
+            (more ? '<div class="news-more">' + more + "</div>" : "") + "</div>" +
           '<div class="news-go">↗</div>';
         l.appendChild(a);
       });

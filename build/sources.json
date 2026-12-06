@@ -240,7 +240,11 @@
       "tag": "Workshop",
       "title": "The Third TNA Workshop at LAK 2027, Recife",
       "blurb": "A full-day, hands-on tutorial on capturing the dynamics of learning and interaction processes with Transition Network Analysis, co-located with LAK 2027 in Recife, Brazil (8–9 March 2027). The first half introduces TNA with examples and presents the accepted papers; the second half is hands-on practice with the tna R package: building models, visualisation, bootstrapping and permutation tests, centralities, communities, sequence analysis and group comparison, with a focus on human–AI interaction. Full papers (12–15 pages) and short papers (6–11 pages) are invited for a volume in Springer CCIS; the submission deadline is 9 December 2026, through EasyChair.",
-      "url": "https://sites.uef.fi/learning-analytics/tna-lak-workshop-2027/"
+      "url": "https://sites.uef.fi/learning-analytics/tna-lak-workshop-2027/",
+      "more": [
+        { "label": "Workshop page", "url": "https://sites.uef.fi/learning-analytics/tna-lak-workshop-2027/" },
+        { "label": "Submit on EasyChair", "url": "https://easychair.org/conferences?conf=tna27" }
+      ]
     },
     {
       "date": "2026-10-21",

@@ -41,9 +41,13 @@ export const toolEntries = (tools = []) => tools.map((t) => ({
   status: "UNVERIFIED", last_checked: null
 }));
 
+// A news item may carry extra links (`more: [{ label, url }]`), shown under its text;
+// they join `links` so the link check covers them.
 export const newsEntries = (news = []) => news.map((n, i) => ({
   id: `news::${i + 1}`, type: "news", date: n.date, tag: n.tag || null,
-  title: n.title, blurb: n.blurb, url: n.url, links: { read: n.url },
+  title: n.title, blurb: n.blurb, url: n.url,
+  links: { read: n.url, ...Object.fromEntries((n.more || []).map((m, j) => [`more${j + 1}`, m.url])) },
+  ...(n.more?.length ? { more: n.more.map((m) => ({ label: m.label, url: m.url })) } : {}),
   tags: ["news", ...(n.tag ? [n.tag.toLowerCase()] : [])],
   status: "UNVERIFIED", last_checked: null
 }));
