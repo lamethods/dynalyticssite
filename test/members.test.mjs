@@ -91,7 +91,8 @@ test("photos: JPEG only, size and dimensions checked", () => {
 });
 
 const record = {
-  person: { name: { "given-names": { value: "Josiah" }, "family-name": { value: "Carberry" }, "credit-name": null } },
+  person: { name: { "given-names": { value: "Josiah" }, "family-name": { value: "Carberry" }, "credit-name": null },
+    emails: { email: [{ email: "josiah@brown.example", primary: true, verified: true, visibility: "public" }] } },
   "activities-summary": { employments: { "affiliation-group": [
     { summaries: [{ "employment-summary": { organization: { name: "Wesleyan University" }, "role-title": "Lecturer", "end-date": { year: { value: "2010" } } } }] },
     { summaries: [{ "employment-summary": { organization: { name: "Brown University" }, "role-title": "Professor", "department-name": "Psychoceramics", "end-date": null } }] },
@@ -104,7 +105,11 @@ test("fromOrcidRecord: name, current employments first, duplicates once", () => 
   assert.equal(p.name, "Josiah Carberry");
   assert.deepEqual(p.affiliations.map((a) => [a.organization, a.current]), [["Brown University", true], ["Wesleyan University", false]]);
   assert.equal(fromOrcidRecord({ person: { name: { "credit-name": { value: "J. S. Carberry" } } } }).name, "J. S. Carberry");
-  assert.deepEqual(fromOrcidRecord({}), { name: "", affiliations: [] });
+  assert.deepEqual(fromOrcidRecord({}), { name: "", affiliations: [], email: "" });
+  const emails = (list) => fromOrcidRecord({ person: { emails: { email: list } } }).email;
+  assert.equal(emails([{ email: "a@x.org" }, { email: "b@x.org", verified: true }, { email: "c@x.org", primary: true }]), "c@x.org", "the primary email first");
+  assert.equal(emails([{ email: "a@x.org" }, { email: "b@x.org", verified: true }]), "b@x.org", "then a verified one");
+  assert.equal(emails([{ email: "not an address" }]), "", "only a real address");
 });
 
 /* ---------- end to end ---------- */
@@ -184,6 +189,7 @@ test("end to end: sign in with ORCID, apply, review, publish, change and withdra
     assert.equal(me.signedIn, true);
     assert.equal(me.orcid, ORCID);
     assert.equal(me.affiliations[0].organization, "Brown University");
+    assert.equal(me.email, "josiah@brown.example", "a public ORCID email fills in the form");
     assert.equal(me.application.status, "none");
 
     // a change must come from the Apply page, and must be valid

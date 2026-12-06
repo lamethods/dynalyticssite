@@ -135,12 +135,12 @@ export function createMembersService(config, { fetchImpl = fetch, log = console.
   async function orcidProfile(orcid, fallbackName = "") {
     const cached = profiles.get(orcid);
     if (cached && Date.now() - cached.at < 60 * 60 * 1000) return cached;
-    let profile = { name: fallbackName, affiliations: [], at: Date.now() };
+    let profile = { name: fallbackName, affiliations: [], email: "", at: Date.now() };
     try {
       const r = await fetchImpl(`${config.orcidApi}/${orcid}/record`, { headers: { Accept: "application/json" }, signal: AbortSignal.timeout(10000) });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const parsed = fromOrcidRecord(await r.json());
-      profile = { name: parsed.name || fallbackName, affiliations: parsed.affiliations, at: Date.now() };
+      profile = { name: parsed.name || fallbackName, affiliations: parsed.affiliations, email: parsed.email, at: Date.now() };
     } catch (e) {
       // the public record only pre-fills the form; without it the applicant types their affiliation
       log(`orcid record ${orcid} unavailable: ${e.message}`);
@@ -257,7 +257,7 @@ export function createMembersService(config, { fetchImpl = fetch, log = console.
         const profile = await orcidProfile(who.orcid, who.name);
         return json(res, 200, {
           configured, signedIn: true, orcid: who.orcid, name: profile.name || who.name,
-          affiliations: profile.affiliations, application: applicationView(store.get(who.orcid))
+          affiliations: profile.affiliations, email: profile.email, application: applicationView(store.get(who.orcid))
         }, cors);
       }
       if (path === "/members/api/signout" && method === "POST") {

@@ -160,7 +160,10 @@ export function fromOrcidRecord(record) {
     }))
     .filter((a) => a.organization && !seen.has(a.organization + "|" + a.role) && seen.add(a.organization + "|" + a.role))
     .sort((a, b) => Number(b.current) - Number(a.current));
-  return { name, affiliations };
+  // the public record lists an email only when its owner made it public: the primary one first, then a verified one
+  const emails = (record?.person?.emails?.email || []).filter((e) => isEmail(clean(e?.email)));
+  const best = emails.find((e) => e.primary) || emails.find((e) => e.verified) || emails[0];
+  return { name, affiliations, email: best ? clean(best.email) : "" };
 }
 
 /* ---------- store ---------- */
