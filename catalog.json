@@ -45,12 +45,12 @@
     ]
   },
   "counts": {
-    "total": 376,
+    "total": 377,
     "packages": 22,
     "vignettes": 220,
     "posts": 20,
     "chapters": 44,
-    "news": 32,
+    "news": 33,
     "functions": 1920
   },
   "functions_version": "b28d67c6",
@@ -7734,6 +7734,24 @@
     {
       "id": "news::1",
       "type": "news",
+      "date": "2026-12-06",
+      "tag": "Workshop",
+      "title": "The Third TNA Workshop at LAK 2027, Recife",
+      "blurb": "A full-day, hands-on tutorial on capturing the dynamics of learning and interaction processes with Transition Network Analysis, co-located with LAK 2027 in Recife, Brazil (8–9 March 2027). The first half introduces TNA with examples and presents the accepted papers; the second half is hands-on practice with the tna R package: building models, visualisation, bootstrapping and permutation tests, centralities, communities, sequence analysis and group comparison, with a focus on human–AI interaction. Full papers (12–15 pages) and short papers (6–11 pages) are invited for a volume in Springer CCIS; the submission deadline is 9 December 2026, through EasyChair.",
+      "url": "https://sites.uef.fi/learning-analytics/tna-lak-workshop-2027/",
+      "links": {
+        "read": "https://sites.uef.fi/learning-analytics/tna-lak-workshop-2027/"
+      },
+      "tags": [
+        "news",
+        "workshop"
+      ],
+      "status": "UNVERIFIED",
+      "last_checked": null
+    },
+    {
+      "id": "news::2",
+      "type": "news",
       "date": "2026-10-21",
       "tag": "Software",
       "title": "sbert is on CRAN",
@@ -7750,7 +7768,7 @@
       "last_checked": "2026-12-05"
     },
     {
-      "id": "news::2",
+      "id": "news::3",
       "type": "news",
       "date": "2026-10-16",
       "tag": "Software",
@@ -7768,7 +7786,7 @@
       "last_checked": "2026-12-05"
     },
     {
-      "id": "news::3",
+      "id": "news::4",
       "type": "news",
       "date": "2026-10-16",
       "tag": "Website",
@@ -7786,7 +7804,7 @@
       "last_checked": "2026-12-05"
     },
     {
-      "id": "news::4",
+      "id": "news::5",
       "type": "news",
       "date": "2026-10-15",
       "tag": "Software",
@@ -7804,7 +7822,7 @@
       "last_checked": "2026-12-05"
     },
     {
-      "id": "news::5",
+      "id": "news::6",
       "type": "news",
       "date": "2026-10-07",
       "tag": "Software",
@@ -7822,7 +7840,7 @@
       "last_checked": "2026-12-05"
     },
     {
-      "id": "news::6",
+      "id": "news::7",
       "type": "news",
       "date": "2026-10-07",
       "tag": "Software",
@@ -7840,7 +7858,7 @@
       "last_checked": "2026-12-05"
     },
     {
-      "id": "news::7",
+      "id": "news::8",
       "type": "news",
       "date": "2026-07-21",
       "tag": "Software",
@@ -7858,7 +7876,7 @@
       "last_checked": "2026-12-05"
     },
     {
-      "id": "news::8",
+      "id": "news::9",
       "type": "news",
       "date": "2026-07-06",
       "tag": "Software",
@@ -7876,7 +7894,7 @@
       "last_checked": "2026-12-05"
     },
     {
-      "id": "news::9",
+      "id": "news::10",
       "type": "news",
       "date": "2026-08-07",
       "tag": "Book",
@@ -7894,7 +7912,7 @@
       "last_checked": "2026-12-05"
     },
     {
-      "id": "news::10",
+      "id": "news::11",
       "type": "news",
       "date": "2026-08-07",
       "tag": "Software",
@@ -7912,7 +7930,7 @@
       "last_checked": "2026-12-05"
     },
     {
-      "id": "news::11",
+      "id": "news::12",
       "type": "news",
       "date": "2026-08-03",
       "tag": "Software",
@@ -7930,7 +7948,7 @@
       "last_checked": "2026-12-05"
     },
     {
-      "id": "news::12",
+      "id": "news::13",
       "type": "news",
       "date": "2026-07-30",
       "tag": "Software",
@@ -7948,7 +7966,7 @@
       "last_checked": "2026-12-05"
     },
     {
-      "id": "news::13",
+      "id": "news::14",
       "type": "news",
       "date": "2026-05-13",
       "tag": "Software",
@@ -7962,11 +7980,11 @@
         "news",
         "software"
       ],
-      "status": "VERIFIED",
+      "status": "REDIRECT",
       "last_checked": "2026-12-05"
     },
     {
-      "id": "news::14",
+      "id": "news::15",
       "type": "news",
       "date": "2026-04-25",
       "tag": "Software",
@@ -7980,11 +7998,11 @@
         "news",
         "software"
       ],
-      "status": "VERIFIED",
+      "status": "REDIRECT",
       "last_checked": "2026-12-05"
     },
     {
-      "id": "news::15",
+      "id": "news::16",
       "type": "news",
       "date": "2026-03-17",
       "tag": "Software",
@@ -7998,11 +8016,11 @@
         "news",
         "software"
       ],
-      "status": "VERIFIED",
+      "status": "REDIRECT",
       "last_checked": "2026-12-05"
     },
     {
-      "id": "news::16",
+      "id": "news::17",
       "type": "news",
       "date": "2026-03-08",
       "tag": "Software",
@@ -8016,11 +8034,11 @@
         "news",
         "software"
       ],
-      "status": "VERIFIED",
+      "status": "REDIRECT",
       "last_checked": "2026-12-05"
     },
     {
-      "id": "news::17",
+      "id": "news::18",
       "type": "news",
       "date": "2025-07-26",
       "tag": "Software",
@@ -8038,7 +8056,7 @@
       "last_checked": "2026-12-05"
     },
     {
-      "id": "news::18",
+      "id": "news::19",
       "type": "news",
       "date": "2026-06-24",
       "tag": "Paper",
@@ -8056,7 +8074,7 @@
       "last_checked": "2026-12-05"
     },
     {
-      "id": "news::19",
+      "id": "news::20",
       "type": "news",
       "date": "2026-04-29",
       "tag": "Preprint",
@@ -8074,7 +8092,7 @@
       "last_checked": "2026-12-05"
     },
     {
-      "id": "news::20",
+      "id": "news::21",
       "type": "news",
       "date": "2026-06-18",
       "tag": "Software",
@@ -8092,7 +8110,7 @@
       "last_checked": "2026-12-05"
     },
     {
-      "id": "news::21",
+      "id": "news::22",
       "type": "news",
       "date": "2026-04-16",
       "tag": "Software",
@@ -8106,11 +8124,11 @@
         "news",
         "software"
       ],
-      "status": "VERIFIED",
+      "status": "REDIRECT",
       "last_checked": "2026-12-05"
     },
     {
-      "id": "news::22",
+      "id": "news::23",
       "type": "news",
       "date": "2026-04-15",
       "tag": "Software",
@@ -8124,11 +8142,11 @@
         "news",
         "software"
       ],
-      "status": "VERIFIED",
+      "status": "REDIRECT",
       "last_checked": "2026-12-05"
     },
     {
-      "id": "news::23",
+      "id": "news::24",
       "type": "news",
       "date": "2026-06-21",
       "tag": "Paper",
@@ -8146,7 +8164,7 @@
       "last_checked": "2026-12-05"
     },
     {
-      "id": "news::24",
+      "id": "news::25",
       "type": "news",
       "date": "2026-02-01",
       "tag": "Paper",
@@ -8164,7 +8182,7 @@
       "last_checked": "2026-12-05"
     },
     {
-      "id": "news::25",
+      "id": "news::26",
       "type": "news",
       "date": "2026-01-10",
       "tag": "Software",
@@ -8182,7 +8200,7 @@
       "last_checked": "2026-12-05"
     },
     {
-      "id": "news::26",
+      "id": "news::27",
       "type": "news",
       "date": "2025-09-15",
       "tag": "Funding",
@@ -8200,7 +8218,7 @@
       "last_checked": "2026-12-05"
     },
     {
-      "id": "news::27",
+      "id": "news::28",
       "type": "news",
       "date": "2025-06-10",
       "tag": "Funding",
@@ -8218,7 +8236,7 @@
       "last_checked": "2026-12-05"
     },
     {
-      "id": "news::28",
+      "id": "news::29",
       "type": "news",
       "date": "2025-03-30",
       "tag": "Paper",
@@ -8236,7 +8254,7 @@
       "last_checked": "2026-12-05"
     },
     {
-      "id": "news::29",
+      "id": "news::30",
       "type": "news",
       "date": "2026-07-26",
       "tag": "Software",
@@ -8254,7 +8272,7 @@
       "last_checked": "2026-12-05"
     },
     {
-      "id": "news::30",
+      "id": "news::31",
       "type": "news",
       "date": "2026-11-26",
       "tag": "Software",
@@ -8272,7 +8290,7 @@
       "last_checked": "2026-12-05"
     },
     {
-      "id": "news::31",
+      "id": "news::32",
       "type": "news",
       "date": "2026-12-05",
       "tag": "Software",
@@ -8290,7 +8308,7 @@
       "last_checked": "2026-12-05"
     },
     {
-      "id": "news::32",
+      "id": "news::33",
       "type": "news",
       "date": "2026-11-30",
       "tag": "Software",
