@@ -401,6 +401,7 @@ a.item:hover .ititle { text-decoration: underline; text-underline-offset: 2px; }
 .nl-note { flex-basis: 100%; font-family: var(--mono); font-size: 11px; color: var(--fg3); }
 .nl-note a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .nl-btn:disabled { opacity: .6; cursor: default; }
+.nl-confirm-line { margin: 6px 0 10px; color: var(--fg); }
 .nl-status { flex-basis: 100%; font-family: var(--mono); font-size: 11.5px; margin-top: 2px; }
 .nl-status.ok { color: var(--good); }
 .nl-status.err { color: var(--fg); }

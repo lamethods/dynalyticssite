@@ -11,10 +11,13 @@
 //     POST   /members/api/application      submit or change an application (waits for review)
 //     DELETE /members/api/application      withdraw: the record and its photos are deleted
 //     POST   /members/api/signout          ends this session, and every earlier one of the same applicant
-//     POST   /members/api/subscribe        newsletter: add an email address (Join page, hub newsletter box)
-//     POST   /members/api/unsubscribe      newsletter: remove one
+//     POST   /members/api/subscribe        newsletter: { email } emails a confirmation link; { token } (from
+//                                          that link, via the Join page's button) adds the address
+//     POST   /members/api/unsubscribe      newsletter: { email } emails a removal link to a listed address;
+//                                          { token } removes it. Without SMTP settings both act at once.
 //   admin   (MEMBERS_ADMIN_PORT, 127.0.0.1 only, never proxied: reached by an SSH tunnel)
 //     GET  /?token=…   the review page;  /api/records, approve / reject / unpublish / delete
+//     POST /api/mail-test { to }   sends a test email (used by set-smtp.sh)
 //
 // Configuration (environment; on the server /etc/dynasite-members.env, see README.md).
 import { createServer } from "node:http";
@@ -26,11 +29,13 @@ import { timingSafeEqual } from "node:crypto";
 import {
   Store, Subscribers, isOrcid, isEmail, sign, unsign, randomToken, parseCookies, validateApplication, decodePhoto, fromOrcidRecord
 } from "./lib.mjs";
+import { mailConfigFromEnv, sendMail } from "./smtp.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SESSION_MS = 2 * 60 * 60 * 1000;
 const STATE_MS = 10 * 60 * 1000;
 const BODY_LIMIT = 1024 * 1024;
+const LINK_MS = 7 * 24 * 60 * 60 * 1000; // newsletter confirmation and removal links
 
 export function configFromEnv(env = process.env) {
   const siteOrigin = env.MEMBERS_SITE_ORIGIN || "https://dynasite.org";
@@ -48,17 +53,33 @@ export function configFromEnv(env = process.env) {
     orcidClientId: env.ORCID_CLIENT_ID || "",
     orcidClientSecret: env.ORCID_CLIENT_SECRET || "",
     sessionSecret: env.MEMBERS_SESSION_SECRET || "",
-    adminToken: env.MEMBERS_ADMIN_TOKEN || ""
+    adminToken: env.MEMBERS_ADMIN_TOKEN || "",
+    mail: mailConfigFromEnv(env) // null: no SMTP settings, the newsletter acts without emails
   };
 }
 
-export function createMembersService(config, { fetchImpl = fetch, log = console.log } = {}) {
+// What the forms say after an email has gone out, and the two emails themselves.
+const SENT = {
+  confirm: "Almost done: a confirmation link is on its way to that address. Open it within 7 days to join the list.",
+  remove: "If that address is on the list, a link to unsubscribe has been sent to it. Open it within 7 days."
+};
+const confirmMail = (link) => ({
+  subject: "Confirm your Dynalytics newsletter subscription",
+  text: `Hello,\n\nThis address was entered to receive the Dynalytics newsletter. To confirm, open this link and press Confirm:\n\n${link}\n\nThe link works for 7 days. An address joins the list only once it is confirmed, so if you did not ask for this, simply ignore this email.\n\nDynalytics\nhttps://dynasite.org\n`
+});
+const removeMail = (link) => ({
+  subject: "Unsubscribe from the Dynalytics newsletter",
+  text: `Hello,\n\nThis address was entered to leave the Dynalytics newsletter. To unsubscribe, open this link and press Unsubscribe:\n\n${link}\n\nThe link works for 7 days. To keep receiving the newsletter, simply ignore this email.\n\nDynalytics\nhttps://dynasite.org\n`
+});
+
+export function createMembersService(config, { fetchImpl = fetch, log = console.log, mailer = sendMail } = {}) {
   if (!config.sessionSecret || config.sessionSecret.length < 32) throw new Error("MEMBERS_SESSION_SECRET must be at least 32 characters");
   if (!config.adminToken || config.adminToken.length < 24) throw new Error("MEMBERS_ADMIN_TOKEN must be at least 24 characters");
   const store = new Store(config.dataDir);
   const subscribers = new Subscribers(config.dataDir);
   const secure = config.publicOrigin.startsWith("https:");
   const configured = Boolean(config.orcidClientId && config.orcidClientSecret);
+  const mailOn = Boolean(config.mail);
   const redirectUri = `${config.publicOrigin}/members/api/orcid/callback`;
   const profiles = new Map(); // orcid -> { name, affiliations, email, at }: the ORCID record, kept for an hour
   const hits = new Map();     // rate-limit buckets: key -> [timestamps]
@@ -190,7 +211,7 @@ export function createMembersService(config, { fetchImpl = fetch, log = console.
       const members = store.publicList().map((m) => ({ ...m, photo: photoUrl(m.photo) }));
       return json(res, 200, { members }, { "Access-Control-Allow-Origin": "*", "Cache-Control": "public, max-age=60" });
     }
-    if (path === "/members/api/health") return json(res, 200, { ok: true, orcid: configured });
+    if (path === "/members/api/health") return json(res, 200, { ok: true, orcid: configured, mail: mailOn });
     if (path.startsWith("/members/photos/") && method === "GET") return servePhoto(res, path.slice("/members/photos/".length));
 
     if (path === "/members/api/orcid/start" && method === "GET") {
@@ -234,7 +255,9 @@ export function createMembersService(config, { fetchImpl = fetch, log = console.
       return redirect(res, config.applyUrl);
     }
 
-    // the newsletter: anyone may subscribe or unsubscribe from the site's pages; the owner sends it
+    // The newsletter; the owner sends it. With SMTP settings an address joins or leaves the list only
+    // through a link emailed to it, so nobody can add or remove another person's address. The page
+    // asks for a press of a button before the link acts, so a mail scanner that opens links does nothing.
     if (path === "/members/api/subscribe" || path === "/members/api/unsubscribe") {
       const cors = corsHeaders(req);
       if (method === "OPTIONS") {
@@ -245,20 +268,58 @@ export function createMembersService(config, { fetchImpl = fetch, log = console.
       if (limited(`news:${clientIp(req)}`, 10, 60 * 60 * 1000)) return json(res, 429, { error: "Too many requests; please try again in an hour." }, cors);
       let body;
       try { body = await readJson(req); } catch (e) { return json(res, e.status || 400, { error: e.message }, cors); }
+      const joining = path === "/members/api/subscribe";
+
+      // the link's token, sent back by the Join page's button
+      if (body.token != null) {
+        const t = unsign(String(body.token), config.sessionSecret);
+        if (!t || t.nl !== (joining ? "confirm" : "remove") || !isEmail(t.email)) {
+          return json(res, 410, { error: "This link has expired or is not valid. Please ask for a new one below." }, cors);
+        }
+        if (joining) {
+          const { added } = await subscribers.add(t.email, t.source || "site");
+          if (added) log(`newsletter: new subscriber from ${t.source || "site"}, confirmed (${subscribers.list().length} on the list)`);
+          return json(res, 200, { ok: true, message: "Thank you. You are on the list." }, cors);
+        }
+        const { removed } = await subscribers.remove(t.email);
+        if (removed) log(`newsletter: one unsubscribed, confirmed (${subscribers.list().length} on the list)`);
+        return json(res, 200, { ok: true, message: "Done. The address has been removed from the list." }, cors);
+      }
+
       const email = String(body.email || "").trim();
       if (!isEmail(email)) return json(res, 422, { error: "Please enter a valid email address." }, cors);
-      if (path === "/members/api/subscribe") {
-        // a filled honeypot is a bot: answer as if it worked, keep nothing
-        if (body.company) return json(res, 200, { ok: true }, cors);
-        const source = ["join", "home", "news"].includes(body.source) ? body.source : "site";
-        const { added } = await subscribers.add(email, source);
-        if (added) log(`newsletter: new subscriber from ${source} (${subscribers.list().length} on the list)`);
-        // the same answer either way, so the form does not tell who is already on the list
-        return json(res, 200, { ok: true }, cors);
+      const source = ["join", "home", "news"].includes(body.source) ? body.source : "site";
+      if (joining && body.company) return json(res, 200, { ok: true, ...(mailOn ? { message: SENT.confirm } : {}) }, cors); // a bot: kept out, answered as if it worked
+
+      if (!mailOn) {
+        // no SMTP settings yet: the address is added or removed at once (single opt-in)
+        if (joining) {
+          const { added } = await subscribers.add(email, source);
+          if (added) log(`newsletter: new subscriber from ${source} (${subscribers.list().length} on the list)`);
+        } else {
+          const { removed } = await subscribers.remove(email);
+          if (removed) log(`newsletter: one unsubscribed (${subscribers.list().length} on the list)`);
+        }
+        return json(res, 200, { ok: true }, cors); // the same answer either way: the form tells nobody who is listed
       }
-      const { removed } = await subscribers.remove(email);
-      if (removed) log(`newsletter: one unsubscribed (${subscribers.list().length} on the list)`);
-      return json(res, 200, { ok: true }, cors);
+
+      // with SMTP: a link to the address itself; at most 3 emails a day to one address
+      const listed = subscribers.list().some((x) => x.email.toLowerCase() === email.toLowerCase());
+      const worth = joining || listed; // a removal link only to an address on the list
+      if (worth && !limited(`nlmail:${email.toLowerCase()}`, 3, 24 * 60 * 60 * 1000)) {
+        const token = sign({ nl: joining ? "confirm" : "remove", email, source, exp: Date.now() + LINK_MS }, config.sessionSecret);
+        const link = new URL(config.applyUrl);
+        link.searchParams.set("nl", token);
+        link.hash = joining ? "newsletter" : "unsubscribe";
+        try {
+          await mailer(config.mail, { to: email, ...(joining ? confirmMail(link.href) : removeMail(link.href)) });
+          log(`newsletter: ${joining ? "confirmation" : "removal"} link sent`);
+        } catch (e) {
+          log(`newsletter: the ${joining ? "confirmation" : "removal"} email could not be sent: ${e.message}`);
+          return json(res, 503, { error: "The email could not be sent right now. Please try again later." }, cors);
+        }
+      }
+      return json(res, 200, { ok: true, message: joining ? SENT.confirm : SENT.remove }, cors);
     }
 
     // the signed-in endpoints, called by the Apply page on dynasite.org
@@ -364,6 +425,17 @@ export function createMembersService(config, { fetchImpl = fetch, log = console.
       log(`newsletter: imported ${result.added} of ${result.found} addresses`);
       return json(res, 200, result);
     }
+    if (path === "/api/mail-test" && req.method === "POST") {
+      if (!mailOn) return json(res, 409, { error: "No SMTP settings (SMTP_HOST, SMTP_USER, SMTP_PASS_B64, MAIL_FROM)." });
+      let body;
+      try { body = await readJson(req); } catch (e) { return json(res, e.status || 400, { error: e.message }); }
+      if (!isEmail(String(body.to || ""))) return json(res, 422, { error: "Give an address to send the test to." });
+      try {
+        await mailer(config.mail, { to: body.to, subject: "Dynalytics members service: test email", text: "This test email was sent by the Dynalytics members service. Its newsletter confirmation and unsubscribe links will come from the same address.\n" });
+      } catch (e) { return json(res, 502, { error: e.message }); }
+      log("mail test sent");
+      return json(res, 200, { ok: true, from: config.mail.from });
+    }
     if (path === "/api/records" && req.method === "GET") {
       const records = store.all()
         .map((r) => ({ ...r, published: withPhotoUrl(r.published, "/photos/"), pending: withPhotoUrl(r.pending, "/photos/"),
@@ -423,7 +495,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const config = configFromEnv();
   const svc = createMembersService(config);
   createServer(svc.publicHandler).listen(config.port, "127.0.0.1", () =>
-    console.log(`members: public on 127.0.0.1:${config.port} (ORCID sign-in ${svc.configured ? "configured" : "NOT configured: applications closed"})`));
+    console.log(`members: public on 127.0.0.1:${config.port} (ORCID sign-in ${svc.configured ? "configured" : "NOT configured: applications closed"}; ` +
+      `newsletter ${config.mail ? `confirmed by email from ${config.mail.from}` : "single opt-in: no SMTP settings"})`));
   createServer(svc.adminHandler).listen(config.adminPort, "127.0.0.1", () =>
     console.log(`members: admin on 127.0.0.1:${config.adminPort} (SSH tunnel only); data in ${config.dataDir}`));
 }

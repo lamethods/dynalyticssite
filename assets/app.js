@@ -974,8 +974,8 @@
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: email, source: source || "home", company: form.querySelector(".nl-hp").value })
       })
-        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || "HTTP " + r.status); }); })
-        .then(function () { form.reset(); setStatus(true, n.success || "Thank you. You are on the list."); },
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || "HTTP " + r.status); return j; }); })
+        .then(function (j) { form.reset(); setStatus(true, (j && j.message) || n.success || "Thank you. You are on the list."); },
               function (e) { setStatus(false, /HTTP|fetch|network/i.test(e.message) ? "Couldn’t reach the signup service — please try again in a moment." : e.message); })
         .then(function () { btn.disabled = false; btn.innerHTML = esc(n.cta || "Subscribe") + " →"; });
     });

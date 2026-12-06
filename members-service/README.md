@@ -45,9 +45,11 @@ Node built-ins only, no dependencies. Code: `server.mjs` (HTTP, ORCID, review pa
   `members.json` that does not parse stops the service with a message: restore it from the backup.
 - **Backup:** `/opt/data/dynasite-members` is in the nightly `backup-to-disk.sh config` archive (deploy
   repo, since 2026-12-06), with its settings through `/etc`.
-- **Newsletter:** subscribing is single opt-in and the `Origin` check stops browsers only, so a script
-  can add or remove an address (10 an hour from one address). A confirmation email and signed
-  unsubscribe links need the server to send email, which it does not do yet.
+- **Newsletter:** with SMTP settings an address joins or leaves the list only through a signed link
+  emailed to it (valid 7 days, at most 3 emails a day to one address); the page asks for a press of a
+  button before the link acts, so a mail scanner that opens links changes nothing. Without SMTP
+  settings it is single opt-in, and a script can add or remove an address (10 an hour from one IP).
+  `/members/api/health` says which: `"mail": true`.
 - **nginx** serves `/members/` from this service and hides the checkout's dot-files and source folders
   (`/members-service/`, `/build/`, `/studio/`, `/test/`, `server.mjs`, `package.json`).
 - The **Studio** (`npm run studio`) is for the Mac: it refuses to start without a password on any
@@ -66,7 +68,7 @@ logged: `journalctl -u dynasite-members | grep application`.
 
 The newsletter box on the home page, the News page and the Join page (`/apply#newsletter`) posts to
 `/members/api/subscribe`; the list is kept in `subscribers.json`, one entry per address (any case).
-The server sends no email: you do.
+The server emails only the confirmation and unsubscribe links (below); the newsletter itself you send.
 
 1. `npm run members-admin`, then **Copy all addresses** under *Newsletter subscribers*: one
    comma-separated line.
@@ -75,8 +77,26 @@ The server sends no email: you do.
 
 People unsubscribe themselves there; you can also **Remove** an address on the review page.
 **Import** adds every address found in pasted text (for example the CSV export of the old
-EmailOctopus list). Subscribing is single opt-in (no confirmation email), so the site answers the
-same whether an address was new or already listed, and a hidden field turns bots away.
+EmailOctopus list); imported addresses need no confirmation. The site answers the same whether an
+address was new or already listed, and a hidden field turns bots away.
+
+### Confirmation emails (SMTP)
+
+With SMTP settings in `/etc/dynasite-members.env`, subscribing emails a confirmation link and the
+unsubscribe form emails a removal link to the address, if it is on the list. The link opens the Join
+page, which shows the address and a Confirm (or Unsubscribe) button. To set or change the settings,
+on the server (it asks for each one, the password without showing it, then restarts the service and
+sends a test email):
+
+```bash
+ssh -t -i ~/.ssh/id_ed25519_server saqr@192.168.50.39 sudo sh /opt/dynasite/members-service/set-smtp.sh
+```
+
+It writes `SMTP_HOST`, `SMTP_PORT` (587 with STARTTLS, or 465), `SMTP_USER`, `SMTP_PASS_B64` (the
+password, base64) and `MAIL_FROM` (e.g. `Dynalytics <news@dynasite.org>`). The client
+(`smtp.mjs`, Node built-ins) sends the password only over TLS. A failed send is logged
+(`journalctl -u dynasite-members | grep newsletter`) and the form asks the person to try later. To go
+back to single opt-in, delete those lines and restart `dynasite-members`.
 
 ## Setup on the server (done once)
 

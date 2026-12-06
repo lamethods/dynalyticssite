@@ -258,6 +258,7 @@
   }
 
   /* ---------- newsletter (the list is kept by the members service; the owner sends it) ---------- */
+  var unsubBox = document.getElementById("unsubscribe");
   function newsletterForm(formId, inputId, statusId, path, done) {
     var f = document.getElementById(formId);
     if (!f) return;
@@ -271,15 +272,49 @@
       call("POST", path, { email: email, source: "join", company: hp ? hp.value : "" }).then(function (r) {
         btn.disabled = false;
         if (!r.ok) { status.className = "apply-status err"; status.textContent = r.body.error || "That did not work (" + r.status + ")."; return; }
-        f.reset(); status.className = "apply-status ok"; status.textContent = done;
+        f.reset(); status.className = "apply-status ok"; status.textContent = (r.body && r.body.message) || done;
       }, function () { btn.disabled = false; status.className = "apply-status err"; status.textContent = "The service cannot be reached right now; please try again later."; });
     });
   }
   newsletterForm("nl-form", "nl-email", "nl-status", "/api/subscribe", "Thank you. You are on the list.");
   newsletterForm("unsub-form", "unsub-email", "unsub-status", "/api/unsubscribe", "Done. If that address was on the list, it has been removed.");
+
+  // A link from a newsletter email (?nl=<token>): show the address and a button; the press sends the
+  // token back. The token's payload is readable (base64url JSON); only its signature is checked, there.
+  (function () {
+    var token = q.get("nl");
+    if (!token) return;
+    q.delete("nl");
+    history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash);
+    var data = null;
+    try { data = JSON.parse(atob(token.split(".")[0].replace(/-/g, "+").replace(/_/g, "/"))); } catch (e) { /* shown as not valid below */ }
+    var joining = data && data.nl === "confirm";
+    var leaving = data && data.nl === "remove";
+    var holder = document.getElementById(joining ? "nl-status" : "unsub-status");
+    if (leaving && unsubBox) unsubBox.open = true;
+    if (!holder || !(joining || leaving) || typeof data.email !== "string") {
+      var h = document.getElementById("nl-status");
+      if (h) { h.className = "apply-status err"; h.textContent = "This link is not valid. Please ask for a new one."; }
+      return;
+    }
+    holder.className = "apply-status";
+    holder.textContent = "";
+    var line = el("p", "nl-confirm-line");
+    line.textContent = (joining ? "Confirm the newsletter subscription of " : "Unsubscribe ") + data.email + (joining ? "?" : " from the newsletter?");
+    var btn = el("button", "nl-btn", joining ? "Confirm" : "Unsubscribe"); btn.type = "button";
+    holder.appendChild(line); holder.appendChild(btn);
+    (joining ? document.getElementById("newsletter") : unsubBox || holder).scrollIntoView();
+    btn.addEventListener("click", function () {
+      btn.disabled = true;
+      call("POST", joining ? "/api/subscribe" : "/api/unsubscribe", { token: token }).then(function (r) {
+        holder.className = "apply-status " + (r.ok ? "ok" : "err");
+        holder.textContent = (r.body && (r.body.message || r.body.error)) || "That did not work (" + r.status + ").";
+      }, function () { btn.disabled = false; holder.className = "apply-status err"; holder.textContent = "The service cannot be reached right now; please try again later."; });
+    });
+  })();
   // apply#unsubscribe (the link at the end of every newsletter) opens the unsubscribe form
-  var unsub = document.getElementById("unsubscribe");
-  function openUnsub() { if (unsub && location.hash === "#unsubscribe") { unsub.open = true; unsub.scrollIntoView(); var i = document.getElementById("unsub-email"); if (i) i.focus(); } }
+  var unsub = unsubBox;
+  function openUnsub() { if (unsub && location.hash === "#unsubscribe" && !unsub.open) { unsub.open = true; unsub.scrollIntoView(); var i = document.getElementById("unsub-email"); if (i) i.focus(); } }
   window.addEventListener("hashchange", openUnsub);
   openUnsub();
 
