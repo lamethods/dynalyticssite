@@ -54,6 +54,13 @@ test("signed values: round trip; altered, foreign or expired ones are refused", 
   assert.equal(unsign("garbage", SECRET), null);
 });
 
+test("validateApplication: an email is required, so the applicant can be reached", () => {
+  const missing = validateApplication(goodApplication({ email: "" }));
+  assert.equal(missing.ok, false);
+  assert.deepEqual(Object.keys(missing.errors), ["email"]);
+  assert.equal(missing.errors.email, "Email is required.");
+});
+
 test("validateApplication: every rule has its message; a valid one is cleaned and the email kept apart", () => {
   const bad = validateApplication({ name: "J", affiliation: "", bio: "too short", website: "javascript:alert(1)", email: "nope", consent: false });
   assert.equal(bad.ok, false);

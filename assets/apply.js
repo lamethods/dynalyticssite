@@ -133,7 +133,7 @@
     function counted() { var c = Array.from(bio.value.trim()).length; count.textContent = c + " / " + LIMITS.bio[1] + (c < LIMITS.bio[0] ? " (at least " + LIMITS.bio[0] + ")" : ""); count.classList.toggle("short", c < LIMITS.bio[0]); }
     bio.addEventListener("input", counted); counted();
     var site = input("m-website", cur.website || "", { type: "url", maxlength: "200", placeholder: "https://", autocomplete: "url" });
-    var email = input("m-email", app.email || "", { type: "email", maxlength: "200", autocomplete: "email" });
+    var email = input("m-email", app.email || "", { type: "email", maxlength: "200", autocomplete: "email", required: "" });
 
     var grid = el("div", "apply-grid");
     grid.appendChild(field("Name", name, "As it should appear on the Members page.", "name"));
@@ -141,6 +141,7 @@
     var affField = field("Affiliation", aff, me.affiliations && me.affiliations.length ? "Filled in from your ORCID record; change it if needed." : "Your university or organisation.", "affiliation");
     affField.appendChild(list);
     grid.appendChild(affField);
+    grid.appendChild(field("Email", email, "Private: only to contact you about your membership. Never shown.", "email"));
     grid.appendChild(field("Website", site, "Optional: your homepage or profile.", "website"));
     f.appendChild(grid);
     var bioField = field("Short bio", bio, null, "bio"); bioField.insertBefore(count, bioField.lastChild);
@@ -171,8 +172,6 @@
       }, function (e) { perr.textContent = e.message; file.value = ""; });
     });
 
-    var emailField = field("Email", email, "Optional and private: only to contact you about your application. Never shown.", "email");
-    f.appendChild(emailField);
 
     var consentWrap = el("div", "apply-field apply-consent");
     var consent = el("input"); consent.type = "checkbox"; consent.id = "m-consent";

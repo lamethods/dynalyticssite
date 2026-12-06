@@ -14,7 +14,7 @@ import { join } from "node:path";
 
 export const LIMITS = {
   name: [2, 100], affiliation: [2, 160], role: [0, 100], bio: [50, 600],
-  website: [0, 200], email: [0, 200],
+  website: [0, 200], email: [1, 200],
   photoBytes: 450 * 1024, photoMin: 160, photoMax: 2048
 };
 
