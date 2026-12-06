@@ -8,16 +8,17 @@
   var SOURCE_LABEL = { "saqr.me": "saqr.me", "sonsoles.me": "sonsoles.me", "dynasite": "Dynalytics" };
   var NAV = [
     { route: "", label: "Overview" },
-    { route: "people", label: "People" },
-    { route: "members", label: "Members" },
     { route: "packages", label: "Packages" },
     { route: "package-sites", label: "Package sites" },
     { href: "carmnotes", label: "CarmNotes" },
     { route: "tools", label: "Tools" },
-    { route: "chapters", label: "Chapters" },
-    { route: "writing", label: "Readings" },
-    { route: "papers", label: "Papers" },
-    { route: "news", label: "News" }
+    { label: "Resources", children: [
+      { route: "writing", label: "Readings", desc: "Tutorials, articles and blog posts" },
+      { route: "papers", label: "Selected articles", desc: "The papers behind the methods" },
+      { route: "chapters", label: "Book chapters", desc: "The LA Methods book, chapter by chapter" }
+    ] },
+    { route: "news", label: "News" },
+    { route: "people", label: "People" }
   ];
   var TITLE_BASE = "Dynalytics";
   // the members service (members-service/ in this repo, on the server); ?api=… overrides it on a local address
@@ -111,9 +112,12 @@
 
   /* ---------- nav + router ---------- */
   function buildNav() {
+    var join = document.getElementById("mast-join");
+    if (join) join.href = APPLY_HREF;
     var nav = document.getElementById("nav"); if (!nav) return;
     nav.innerHTML = "";
     NAV.forEach(function (n) {
+      if (n.children) { nav.appendChild(navGroup(n)); return; }
       var a = el("a", "navlink");
       a.href = n.href || ("#/" + n.route);
       a.textContent = n.label;
@@ -121,9 +125,42 @@
       nav.appendChild(a);
     });
   }
+  // a dropdown group; assets/navmenu.js opens and closes it
+  function navGroup(n) {
+    var group = el("div", "nav-group");
+    var btn = el("button", "navlink nav-group-btn");
+    btn.type = "button";
+    btn.textContent = n.label;
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-haspopup", "true");
+    var menu = el("div", "nav-menu");
+    menu.hidden = true;
+    n.children.forEach(function (c) {
+      var a = el("a");
+      a.href = "#/" + c.route;
+      a.setAttribute("data-route", c.route);
+      a.appendChild(el("b", null, esc(c.label)));
+      a.appendChild(el("span", null, esc(c.desc)));
+      menu.appendChild(a);
+    });
+    group.appendChild(btn);
+    group.appendChild(menu);
+    return group;
+  }
   function setActive(route) {
-    var links = document.querySelectorAll("#nav .navlink");
+    var links = document.querySelectorAll("#nav .navlink[data-route], .mast-links .mast-link[data-route]");
     for (var i = 0; i < links.length; i++) links[i].classList.toggle("active", links[i].getAttribute("data-route") === route);
+    var groups = document.querySelectorAll("#nav .nav-group");
+    for (var j = 0; j < groups.length; j++) {
+      var inside = groups[j].querySelectorAll(".nav-menu a"), hit = false;
+      for (var k = 0; k < inside.length; k++) {
+        var on = inside[k].getAttribute("data-route") === route;
+        inside[k].classList.toggle("current", on);
+        if (on) inside[k].setAttribute("aria-current", "page"); else inside[k].removeAttribute("aria-current");
+        hit = hit || on;
+      }
+      groups[j].querySelector(".nav-group-btn").classList.toggle("active", hit);
+    }
   }
   function setTitle(label) { document.title = label ? label + " — " + TITLE_BASE : TITLE_BASE + " — Rigorous analytics of dynamics"; }
   function route() {
@@ -805,11 +842,35 @@
     card.appendChild(main);
     return card;
   }
+  // Who the Members page is for: written here, not in sources.json, because it is the page's own text
+  var MEMBERS_ABOUT =
+    '<p class="members-lead">The Dynalytics community brings together researchers, teachers, students and developers who study how systems change over time: how people learn, interact, think and behave, and how the processes behind them unfold. What joins them is a shared way of working, in which every pattern is put to the test before it is believed.</p>' +
+    '<h3 class="members-h">What the community does</h3>' +
+    '<p>The community of the analytics of dynamics (Dynalytics) will launch initiatives, organise workshops and conferences, write articles together, and collaborate on shared research projects, datasets and software.</p>' +
+    '<h3 class="members-h">Who membership is for</h3>' +
+    '<p>Membership is open to anyone who shares our belief in the core values of Dynalytics and wants to take part in its work.</p>' +
+    '<ul class="members-values">' +
+      '<li><b>Rigour.</b> Every analytical claim is matched by evidence appropriate to its structure, scope and complexity: the more complex the claim, the more complete the evidence.</li>' +
+      '<li><b>Validation as part of analysis.</b> A pattern is reported once it has been checked for reliability and stability, compared against chance, and shown to survive scrutiny.</li>' +
+      '<li><b>Openness.</b> Methods, software and code are open, so that anyone can inspect, repeat and build on the work.</li>' +
+    '</ul>' +
+    '<p>Members take part in one or more of the following.</p>' +
+    '<ul class="members-for">' +
+      '<li><b>Using the methods and tools.</b> Members analyse transition, co-occurrence, psychological, heterogeneous or higher-order networks with the Dynalytics packages and applications, in research, in teaching or in students\' theses, and their work is seen alongside others who do the same.</li>' +
+      '<li><b>Contributing.</b> A new method or estimator, code, documentation, a tutorial or a worked example, a dataset others can learn from, a bug report, or a careful review of another analysis: all of it moves the framework forward.</li>' +
+      '<li><b>Contributing to the discussion.</b> Methods improve when they are argued over: questions about how a model should be estimated, validated or interpreted, experience of what worked in real data and what failed, a challenged assumption, a better default, and a say in where the methods and software go next.</li>' +
+      '<li><b>Keeping in touch.</b> Staying close to the people who build the methods and to colleagues applying them in other fields, hearing first about new packages, releases and papers, and finding collaborators working on the same questions.</li>' +
+      '<li><b>Taking part in Dynalytics academic activities.</b> The community\'s initiatives, workshops and conferences, co-authored articles and shared projects, as participant, presenter, co-organiser or co-author.</li>' +
+    '</ul>' +
+    '<h3 class="members-h">What membership means</h3>' +
+    '<p>Members are listed on this page with their photo, position, affiliation, ORCID iD and a short bio, so that others can see who is working with Dynalytics and get in touch. Applications are made by signing in with ORCID, each one is read before it is listed, and an entry can be updated or removed at any time. To simply follow along, the newsletter brings the news a few times a year and needs nothing more than an email address.</p>';
+
   function renderMembers(view) {
     view.innerHTML = "";
     view.appendChild(secHead("", "Members", "the Dynalytics community"));
+    view.appendChild(el("div", "members-about", MEMBERS_ABOUT));
     var intro = el("div", "members-intro");
-    intro.appendChild(el("p", null, "Researchers, teachers and developers who use, teach or build on Dynalytics methods and software."));
+    intro.appendChild(el("p", null, "Apply to be listed, or follow along with the newsletter."));
     var ctas = el("div", "members-ctas");
     var cta = el("a", "btn primary", "Apply to join →"); cta.href = APPLY_HREF;
     var nl = el("a", "btn", "Newsletter only"); nl.href = APPLY_HREF + "#newsletter";

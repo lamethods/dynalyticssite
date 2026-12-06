@@ -283,10 +283,19 @@ test("the hub's Members page and the Apply page use the same members service", (
   const appApi = /return api && [^:]+\? api : "([^"]+)"/.exec(app)[1];
   const pageApi = /data-members-api="([^"]+)"/.exec(apply)[1];
   assert.equal(appApi, pageApi);
-  assert.match(app, /\{ route: "members", label: "Members" \}/);
+  assert.match(readFileSync(join(root, "index.html"), "utf8"), /class="mast-link" href="#\/members" data-route="members"/, "Members is linked beside search");
+  assert.match(app, /else if \(r === "members"\) renderMembers\(view\)/, "and its route still renders");
   assert.match(apply, /assets\/apply\.js\?v=[0-9a-f]{8}/, "apply.js is cache-stamped");
   assert.match(apply, /data-dynasite-analytics="G-M4WK9QTCB5"/, "the Apply page is counted like every hub page");
   assert.doesNotMatch(readFileSync(join(root, "members-service", "admin.html"), "utf8"), /googletagmanager|analytics\.js/, "the review page is never tracked");
+});
+
+test("a signed cookie has exactly one spelling: changing the spare bits of its last character is refused", () => {
+  const A = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+  const v = sign({ orcid: "0000-0002-1825-0097", exp: Date.now() + 60000 }, "s3cret");
+  assert.ok(unsign(v, "s3cret"));
+  const twin = v.slice(0, -1) + A[A.indexOf(v.at(-1)) ^ 1];   // decodes to the same bytes
+  assert.equal(unsign(twin, "s3cret"), null);
 });
 
 /* ---------- newsletter ---------- */

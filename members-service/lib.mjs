@@ -43,8 +43,10 @@ export function sign(payload, secret) {
 export function unsign(value, secret, now = Date.now()) {
   if (typeof value !== "string" || !value.includes(".")) return null;
   const [body, mac] = value.split(".", 2);
-  const want = createHmac("sha256", secret).update(body).digest();
-  const got = Buffer.from(mac, "base64url");
+  // compare the signature as written, not decoded: base64url decoding ignores the spare bits
+  // of the last character, so a decoded comparison accepts more than one spelling of a cookie
+  const want = Buffer.from(createHmac("sha256", secret).update(body).digest("base64url"));
+  const got = Buffer.from(mac);
   if (got.length !== want.length || !timingSafeEqual(got, want)) return null;
   let payload;
   try { payload = JSON.parse(Buffer.from(body, "base64url").toString("utf8")); } catch { return null; }

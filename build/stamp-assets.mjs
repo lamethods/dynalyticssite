@@ -21,12 +21,13 @@ const stamps = {
   "assets/style.css": hash("assets/style.css"),
   "assets/app.js": hash("assets/app.js"),
   "assets/catalog.js": hash("assets/catalog.js"),
-  "assets/apply.js": hash("assets/apply.js")
+  "assets/apply.js": hash("assets/apply.js"),
+  "assets/navmenu.js": hash("assets/navmenu.js")
 };
 const pages = {
-  "index.html": ["assets/style.css", "assets/catalog.js", "assets/app.js"],
-  "carmnotes.html": ["assets/style.css"],
-  "apply.html": ["assets/style.css", "assets/apply.js"]
+  "index.html": ["assets/style.css", "assets/catalog.js", "assets/navmenu.js", "assets/app.js"],
+  "carmnotes.html": ["assets/style.css", "assets/navmenu.js"],
+  "apply.html": ["assets/style.css", "assets/navmenu.js", "assets/apply.js"]
 };
 
 let changed = 0;

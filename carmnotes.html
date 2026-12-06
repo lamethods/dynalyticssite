@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/style.css?v=3c6a8c5b" />
+  <link rel="stylesheet" href="assets/style.css?v=47dcc1de" />
 </head>
 <body class="site-page">
   <div class="wrap">
@@ -36,21 +36,26 @@
           <p class="subhead">Analytics of dynamics and systems.</p>
         </div>
         <div class="mast-tools">
+          <nav class="mast-links" aria-label="Community"><a class="mast-link" href="index.html#/members" data-route="members">Members</a><span class="mast-sep" aria-hidden="true"></span><a class="mast-link mast-join" id="mast-join" href="apply">Join</a></nav>
           <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle light / dark"></button>
         </div>
       </div>
       <nav class="nav" aria-label="Primary navigation">
         <a class="navlink" href="index.html#/">Overview</a>
-        <a class="navlink" href="index.html#/people">People</a>
-        <a class="navlink" href="index.html#/members">Members</a>
         <a class="navlink" href="index.html#/packages">Packages</a>
         <a class="navlink" href="package-sites">Package sites</a>
         <a class="navlink active" href="carmnotes" aria-current="page">CarmNotes</a>
         <a class="navlink" href="index.html#/tools">Tools</a>
-        <a class="navlink" href="index.html#/chapters">Chapters</a>
-        <a class="navlink" href="index.html#/writing">Readings</a>
-        <a class="navlink" href="index.html#/papers">Papers</a>
+        <div class="nav-group">
+          <button class="navlink nav-group-btn" type="button" aria-expanded="false" aria-haspopup="true">Resources</button>
+          <div class="nav-menu" hidden>
+            <a href="index.html#/writing"><b>Readings</b><span>Tutorials, articles and blog posts</span></a>
+            <a href="index.html#/papers"><b>Selected articles</b><span>The papers behind the methods</span></a>
+            <a href="index.html#/chapters"><b>Book chapters</b><span>The LA Methods book, chapter by chapter</span></a>
+          </div>
+        </div>
         <a class="navlink" href="index.html#/news">News</a>
+        <a class="navlink" href="index.html#/people">People</a>
       </nav>
     </header>
 
@@ -311,5 +316,6 @@
       });
     })();
   </script>
+  <script src="assets/navmenu.js?v=059d054d"></script>
 </body>
 </html>

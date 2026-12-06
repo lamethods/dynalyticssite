@@ -70,6 +70,19 @@ a { color: inherit; text-decoration: none; }
 #theme-toggle::before { content: "☾"; font-size: 16px; line-height: 1; }
 [data-theme="dark"] #theme-toggle::before { content: "☀"; }
 .headline a { color: inherit; }
+/* Members | Join, beside search and the theme toggle */
+.mast-links { display: flex; align-items: center; gap: 14px; height: 36px; margin-right: 16px; }
+.mast-link { font-family: var(--mono); font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--fg2);
+  padding: 3px 0; border-bottom: 2px solid transparent; white-space: nowrap; }
+.mast-link:hover { color: var(--fg); }
+.mast-link.active { color: var(--fg); border-bottom-color: var(--fg); }
+.mast-join { color: var(--fg); font-weight: 700; }
+.mast-sep { width: 1px; height: 16px; background: var(--fg3); opacity: .6; }
+@media (max-width: 680px) {
+  /* no room beside the title on a phone: the pair sits in the strip above the logo */
+  .masthead { position: relative; }
+  .mast-links { position: absolute; top: 6px; right: 0; height: 24px; margin: 0; }
+}
 @media (max-width: 680px) { .logo-mark img { height: 50px; } }
 .subhead { font-size: 15.5px; color: var(--fg2); line-height: 1.5; max-width: 58ch; margin: 12px 0 0; }
 @media (max-width: 680px) { .headline { font-size: 29px; } }
@@ -86,6 +99,22 @@ a { color: inherit; text-decoration: none; }
 }
 .navlink:hover { color: var(--fg); }
 .navlink.active { color: var(--fg); border-bottom-color: var(--fg); }
+/* a dropdown group in the menu (Resources); assets/navmenu.js opens it */
+.nav-group { flex: 0 0 auto; display: flex; }
+.nav-group-btn { appearance: none; -webkit-appearance: none; background: none; border: 0; border-bottom: 2px solid transparent;
+  margin: 0; cursor: pointer; line-height: inherit; display: inline-flex; align-items: center; gap: 7px; }
+.nav-group-btn::after { content: ""; width: 5px; height: 5px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg); transition: transform .15s ease; }
+.nav-group.open .nav-group-btn { color: var(--fg); }
+.nav-group.open .nav-group-btn::after { transform: translateY(1px) rotate(-135deg); }
+.nav-menu { position: fixed; z-index: 60; min-width: 280px; max-width: calc(100vw - 24px); padding: 6px;
+  background: var(--bg); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 14px 34px rgba(0,0,0,.10); }
+[data-theme="dark"] .nav-menu { box-shadow: 0 14px 34px var(--shadow); }
+.nav-menu[hidden] { display: none; }
+.nav-menu a { display: block; padding: 9px 12px; border-radius: 7px; }
+.nav-menu a:hover, .nav-menu a:focus-visible, .nav-menu a.current { background: var(--hover); outline: none; }
+.nav-menu b { display: block; font-family: var(--sans); font-size: 15px; font-weight: 600; color: var(--fg); }
+.nav-menu span { display: block; font-size: 13px; line-height: 1.35; color: var(--fg3); margin-top: 1px; }
 
 /* ---------- chapters view ---------- */
 .vol { margin-top: 34px; }
@@ -778,3 +807,15 @@ a.item:hover .ititle { text-decoration: underline; text-underline-offset: 2px; }
 .apply-withdraw { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--line); }
 [data-theme="dark"] .apply-notice.err, [data-theme="dark"] .apply-error, [data-theme="dark"] .apply-status.err { border-left-color: #f97066; color: #f97066; }
 [data-theme="dark"] .apply-notice.err { color: var(--fg); }
+
+/* Members page: who membership is for */
+.members-about { max-width: 76ch; margin: 6px 0 26px; color: var(--fg2); font-size: 15.5px; line-height: 1.65; }
+.members-about p { margin: 0 0 14px; }
+.members-about .members-lead { font-size: 18px; line-height: 1.6; color: var(--fg); }
+.members-about .members-h { font-family: var(--mono); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--fg); margin: 28px 0 10px; }
+.members-for { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.members-for li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.members-for b { display: block; color: var(--fg); font-weight: 600; margin-bottom: 3px; }
+.members-values { margin: 0 0 18px; padding-left: 18px; }
+.members-values li { padding: 3px 0; border: 0; }
+.members-values b { display: inline; margin: 0; }
