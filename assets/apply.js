@@ -59,6 +59,9 @@
     // signed in: the form takes the full width and the newsletter card moves below it
     var options = document.getElementById("join-options");
     if (options) options.classList.toggle("signed-in", Boolean(me.signedIn));
+    // signed in: the page leads with the application; the introduction is for people deciding to join
+    document.body.classList.toggle("joined", Boolean(me.signedIn));
+    titleFor(me);
     if (flash) { root.appendChild(notice(flash, "err")); flash = ""; }
     if (!me.configured) { root.appendChild(notice("Membership applications open soon. Meanwhile, the newsletter is open.")); return; }
     if (!me.signedIn) root.appendChild(signInBlock());
@@ -70,6 +73,34 @@
     // apply#newsletter: the form above may have grown after the browser jumped there
     var target = (location.hash === "#newsletter" || location.hash === "#unsubscribe") && document.getElementById(location.hash.slice(1));
     if (target) target.scrollIntoView();
+  }
+
+  // The member card's kicker and title: "Option 1 / Become a member", or a greeting once signed in.
+  var card = document.getElementById("member");
+  var kicker = card && card.querySelector(".site-kicker"), title = card && card.querySelector("h3");
+  var TITLE = title ? [kicker.textContent, title.textContent] : null;
+  function titleFor(me) {
+    if (!TITLE) return;
+    if (!me.signedIn) { kicker.textContent = TITLE[0]; title.textContent = TITLE[1]; return; }
+    var first = String(me.name || "").trim().split(/\s+/)[0];
+    var status = (me.application || {}).status || "none";
+    kicker.textContent = status === "none" ? "Membership · Your application" : "Membership · Your entry";
+    title.textContent = first ? "Welcome, " + first + "." : "Welcome.";
+  }
+
+  // Where the applicant is: signed in, writing the entry, review. Each status lights its step.
+  function steps(status) {
+    var at = { none: 1, rejected: 1, pending: 2, "published+pending": 2, published: 3 }[status] || 1;
+    var labels = ["Signed in with ORCID", status === "rejected" ? "Revise your entry" : "Your entry",
+      status === "published" ? "Listed on the Members page" : status === "pending" || status === "published+pending" ? "Waiting for review" : "Reviewed, then listed"];
+    var ol = el("ol", "apply-steps");
+    labels.forEach(function (text, i) {
+      var li = el("li", i < at ? "done" : i === at ? "on" : "");
+      li.appendChild(el("span", "apply-step-n", i < at || status === "published" ? "✓" : String(i + 1)));
+      li.appendChild(el("span", null, esc(text)));
+      ol.appendChild(li);
+    });
+    return ol;
   }
 
   function signInBlock() {
@@ -89,9 +120,9 @@
     "rejected": ["Your application was not accepted.", "err"]
   };
 
-  function field(label, input, hint, name) {
+  function field(label, input, hint, name, optional) {
     var f = el("div", "apply-field");
-    var l = el("label", null, esc(label)); l.htmlFor = input.id;
+    var l = el("label", null, esc(label) + (optional ? ' <span class="apply-opt">optional</span>' : "")); l.htmlFor = input.id;
     f.appendChild(l);
     f.appendChild(input);
     if (hint) f.appendChild(el("div", "apply-hint", hint));
@@ -118,6 +149,7 @@
     who.appendChild(out);
     box.appendChild(who);
 
+    box.appendChild(steps(app.status));
     var st = STATUS[app.status];
     if (st) {
       var n = notice(st[0], st[1]);
@@ -125,7 +157,9 @@
       box.appendChild(n);
     }
 
+    var cols = el("div", "apply-cols");
     var f = el("form", "apply-form"); f.noValidate = true;
+    f.appendChild(el("p", "apply-intro", "Everything is needed except <b>Position</b> and <b>Website</b>. Your email stays private; the rest appears on the Members page once your application is reviewed."));
     var name = input("m-name", cur.name || me.name, { autocomplete: "name", maxlength: "100", required: "" });
     var role = input("m-role", cur.role || currentAff.role || "", { maxlength: "100", placeholder: "e.g. Associate Professor, PhD candidate" });
     var aff = input("m-affiliation", cur.affiliation || currentAff.organization || "", { maxlength: "160", required: "", list: "m-aff-list", autocomplete: "organization" });
@@ -141,12 +175,12 @@
 
     var grid = el("div", "apply-grid");
     grid.appendChild(field("Name", name, "As it should appear on the Members page.", "name"));
-    grid.appendChild(field("Position", role, "Optional.", "role"));
+    grid.appendChild(field("Position", role, null, "role", true));
     var affField = field("Affiliation", aff, me.affiliations && me.affiliations.length ? "Filled in from your ORCID record; change it if needed." : "Your university or organisation.", "affiliation");
     affField.appendChild(list);
     grid.appendChild(affField);
     grid.appendChild(field("Email", email, (!app.email && me.email ? "Filled in from your ORCID record. " : "") + "Private: only to contact you about your membership. Never shown.", "email"));
-    grid.appendChild(field("Website", site, "Optional: your homepage or profile.", "website"));
+    grid.appendChild(field("Website", site, "Your homepage or profile.", "website", true));
     f.appendChild(grid);
     var bioField = field("Short bio", bio, null, "bio"); bioField.insertBefore(count, bioField.lastChild);
     f.appendChild(bioField);
@@ -157,12 +191,15 @@
     pf.appendChild(el("label", null, "Photo"));
     var row = el("div", "apply-photo-row");
     var preview = el("div", "person-photo apply-preview");
-    if (cur.photo) { var im = el("img"); im.src = cur.photo; im.alt = ""; preview.appendChild(im); } else { preview.classList.add("mono"); preview.textContent = "?"; }
+    if (cur.photo) { var im = el("img"); im.src = cur.photo; im.alt = ""; preview.appendChild(im); } else { preview.classList.add("mono"); preview.textContent = initials(cur.name || me.name); }
     row.appendChild(preview);
     var pick = el("div");
     var file = el("input"); file.type = "file"; file.accept = "image/jpeg,image/png,image/webp"; file.id = "m-photo"; file.className = "apply-file";
-    pick.appendChild(file);
-    pick.appendChild(el("div", "apply-hint", cur.photo ? "Choose a new photo to replace this one. It is cropped to a square." : "A clear photo of your face; it is cropped to a square. JPEG, PNG or WebP."));
+    var choose = el("label", "apply-choose", cur.photo ? "Change photo" : "Choose a photo"); choose.htmlFor = "m-photo";
+    pick.appendChild(file); pick.appendChild(choose);
+    pick.appendChild(el("div", "apply-hint", "A clear photo of your face, cropped to a circle as shown. JPEG, PNG or WebP."));
+    preview.title = "Choose a photo";
+    preview.addEventListener("click", function () { file.click(); });
     var perr = el("div", "apply-error"); perr.setAttribute("data-error", "photo"); pick.appendChild(perr);
     row.appendChild(pick); pf.appendChild(row); f.appendChild(pf);
     file.addEventListener("change", function () {
@@ -173,6 +210,8 @@
         photoData = dataUrl;
         preview.classList.remove("mono"); preview.textContent = "";
         var img = el("img"); img.src = dataUrl; img.alt = ""; preview.appendChild(img);
+        choose.textContent = "Change photo";
+        drawPreview();
       }, function (e) { perr.textContent = e.message; file.value = ""; });
     });
 
@@ -192,9 +231,33 @@
     actions.appendChild(status);
     f.appendChild(actions);
 
+    // the server's rules, checked here first, so a missing field is marked before anything is sent
+    function missing() {
+      var errs = {}, bioLen = Array.from(bio.value.trim()).length;
+      if (name.value.trim().length < 2) errs.name = "Please enter your name.";
+      if (aff.value.trim().length < 2) errs.affiliation = "Please enter your university or organisation.";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) errs.email = "Please enter an email address we can reach you at.";
+      if (bioLen < LIMITS.bio[0]) errs.bio = "Please write at least " + LIMITS.bio[0] + " characters (now " + bioLen + ").";
+      if (!photoData && !cur.photo) errs.photo = "Please choose a photo.";
+      if (!consent.checked) errs.consent = "Please tick the box to agree that your entry is shown.";
+      return errs;
+    }
+    function showErrors(errs) {
+      Object.keys(errs).forEach(function (k) { var slot = f.querySelector('[data-error="' + k + '"]'); if (slot) slot.textContent = errs[k]; });
+      var first = f.querySelector(".apply-error:not(:empty)");
+      if (first) first.parentNode.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
     f.addEventListener("submit", function (ev) {
       ev.preventDefault();
       Array.prototype.forEach.call(f.querySelectorAll(".apply-error"), function (e) { e.textContent = ""; });
+      var local = missing();
+      if (Object.keys(local).length) {
+        showErrors(local);
+        status.textContent = Object.keys(local).length === 1 ? "One thing is missing: see the field marked above." : Object.keys(local).length + " things are missing: see the fields marked above.";
+        status.className = "apply-status err";
+        return;
+      }
       status.textContent = "Sending…"; status.className = "apply-status"; submit.disabled = true;
       call("POST", "/api/application", {
         name: name.value, role: role.value, affiliation: aff.value, bio: bio.value, website: site.value,
@@ -209,16 +272,41 @@
           return;
         }
         var errs = r.body.errors || {};
-        Object.keys(errs).forEach(function (k) {
-          var slot = f.querySelector('[data-error="' + k + '"]');
-          if (slot) slot.textContent = errs[k];
-        });
+        showErrors(errs);
         status.textContent = r.body.error || (Object.keys(errs).length ? "Please check the fields marked above." : "Sending failed (" + r.status + ").");
         status.className = "apply-status err";
         if (r.status === 401) load();
       }, function () { submit.disabled = false; status.textContent = "Sending failed: the service cannot be reached."; status.className = "apply-status err"; });
     });
-    box.appendChild(f);
+    cols.appendChild(f);
+    var side = el("aside", "apply-preview-col");
+    side.appendChild(el("div", "apply-field-label", "Preview · Members page"));
+    var pv = el("div", "person member apply-member-preview");
+    side.appendChild(pv);
+    side.appendChild(el("p", "apply-hint", "This is how your entry will look once it is reviewed. Your email is never shown."));
+    cols.appendChild(side);
+    box.appendChild(cols);
+
+    function drawPreview() {
+      pv.innerHTML = "";
+      var ph = el("div", "person-photo"), src = photoData || cur.photo;
+      if (src) { var pimg = el("img"); pimg.src = src; pimg.alt = ""; ph.appendChild(pimg); }
+      else { ph.classList.add("mono"); ph.textContent = initials(name.value); }
+      pv.appendChild(ph);
+      var main = el("div", "person-main");
+      main.appendChild(el("div", "person-name" + (name.value.trim() ? "" : " apply-ph"), esc(name.value.trim() || "Your name")));
+      var roleLine = [role.value.trim(), aff.value.trim()].filter(Boolean).join(" · ");
+      main.appendChild(el("div", "person-role" + (roleLine ? "" : " apply-ph"), esc(roleLine || "Position · Affiliation")));
+      main.appendChild(el("div", "person-blurb" + (bio.value.trim() ? "" : " apply-ph"), esc(bio.value.trim() || "Your short bio appears here.")));
+      var links = el("div", "member-links");
+      links.appendChild(el("span", "member-link", ORCID_ICON + esc(me.orcid)));
+      var host = site.value.trim().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/.*$/, "");
+      if (host) links.appendChild(el("span", "member-link", esc(host) + " ↗"));
+      main.appendChild(links);
+      pv.appendChild(main);
+    }
+    [name, role, aff, bio, site].forEach(function (x) { x.addEventListener("input", drawPreview); });
+    drawPreview();
 
     if (app.status !== "none") {
       var wd = el("div", "apply-withdraw");
@@ -236,6 +324,11 @@
       box.appendChild(wd);
     }
     return box;
+  }
+
+  function initials(n) {
+    var parts = String(n || "").trim().split(/\s+/).filter(Boolean);
+    return parts.length ? (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase() : "?";
   }
 
   // Center-crops the image to a square, scales it to at most PHOTO_SIDE px and re-encodes it as JPEG.
