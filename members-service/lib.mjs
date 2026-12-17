@@ -59,11 +59,16 @@ export function unsign(value, secret, now = Date.now()) {
 
 export const randomToken = (bytes = 24) => randomBytes(bytes).toString("base64url");
 
+// The first value of each name: browsers send the cookie with the longest path first, so a cookie of the
+// same name for a wider path (another service on the same host: cookies ignore ports) never wins.
 export function parseCookies(header) {
   const out = {};
   String(header || "").split(";").forEach((part) => {
     const i = part.indexOf("=");
-    if (i > 0) out[part.slice(0, i).trim()] = decodeURIComponent(part.slice(i + 1).trim());
+    const name = i > 0 ? part.slice(0, i).trim() : "";
+    if (name && !(name in out)) {
+      try { out[name] = decodeURIComponent(part.slice(i + 1).trim()); } catch { out[name] = ""; }
+    }
   });
   return out;
 }

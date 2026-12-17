@@ -10,7 +10,7 @@ import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { Activity, adminOrcids, sign } from "../members-service/lib.mjs";
+import { Activity, adminOrcids, sign, parseCookies } from "../members-service/lib.mjs";
 import { createMembersService, configFromEnv } from "../members-service/server.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -70,6 +70,11 @@ async function orcidSignIn(env, code, { admin = true } = {}) {
 const adminCall = (env, cookie, method, path, body, headers = SITE) =>
   fetch(`${env.pub}/members/api/admin${path}`, { method, headers: { ...headers, Cookie: cookie, ...(body ? { "Content-Type": "application/json" } : {}) }, body: body ? JSON.stringify(body) : undefined });
 const activityOf = async (env, cookie) => (await (await adminCall(env, cookie, "GET", "/activity")).json()).events;
+
+test("parseCookies keeps the first of two cookies with one name (the one for the longer path)", () => {
+  assert.deepEqual(parseCookies("dm_admin=signed; other=1; dm_admin=tunnel-token"), { dm_admin: "signed", other: "1" });
+  assert.deepEqual(parseCookies("bad=%E0%A4%A; ok=1"), { bad: "", ok: "1" }, "a malformed value is empty, not an error");
+});
 
 test("adminOrcids: commas or spaces, each iD once; a malformed iD stops the service", () => {
   assert.deepEqual(adminOrcids(`${ADMIN}, ${STRANGER} ${ADMIN}`), [ADMIN, STRANGER]);
@@ -206,7 +211,9 @@ test("who did what: applications, reviews and newsletter changes carry the name 
     const tunnelCookie = setCookies(login)[0].split(";")[0];
     const page = await (await fetch(`${env.tunnel}/`, { headers: { Cookie: tunnelCookie } })).text();
     assert.match(page, /data-members-api="" data-tunnel="1"/, "the same page, pointed at the tunnel's own API");
-    assert.equal((await fetch(`${env.tunnel}/assets/admin.js`, { headers: { Cookie: tunnelCookie } })).status, 200);
+    for (const f of ["admin.js", "style.css", "theme.js", "theme-toggle.js", "logo-dynalytics.png"]) {
+      assert.equal((await fetch(`${env.tunnel}/assets/${f}?v=1`, { headers: { Cookie: tunnelCookie } })).status, 200, `the tunnel serves ${f}`);
+    }
     assert.equal((await fetch(`${env.tunnel}/api/admin/records/${APPLICANT}/unpublish`, { method: "POST", headers: { Cookie: tunnelCookie } })).status, 200);
 
     const events = await activityOf(env, admin);
@@ -257,5 +264,5 @@ test("the admin page: its own script only, no analytics, not indexed, the API on
   assert.match(html, /data-members-api="https:\/\/pak\.dynasite\.org\/members"/);
   assert.match(html, /<script src="assets\/admin\.js\?v=[0-9a-f]{8}"><\/script>/);
   assert.doesNotMatch(html, /analytics\.js|googletagmanager|<script(?![^>]*\bsrc=)[^>]*>|\son[a-z]+=/);
-  assert.doesNotMatch(readFileSync(join(root, "assets/admin.js"), "utf8"), /\.innerHTML = (?!""|ORCID_ICON)/, "text goes in as text, never as HTML");
+  assert.doesNotMatch(readFileSync(join(root, "assets/admin.js"), "utf8"), /\.innerHTML = (?!""|ORCID_ICON|HERO_TEXT)/, "text goes in as text, never as HTML");
 });

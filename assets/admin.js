@@ -32,10 +32,12 @@
   if (q.has("error")) { q.delete("error"); history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : "") + location.hash); }
 
   var ORCID_ICON =
-    '<svg viewBox="0 0 256 256" aria-hidden="true"><path fill="#A6CE39" d="M256 128c0 70.7-57.3 128-128 128S0 198.7 0 128 57.3 0 128 0s128 57.3 128 128z"/>' +
+    '<svg class="orcid-icon" viewBox="0 0 256 256" aria-hidden="true"><path fill="#A6CE39" d="M256 128c0 70.7-57.3 128-128 128S0 198.7 0 128 57.3 0 128 0s128 57.3 128 128z"/>' +
     '<path fill="#fff" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7 0-21.5-13.7-39.7-43.7-39.7h-23.7v79.4zM88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1 4.5-10.1 10.1-10.1 10.1 4.6 10.1 10.1z"/></svg>';
 
   var app = document.getElementById("app");
+  var hero = document.getElementById("hero-copy");
+  var HERO_TEXT = hero.innerHTML; // the signed-out introduction, written in admin.html
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function day(iso) { return iso ? String(iso).slice(0, 10) : ""; }
   function call(method, path, payload) {
@@ -53,30 +55,43 @@
   }
 
   /* ---------- sign-in ---------- */
+  // The site's own sign-in card (as on the Join page): kicker, title, the ORCID button.
   function showSignIn(message) {
-    document.getElementById("who").textContent = "";
+    hero.innerHTML = HERO_TEXT;
     app.innerHTML = "";
-    var box = el("div", "signin");
-    if (message || flash) box.appendChild(el("div", "notice", message || flash));
+    var wrap = el("div", "admin-signin");
+    if (message || flash) wrap.appendChild(el("div", "admin-notice", message || flash));
     flash = "";
-    box.appendChild(el("h2", null, "Sign in"));
-    box.appendChild(el("p", null, "The admin page is for the people who run Dynalytics. Sign in with your ORCID iD."));
-    var a = el("a", "orcid"); a.href = SIGNIN; a.innerHTML = ORCID_ICON; a.appendChild(document.createTextNode("Sign in with ORCID"));
+    var card = el("div", "join-card");
+    card.appendChild(el("p", "site-kicker", "Admins only"));
+    var box = el("div", "apply-signin");
+    box.appendChild(el("h3", null, "Sign in"));
+    box.appendChild(el("p", null, "Use your ORCID iD, as on the Join page. Only the iDs on the admin list get in; everything you do here is recorded under your name."));
+    var a = el("a", "orcid-btn"); a.href = SIGNIN; a.innerHTML = ORCID_ICON; a.appendChild(el("span", null, "Sign in with ORCID"));
     box.appendChild(a);
-    app.appendChild(box);
+    var small = el("p", "apply-small", "Looking to become a member? ");
+    var join = el("a", null, "Join Dynalytics"); join.href = "apply"; small.appendChild(join); small.appendChild(document.createTextNode("."));
+    box.appendChild(small);
+    card.appendChild(box);
+    wrap.appendChild(card);
+    app.appendChild(wrap);
   }
 
+  // Who is signed in, in the introduction under the title.
   function showWho(me) {
-    var who = document.getElementById("who"); who.innerHTML = "";
-    if (me.tunnel || TUNNEL) { who.appendChild(el("span", null, "through the SSH tunnel")); return; }
-    who.appendChild(document.createTextNode("Signed in as "));
-    who.appendChild(el("strong", null, me.admin.name));
-    var out = el("button", "link", "Sign out");
+    hero.innerHTML = "";
+    var p = el("p");
+    if (me.tunnel || TUNNEL) { p.textContent = "Through the SSH tunnel: what you do here is recorded as \u201cSSH tunnel (token)\u201d."; hero.appendChild(p); return; }
+    p.appendChild(document.createTextNode("Signed in as "));
+    p.appendChild(el("strong", null, me.admin.name));
+    p.appendChild(document.createTextNode(" with ORCID. Everything you do here is recorded under your name. "));
+    var out = el("button", "linkish", "Sign out");
     out.addEventListener("click", function () {
       out.disabled = true;
       fetch(API + "/signout", { method: "POST", credentials: "include" }).then(function () { showSignIn(); }, function () { out.disabled = false; });
     });
-    who.appendChild(out);
+    p.appendChild(out);
+    hero.appendChild(p);
   }
 
   /* ---------- the layout: tabs ---------- */
@@ -85,12 +100,12 @@
 
   function layout() {
     app.innerHTML = "";
-    var nav = el("nav", "tabs");
+    var nav = el("nav", "admin-tabs"); nav.setAttribute("aria-label", "Admin sections");
     TABS.forEach(function (t) {
       var a = el("a", null, t[1]); a.href = "#" + t[0]; a.setAttribute("data-tab", t[0]);
       counts[t[0]] = el("span", "count"); a.appendChild(counts[t[0]]);
       nav.appendChild(a);
-      panes[t[0]] = el("section"); panes[t[0]].id = "pane-" + t[0];
+      panes[t[0]] = el("section", "admin-pane"); panes[t[0]].id = "pane-" + t[0];
     });
     app.appendChild(nav);
     TABS.forEach(function (t) { app.appendChild(panes[t[0]]); });
@@ -101,7 +116,7 @@
     var tab = location.hash.slice(1);
     if (!panes[tab]) tab = "review";
     TABS.forEach(function (t) { panes[t[0]].hidden = t[0] !== tab; });
-    Array.prototype.forEach.call(document.querySelectorAll("nav.tabs a"), function (a) { a.classList.toggle("on", a.getAttribute("data-tab") === tab); });
+    Array.prototype.forEach.call(document.querySelectorAll(".admin-tabs a"), function (a) { a.classList.toggle("on", a.getAttribute("data-tab") === tab); });
     if (tab === "activity") loadActivity();
   }
   function setCount(tab, n, hot) { counts[tab].textContent = String(n); counts[tab].className = "count" + (hot && n ? " hot" : ""); }
@@ -148,7 +163,7 @@
     if (kind === "rejected" && rec.rejected.reason) main.appendChild(el("div", "prev", "Reason: " + rec.rejected.reason));
     var actions = el("div", "actions"), msg = el("div", "msg");
     function act(label, cls, method, path, bodyFn) {
-      var b = el("button", cls, label);
+      var b = el("button", "btn" + (cls ? " " + cls : ""), label);
       b.addEventListener("click", function () {
         b.disabled = true; msg.textContent = "";
         call(method, path, bodyFn ? bodyFn() : null).then(refresh, function (e) { b.disabled = false; msg.textContent = e.message; });
@@ -156,7 +171,7 @@
       return b;
     }
     function confirmAct(label, method, path) {
-      var b = el("button", "danger", label), armed = false;
+      var b = el("button", "btn danger", label), armed = false;
       b.addEventListener("click", function () {
         if (!armed) { armed = true; b.textContent = "Click again to " + label.toLowerCase(); return; }
         b.disabled = true;
@@ -167,7 +182,7 @@
     var base = "/records/" + rec.orcid;
     if (kind === "pending") {
       actions.appendChild(act("Approve", "primary", "POST", base + "/approve"));
-      var reason = el("textarea"); reason.placeholder = "Reason for not accepting (kept with the record; shown to the applicant)";
+      var reason = el("textarea", "field"); reason.placeholder = "Reason for not accepting (kept with the record; shown to the applicant)";
       actions.appendChild(reason);
       actions.appendChild(act("Not accept", "", "POST", base + "/reject", function () { return { reason: reason.value }; }));
     }
@@ -179,9 +194,9 @@
   }
 
   function group(pane, title, items, note) {
-    pane.appendChild(el("h2", null, title + " (" + items.length + ")"));
-    if (note) pane.appendChild(el("div", "hint", note));
-    if (!items.length) pane.appendChild(el("div", "empty", "None."));
+    pane.appendChild(el("div", "pane-h", title + " (" + items.length + ")"));
+    if (note) pane.appendChild(el("div", "admin-hint", note));
+    if (!items.length) pane.appendChild(el("div", "admin-empty", "None."));
     items.forEach(function (x) { pane.appendChild(x); });
   }
 
@@ -208,10 +223,11 @@
     return call("GET", "/subscribers").then(function (d) {
       var pane = panes.newsletter; pane.innerHTML = "";
       setCount("newsletter", d.subscribers.length);
-      pane.appendChild(el("h2", null, "Newsletter subscribers (" + d.subscribers.length + ")"));
-      var line = el("textarea", "line"); line.readOnly = true; line.placeholder = "No subscribers yet."; line.value = d.line;
+      pane.appendChild(el("div", "pane-h", "Newsletter subscribers (" + d.subscribers.length + ")"));
+      var line = el("textarea", "field line"); line.readOnly = true; line.placeholder = "No subscribers yet."; line.value = d.line;
       pane.appendChild(line);
-      var row = el("div", "actions"), copy = el("button", "primary", "Copy all addresses"), msg = el("span", "msg");
+      line.style.marginTop = "16px";
+      var row = el("div", "actions"), copy = el("button", "btn primary", "Copy all addresses"), msg = el("span", "msg");
       copy.addEventListener("click", function () {
         if (!line.value) { msg.className = "msg"; msg.textContent = "Nothing to copy yet."; return; }
         var done = function () { msg.className = "msg ok"; msg.textContent = "Copied " + line.value.split(", ").length + " addresses."; };
@@ -219,7 +235,7 @@
           .then(done, function () { line.select(); document.execCommand("copy"); done(); });
       });
       row.appendChild(copy); row.appendChild(msg); pane.appendChild(row);
-      var hint = el("div", "hint", "Paste them into the Bcc field, so subscribers do not see each other's addresses. End each newsletter with the unsubscribe link: ");
+      var hint = el("div", "admin-hint", "Paste them into the Bcc field, so subscribers do not see each other's addresses. End each newsletter with the unsubscribe link: ");
       hint.appendChild(el("span", "meta", info.siteOrigin + "/apply#unsubscribe"));
       pane.appendChild(hint);
 
@@ -228,7 +244,7 @@
         var r = el("div", "sub-row");
         r.appendChild(el("span", null, sub.email));
         r.appendChild(el("span", "meta", day(sub.at) + " · " + sub.source));
-        var b = el("button", "danger", "Remove"), armed = false;
+        var b = el("button", "btn small danger", "Remove"), armed = false;
         b.addEventListener("click", function () {
           if (!armed) { armed = true; b.textContent = "Click again"; return; }
           b.disabled = true;
@@ -236,12 +252,12 @@
         });
         r.appendChild(b); all.appendChild(r);
       });
-      if (!d.subscribers.length) all.appendChild(el("div", "empty", "None."));
+      if (!d.subscribers.length) all.appendChild(el("div", "admin-empty", "None."));
       pane.appendChild(all);
 
       var imp = el("details"); imp.appendChild(el("summary", null, "Import addresses (for example an export from EmailOctopus)"));
-      var box = el("textarea", "import"); box.placeholder = "Paste addresses or a CSV export; every email address in the text is added once.";
-      var go = el("button", null, "Import"), imsg = el("span", "msg"), irow = el("div", "actions");
+      var box = el("textarea", "field import"); box.placeholder = "Paste addresses or a CSV export; every email address in the text is added once.";
+      var go = el("button", "btn", "Import"), imsg = el("span", "msg"), irow = el("div", "actions");
       go.addEventListener("click", function () {
         call("POST", "/subscribers/import", { text: box.value }).then(function (r) {
           box.value = ""; loadNews().then(function () { panes.newsletter.querySelector(".import-msg").textContent = "Found " + r.found + ": " + r.added + " added, " + r.already + " already on the list."; });
@@ -280,7 +296,7 @@
     });
     var names = [];
     events.forEach(function (e) { if (e.by && e.by.name && names.indexOf(e.by.name) < 0) names.push(e.by.name); });
-    var sel = el("select"); sel.setAttribute("aria-label", "Who");
+    var sel = el("select", "field"); sel.setAttribute("aria-label", "Who");
     sel.appendChild(new Option("Everyone", ""));
     names.sort().forEach(function (n) { sel.appendChild(new Option(n, n)); });
     sel.value = filter.who;
@@ -291,7 +307,7 @@
     var shown = events.filter(function (e) {
       return (filter.kind === "all" || e.action.indexOf(filter.kind + ".") === 0) && (!filter.who || (e.by && e.by.name === filter.who));
     });
-    if (!shown.length) { pane.appendChild(el("div", "empty", events.length ? "Nothing matches." : "Nothing recorded yet. Every sign-in, review and newsletter change will appear here.")); return; }
+    if (!shown.length) { pane.appendChild(el("div", "admin-empty", events.length ? "Nothing matches." : "Nothing recorded yet. Every sign-in, review and newsletter change will appear here.")); return; }
     var lastDay = "";
     shown.forEach(function (e) {
       var when = new Date(e.at);
@@ -317,7 +333,7 @@
   function refresh() {
     var jobs = [loadRecords(), loadNews()];
     if (!panes.activity.hidden) jobs.push(loadActivity());
-    return Promise.all(jobs).catch(function (e) { if (e.message !== "signed out") app.insertBefore(el("div", "notice", "Could not load: " + e.message), app.firstChild); });
+    return Promise.all(jobs).catch(function (e) { if (e.message !== "signed out") app.insertBefore(el("div", "admin-notice", "Could not load: " + e.message), app.firstChild); });
   }
 
   /* ---------- start ---------- */
@@ -332,6 +348,6 @@
     refresh();
   }).catch(function (e) {
     app.innerHTML = "";
-    app.appendChild(el("div", "notice", "The members service cannot be reached right now (" + e.message + "). Please try again later."));
+    app.appendChild(el("div", "admin-notice", "The members service cannot be reached right now (" + e.message + "). Please try again later."));
   });
 })();

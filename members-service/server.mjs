@@ -568,8 +568,10 @@ export function createMembersService(config, { fetchImpl = fetch, log = console.
   const SITE_ROOT = join(HERE, "..");
   const adminHtml = readFileSync(join(SITE_ROOT, "admin.html"), "utf8")
     .replace(/data-members-api="[^"]*"/, 'data-members-api="" data-tunnel="1"');
-  const adminJs = readFileSync(join(SITE_ROOT, "assets", "admin.js"));
-  const favicon = readFileSync(join(SITE_ROOT, "assets", "favicon.png"));
+  // the files the page loads from this site (fonts come from Google, as on dynasite.org)
+  const TYPES = { js: "text/javascript; charset=utf-8", css: "text/css; charset=utf-8", png: "image/png" };
+  const pageAssets = new Map(["admin.js", "theme.js", "theme-toggle.js", "style.css", "favicon.png", "logo-dynalytics.png"]
+    .map((f) => [`/assets/${f}`, { body: readFileSync(join(SITE_ROOT, "assets", f)), type: TYPES[f.split(".").pop()] }]));
   const tokenOk = (t) => {
     const a = Buffer.from(String(t || "")), b = Buffer.from(config.adminToken);
     return a.length === b.length && timingSafeEqual(a, b);
@@ -586,8 +588,7 @@ export function createMembersService(config, { fetchImpl = fetch, log = console.
       return send(res, 401, "Open the address the admin tunnel prints (it carries the token).", { "Content-Type": "text/plain; charset=utf-8" });
     }
     if (path === "/" && req.method === "GET") return send(res, 200, adminHtml, { "Content-Type": "text/html; charset=utf-8" });
-    if (path === "/assets/admin.js" && req.method === "GET") return send(res, 200, adminJs, { "Content-Type": "text/javascript; charset=utf-8" });
-    if (path === "/assets/favicon.png" && req.method === "GET") return send(res, 200, favicon, { "Content-Type": "image/png" });
+    if (pageAssets.has(path) && req.method === "GET") return send(res, 200, pageAssets.get(path).body, { "Content-Type": pageAssets.get(path).type });
     if (path.startsWith("/photos/") && req.method === "GET") return servePhoto(res, path.slice("/photos/".length));
     if (path === "/api/mail-test" && req.method === "POST") {
       if (!mailOn) return json(res, 409, { error: "No SMTP settings (SMTP_HOST, SMTP_USER, SMTP_PASS_B64, MAIL_FROM)." });
