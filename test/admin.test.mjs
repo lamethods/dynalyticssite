@@ -137,6 +137,16 @@ test("an admin signs in with ORCID; the session works only from dynasite.org and
   } finally { env.close(); }
 });
 
+test("an admin who signs in on the Join page is pointed to the admin page; nobody else is told anything", async () => {
+  const env = await startAll();
+  try {
+    const me = async (code) => (await fetch(`${env.pub}/members/api/me`, { headers: { ...SITE, Cookie: (await orcidSignIn(env, code, { admin: false })).session } })).json();
+    assert.equal((await me("admin-code")).admin, true);
+    assert.equal("admin" in (await me("applicant-code")), false);
+    assert.match(readFileSync(join(root, "assets/apply.js"), "utf8"), /if \(me\.admin\)[^\n]*href="admin"/);
+  } finally { env.close(); }
+});
+
 test("someone not on the list is turned away, and the attempt is recorded once an hour", async () => {
   const env = await startAll();
   try {

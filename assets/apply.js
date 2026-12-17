@@ -62,7 +62,11 @@
     if (flash) { root.appendChild(notice(flash, "err")); flash = ""; }
     if (!me.configured) { root.appendChild(notice("Membership applications open soon. Meanwhile, the newsletter is open.")); return; }
     if (!me.signedIn) root.appendChild(signInBlock());
-    else root.appendChild(form(me));
+    else {
+      // an admin who signed in here, looking for the admin page: point them to it
+      if (me.admin) root.appendChild(el("div", "apply-notice ok", 'You are a Dynalytics admin. To review applications and see who did what, <a href="admin">open the admin page</a>. The form below is only for your own member entry.'));
+      root.appendChild(form(me));
+    }
     // apply#newsletter: the form above may have grown after the browser jumped there
     var target = (location.hash === "#newsletter" || location.hash === "#unsubscribe") && document.getElementById(location.hash.slice(1));
     if (target) target.scrollIntoView();

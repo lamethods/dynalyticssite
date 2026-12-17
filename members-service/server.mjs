@@ -405,7 +405,8 @@ export function createMembersService(config, { fetchImpl = fetch, log = console.
         const profile = await orcidProfile(who.orcid, who.name);
         return json(res, 200, {
           configured, signedIn: true, orcid: who.orcid, name: profile.name || who.name,
-          affiliations: profile.affiliations, email: profile.email, application: applicationView(store.get(who.orcid))
+          affiliations: profile.affiliations, email: profile.email, application: applicationView(store.get(who.orcid)),
+          ...(admins.has(who.orcid) ? { admin: true } : {}) // the Join page points an admin to the admin page
         }, cors);
       }
       if (path === "/members/api/signout" && method === "POST") {
