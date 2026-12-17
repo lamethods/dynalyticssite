@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self' https://pak.dynasite.org http://localhost:* http://127.0.0.1:*; img-src 'self' data: https://pak.dynasite.org http://localhost:* http://127.0.0.1:*; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="referrer" content="no-referrer" />
+  <title>Admin — Dynalytics</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png" />
+  <style>
+    :root { --fg: #15171a; --fg2: #50555c; --fg3: #8a9098; --line: #e5e7ea; --bg: #fff; --soft: #f6f7f8; --accent: #1f5fbf;
+            --good: #1a7f37; --bad: #b42318; --orcid: #a6ce39;
+            --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; --mono: ui-monospace, Menlo, Consolas, monospace; }
+    @media (prefers-color-scheme: dark) {
+      :root { --fg: #e8eaed; --fg2: #b4b9c0; --fg3: #80868f; --line: #2c3036; --bg: #121417; --soft: #1a1d21; --accent: #7aa7ee; --good: #4cc26b; --bad: #f2766b; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 15px/1.5 var(--sans); color: var(--fg); background: var(--bg); }
+    .wrap { max-width: 1000px; margin: 0 auto; padding: 24px 20px 80px; }
+    header { display: flex; align-items: center; gap: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    header img { width: 34px; height: 34px; }
+    header h1 { font-size: 20px; margin: 0; letter-spacing: -.01em; flex: 1; }
+    .who { font-size: 13px; color: var(--fg2); display: flex; gap: 10px; align-items: center; }
+    .who strong { color: var(--fg); }
+    nav.tabs { display: flex; gap: 4px; margin: 18px 0 6px; flex-wrap: wrap; }
+    nav.tabs a { font: 600 13px var(--sans); color: var(--fg2); text-decoration: none; padding: 7px 14px; border-radius: 999px; border: 1px solid transparent; }
+    nav.tabs a:hover { background: var(--soft); }
+    nav.tabs a.on { color: var(--fg); border-color: var(--line); background: var(--soft); }
+    nav.tabs .count { font: 11px var(--mono); color: var(--fg3); margin-left: 4px; }
+    nav.tabs .count.hot { color: #fff; background: var(--bad); border-radius: 999px; padding: 0 6px; }
+    section[hidden] { display: none; }
+    h2 { font: 700 12px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--fg2); border-bottom: 1px solid var(--fg); padding-bottom: 6px; margin: 28px 0 0; }
+    .empty { color: var(--fg3); padding: 16px 0; }
+    .signin { max-width: 440px; margin: 70px auto; text-align: center; padding: 34px 30px; border: 1px solid var(--line); border-radius: 12px; }
+    .signin h2 { border: 0; font: 700 22px var(--sans); text-transform: none; letter-spacing: -.01em; color: var(--fg); margin: 0 0 8px; }
+    .signin p { color: var(--fg2); margin: 0 0 22px; }
+    a.orcid { display: inline-flex; align-items: center; gap: 10px; font: 600 15px var(--sans); color: var(--fg); text-decoration: none;
+              border: 1px solid var(--line); border-radius: 8px; padding: 11px 20px; background: var(--bg); }
+    a.orcid:hover { border-color: var(--orcid); }
+    a.orcid svg { width: 22px; height: 22px; }
+    .notice { margin: 0 0 18px; padding: 10px 14px; border-radius: 8px; background: var(--soft); color: var(--bad); font-size: 14px; }
+    .rec { display: grid; grid-template-columns: 88px 1fr; gap: 18px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+    .rec img { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); background: var(--soft); }
+    .name { font-size: 18px; font-weight: 700; }
+    .meta { font: 12px var(--mono); color: var(--fg3); margin-top: 2px; }
+    .meta a { color: inherit; }
+    .bio { margin: 8px 0; white-space: pre-wrap; }
+    .flag { display: inline-block; font: 11px var(--mono); padding: 1px 6px; border: 1px solid currentColor; border-radius: 3px; margin-left: 6px; vertical-align: 2px; }
+    .flag.warn { color: var(--bad); } .flag.ok { color: var(--good); }
+    .by { font-size: 13px; color: var(--fg2); margin-top: 6px; }
+    .by strong { color: var(--fg); font-weight: 600; }
+    .prev { margin-top: 10px; padding: 10px 12px; background: var(--soft); border-left: 3px solid var(--line); font-size: 13px; color: var(--fg2); }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: flex-start; }
+    button { font: 600 13px var(--sans); padding: 7px 14px; border-radius: 6px; border: 1px solid var(--fg); background: var(--bg); color: var(--fg); cursor: pointer; }
+    button.primary { background: var(--fg); color: var(--bg); }
+    button.danger { border-color: var(--bad); color: var(--bad); }
+    button.link { border: 0; padding: 0; background: none; color: var(--accent); font-weight: 500; }
+    button:disabled { opacity: .5; cursor: default; }
+    textarea { font: 13px var(--sans); color: var(--fg); background: var(--bg); width: 320px; max-width: 100%; height: 54px; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; }
+    .msg { font: 12px var(--mono); color: var(--bad); margin-top: 8px; }
+    .msg.ok { color: var(--good); }
+    .line { width: 100%; height: 84px; font: 13px var(--mono); padding: 8px 10px; resize: vertical; }
+    .hint { font-size: 13px; color: var(--fg2); margin: 8px 0 12px; }
+    details { margin-top: 14px; } summary { cursor: pointer; font: 600 13px var(--sans); }
+    .sub-row { display: flex; gap: 12px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+    .sub-row .meta { margin: 0; flex: 1; }
+    .sub-row button { padding: 3px 10px; font-size: 12px; }
+    .import { width: 100%; height: 70px; }
+    .filters { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 16px 0 4px; }
+    .chip { font: 500 12px var(--sans); padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--fg2); }
+    .chip.on { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+    select { font: 13px var(--sans); color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; margin-left: auto; }
+    .day { font: 700 11px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--fg3); margin: 18px 0 2px; }
+    .ev { display: grid; grid-template-columns: 72px 1fr; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+    .ev time { font: 12px var(--mono); color: var(--fg3); padding-top: 2px; white-space: nowrap; }
+    .ev .who-name { font-weight: 600; }
+    .ev .who-name.admin::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-right: 6px; vertical-align: 1px; }
+    .ev .note { color: var(--fg3); font-size: 13px; }
+    .ev a { color: var(--accent); text-decoration: none; } .ev a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body data-members-api="https://pak.dynasite.org/members">
+  <div class="wrap">
+    <header>
+      <img src="assets/favicon.png" alt="" />
+      <h1>Dynalytics admin</h1>
+      <div class="who" id="who"></div>
+    </header>
+    <div id="app"><p class="empty">Loading…</p></div>
+  </div>
+  <script src="assets/admin.js?v=ee915c6e"></script>
+</body>
+</html>

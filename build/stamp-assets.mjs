@@ -22,6 +22,7 @@ const stamps = {
   "assets/app.js": hash("assets/app.js"),
   "assets/catalog.js": hash("assets/catalog.js"),
   "assets/apply.js": hash("assets/apply.js"),
+  "assets/admin.js": hash("assets/admin.js"),
   "assets/navmenu.js": hash("assets/navmenu.js"),
   "assets/theme.js": hash("assets/theme.js"),
   "assets/theme-toggle.js": hash("assets/theme-toggle.js")
@@ -29,7 +30,8 @@ const stamps = {
 const pages = {
   "index.html": ["assets/style.css", "assets/theme.js", "assets/catalog.js", "assets/navmenu.js", "assets/app.js"],
   "carmnotes.html": ["assets/style.css", "assets/navmenu.js"],
-  "apply.html": ["assets/style.css", "assets/theme.js", "assets/navmenu.js", "assets/apply.js", "assets/theme-toggle.js"]
+  "apply.html": ["assets/style.css", "assets/theme.js", "assets/navmenu.js", "assets/apply.js", "assets/theme-toggle.js"],
+  "admin.html": ["assets/admin.js"]
 };
 
 let changed = 0;

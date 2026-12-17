@@ -8,6 +8,7 @@
 //   fromOrcidRecord      name and affiliations from a public ORCID v3.0 record
 //   Store                members.json + photos/, written atomically, one write at a time
 //   loadJson, queuedWriter  the read and write both stores use (atomic, undone when a write fails)
+//   adminOrcids, Activity   who may sign in to the admin page; who did what (activity.json)
 import { createHmac, timingSafeEqual, createHash, randomBytes } from "node:crypto";
 import { mkdirSync, readFileSync, existsSync, readdirSync } from "node:fs";
 import { writeFile, rename, unlink } from "node:fs/promises";
@@ -318,4 +319,59 @@ export class Subscribers {
 
   // "a@x.org, b@y.org": ready to paste into an email's Bcc field.
   line() { return this.list().map((s) => s.email).join(", "); }
+}
+
+/* ---------- admins and the activity log ---------- */
+
+// MEMBERS_ADMIN_ORCIDS: the ORCID iDs that may sign in to the admin page, separated by commas or
+// spaces. A malformed iD stops the service, so a typo never silently locks an admin out.
+export function adminOrcids(text) {
+  const ids = String(text || "").split(/[\s,]+/).filter(Boolean);
+  const bad = ids.filter((id) => !isOrcid(id));
+  if (bad.length) throw new Error(`MEMBERS_ADMIN_ORCIDS: not an ORCID iD: ${bad.join(", ")}`);
+  return [...new Set(ids)];
+}
+
+// activity.json: { version, events: [Event], signedOutAt: { <admin orcid>: ms } }, newest event last.
+//   Event = { at, action, by: Person, about?: Person, note? }   Person = { orcid?, name }
+// Who did what: admins' sign-ins and reviews, applicants' submissions, newsletter joins and leaves
+// (never the address). `forget(orcid)` takes a person's iD and name out of every event when their
+// record is deleted, so "withdraw deletes at once" holds for the log too. The newest MAX are kept.
+export const REMOVED = { name: "a removed applicant" };
+export class Activity {
+  static MAX = 5000;
+  constructor(dir) {
+    mkdirSync(dir, { recursive: true });
+    this.file = join(dir, "activity.json");
+    this.data = loadJson(this.file, { version: 1, events: [], signedOutAt: {} });
+    if (!Array.isArray(this.data.events)) throw new Error(`${this.file}: no events list`);
+    this.data.signedOutAt ||= {};
+    this.queue = Promise.resolve();
+    this.write = queuedWriter(this, this.file, () => this.data, (d) => { this.data = d; });
+  }
+
+  record(action, by, about = null, note = "", now = new Date().toISOString()) {
+    const person = (p) => (p ? (p.orcid ? { orcid: p.orcid, name: String(p.name || "") } : { name: String(p.name || "") }) : null);
+    const event = { at: now, action, by: person(by), ...(about ? { about: person(about) } : {}), ...(note ? { note: String(note).slice(0, 300) } : {}) };
+    return this.write(() => {
+      this.data.events.push(event);
+      if (this.data.events.length > Activity.MAX) this.data.events.splice(0, this.data.events.length - Activity.MAX);
+      return event;
+    });
+  }
+
+  // Newest first.
+  list(limit = 500) { return this.data.events.slice(-limit).reverse(); }
+
+  forget(orcid) {
+    return this.write(() => {
+      for (const e of this.data.events) {
+        if (e.by?.orcid === orcid) e.by = { ...REMOVED };
+        if (e.about?.orcid === orcid) e.about = { ...REMOVED };
+      }
+    });
+  }
+
+  signedOutAt(orcid) { return this.data.signedOutAt[orcid] || 0; }
+  signOut(orcid, at) { return this.write(() => { this.data.signedOutAt[orcid] = at; }); }
 }

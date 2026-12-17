@@ -22,10 +22,11 @@ const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const analyticsPath = join(repoRoot, "assets", "analytics.js");
 const version = createHash("sha256").update(readFileSync(analyticsPath)).digest("hex").slice(0, 8);
 const measurementId = "G-M4WK9QTCB5";
-const skipDirs = new Set([".git", "node_modules", "tmp", "members-service", ".members-data"]);  // tmp/ is gitignored scratch; the members review page is private and untracked
+const skipDirs = new Set([".git", "node_modules", "tmp", "members-service", ".members-data"]);  // tmp/ is gitignored scratch; members-service/ holds no pages
 // Pages that are never tracked, relative to the repository: the Join page, where applicants type
-// their email and bio while signed in, runs no third-party script. Any include there is removed.
-const untracked = new Set(["apply.html"]);
+// their email and bio while signed in, and the admin page, which shows every applicant's email,
+// run no third-party script. Any include there is removed.
+const untracked = new Set(["apply.html", "admin.html"]);
 
 let root = repoRoot;
 let publicSrc = null;

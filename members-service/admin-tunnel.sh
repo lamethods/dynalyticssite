@@ -1,5 +1,6 @@
 #!/bin/sh
-# Opens the members review page from this Mac (npm run members-admin). The page listens only on the
+# Opens the admin page through an SSH tunnel from this Mac (npm run members-admin): the fallback
+# when ORCID sign-in at https://dynasite.org/admin is out of reach. The page listens only on the
 # server's 127.0.0.1:4061 and is never proxied, so it is reached through an SSH tunnel; its token is
 # read from the server's settings and passed once in the address (then kept as a cookie).
 set -e

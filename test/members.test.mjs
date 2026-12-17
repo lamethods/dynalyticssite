@@ -222,13 +222,13 @@ test("end to end: sign in with ORCID, apply, review, publish, change and withdra
     assert.deepEqual(list.members, []);
 
     // the review page: token required; then approve
-    assert.equal((await fetch(`${env.admin}/api/records`)).status, 401);
+    assert.equal((await fetch(`${env.admin}/api/admin/records`)).status, 401);
     assert.equal((await fetch(`${env.admin}/?token=wrong`, { redirect: "manual" })).status, 401);
     const login = await fetch(`${env.admin}/?token=${TOKEN}`, { redirect: "manual" });
     const adminCookie = setCookies(login)[0];
-    const records = (await (await fetch(`${env.admin}/api/records`, { headers: { Cookie: adminCookie } })).json()).records;
+    const records = (await (await fetch(`${env.admin}/api/admin/records`, { headers: { Cookie: adminCookie } })).json()).records;
     assert.equal(records[0].email, "josiah@example.org", "the reviewer sees the private email");
-    const adminPost = (path, body) => fetch(`${env.admin}/api/records/${ORCID}${path}`, { method: "POST", headers: { Cookie: adminCookie, "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
+    const adminPost = (path, body) => fetch(`${env.admin}/api/admin/records/${ORCID}${path}`, { method: "POST", headers: { Cookie: adminCookie, "Content-Type": "application/json" }, body: body ? JSON.stringify(body) : undefined });
     assert.equal((await adminPost("/approve")).status, 200);
     assert.equal((await adminPost("/approve")).status, 409, "nothing left to approve");
 
@@ -350,7 +350,7 @@ test("without ORCID credentials applications are closed, and secrets that are to
   rmSync(dataDir, { recursive: true, force: true });
 });
 
-test("the hub's Members page and the Apply page use the same members service", () => {
+test("the hub's Members page, the Apply page and the admin page use the same members service", () => {
   const app = readFileSync(join(root, "assets", "app.js"), "utf8");
   const apply = readFileSync(join(root, "apply.html"), "utf8");
   const appApi = /return api && [^:]+\? api : "([^"]+)"/.exec(app)[1];
@@ -360,7 +360,9 @@ test("the hub's Members page and the Apply page use the same members service", (
   assert.match(app, /else if \(r === "members"\) renderMembers\(view\)/, "and its route still renders");
   assert.match(apply, /assets\/apply\.js\?v=[0-9a-f]{8}/, "apply.js is cache-stamped");
   assert.doesNotMatch(apply, /googletagmanager|analytics\.js|data-dynasite-analytics/, "the Join page runs no third-party script");
-  assert.doesNotMatch(readFileSync(join(root, "members-service", "admin.html"), "utf8"), /googletagmanager|analytics\.js/, "the review page is never tracked");
+  const admin = readFileSync(join(root, "admin.html"), "utf8");
+  assert.doesNotMatch(admin, /googletagmanager|analytics\.js/, "the admin page is never tracked");
+  assert.equal(/data-members-api="([^"]+)"/.exec(admin)[1], pageApi, "and talks to the same service");
 });
 
 test("a signed cookie has exactly one spelling: changing the spare bits of its last character is refused", () => {
@@ -412,19 +414,19 @@ test("newsletter end to end: subscribe from the site only, same answer for repea
     await post("subscribe", { email: "bo@uni.example", source: "made-up" });
     const login = await fetch(`${env.admin}/?token=${TOKEN}`, { redirect: "manual" });
     const cookie = { Cookie: setCookies(login)[0] };
-    let list = await (await fetch(`${env.admin}/api/subscribers`, { headers: cookie })).json();
+    let list = await (await fetch(`${env.admin}/api/admin/subscribers`, { headers: cookie })).json();
     assert.equal(list.line, "ann@uni.example, bo@uni.example");
     assert.deepEqual(list.subscribers.map((x) => x.source), ["join", "site"], "unknown sources are stored as 'site'");
     assert.ok(env.logs.some((l) => /newsletter: new subscriber from join/.test(l)) && !env.logs.some((l) => l.includes("ann@")), "logged without the address");
 
     assert.deepEqual(await (await post("unsubscribe", { email: "Ann@Uni.example" })).json(), { ok: true });
     assert.deepEqual(await (await post("unsubscribe", { email: "never@x.org" })).json(), { ok: true }, "the same answer for an address not on the list");
-    const imp = await (await fetch(`${env.admin}/api/subscribers/import`, { method: "POST", headers: { ...cookie, "Content-Type": "application/json" }, body: JSON.stringify({ text: "Email\ncarl@y.co.uk\nbo@uni.example" }) })).json();
+    const imp = await (await fetch(`${env.admin}/api/admin/subscribers/import`, { method: "POST", headers: { ...cookie, "Content-Type": "application/json" }, body: JSON.stringify({ text: "Email\ncarl@y.co.uk\nbo@uni.example" }) })).json();
     assert.deepEqual(imp, { found: 2, added: 1, already: 1 });
-    assert.equal((await fetch(`${env.admin}/api/subscribers?email=carl%40y.co.uk`, { method: "DELETE", headers: cookie })).status, 200);
-    list = await (await fetch(`${env.admin}/api/subscribers`, { headers: cookie })).json();
+    assert.equal((await fetch(`${env.admin}/api/admin/subscribers?email=carl%40y.co.uk`, { method: "DELETE", headers: cookie })).status, 200);
+    list = await (await fetch(`${env.admin}/api/admin/subscribers`, { headers: cookie })).json();
     assert.equal(list.line, "bo@uni.example");
-    assert.equal((await fetch(`${env.admin}/api/subscribers`)).status, 401, "the list needs the review token");
+    assert.equal((await fetch(`${env.admin}/api/admin/subscribers`)).status, 401, "the list needs the review token");
     assert.equal((await fetch(`${env.pub}/members/api/subscribers`)).status, 404, "and is not on the public side");
   } finally { env.close(); }
 });

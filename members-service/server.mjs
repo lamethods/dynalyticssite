@@ -15,8 +15,15 @@
 //                                          that link, via the Join page's button) adds the address
 //     POST   /members/api/unsubscribe      newsletter: { email } emails a removal link to a listed address;
 //                                          { token } removes it. Without SMTP settings both act at once.
-//   admin   (MEMBERS_ADMIN_PORT, 127.0.0.1 only, never proxied: reached by an SSH tunnel)
-//     GET  /?token=…   the review page;  /api/records, approve / reject / unpublish / delete
+//     GET    /members/api/orcid/start?for=admin   → ORCID sign-in for the admin page (dynasite.org/admin);
+//                                          only the iDs in MEMBERS_ADMIN_ORCIDS get an admin session
+//     *      /members/api/admin/…          the admin API (below), for the admin page on dynasite.org only
+//   admin API (one handler, `adminApi`, for both ways in; every change is recorded in activity.json
+//   with the name of the admin who made it)
+//     GET  me · records · subscribers · activity;  POST records/<iD>/approve|reject|unpublish,
+//     subscribers/import, signout;  DELETE records/<iD>, subscribers?email=
+//   tunnel  (MEMBERS_ADMIN_PORT, 127.0.0.1 only, never proxied: reached by an SSH tunnel; the fallback)
+//     GET  /?token=…   the same admin page;  /api/admin/…  the admin API, as "SSH tunnel (token)"
 //     POST /api/mail-test { to }   sends a test email (used by set-smtp.sh)
 //
 // Configuration (environment; on the server /etc/dynasite-members.env, see README.md).
@@ -27,12 +34,15 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { timingSafeEqual } from "node:crypto";
 import {
-  Store, Subscribers, isOrcid, isEmail, sign, unsign, randomToken, parseCookies, validateApplication, decodePhoto, fromOrcidRecord
+  Store, Subscribers, Activity, REMOVED, adminOrcids, isOrcid, isEmail, sign, unsign, randomToken, parseCookies, validateApplication, decodePhoto, fromOrcidRecord
 } from "./lib.mjs";
 import { mailConfigFromEnv, sendMail } from "./smtp.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SESSION_MS = 2 * 60 * 60 * 1000;
+const ADMIN_SESSION_MS = 8 * 60 * 60 * 1000;
+const TUNNEL = { name: "SSH tunnel (token)" }; // who acts through the tunnel: the token names nobody
+const VISITOR = { name: "a visitor" };          // a newsletter reader: never their address
 const STATE_MS = 10 * 60 * 1000;
 const BODY_LIMIT = 1024 * 1024;
 const LINK_MS = 7 * 24 * 60 * 60 * 1000; // newsletter confirmation and removal links
@@ -46,6 +56,8 @@ export function configFromEnv(env = process.env) {
     publicOrigin: env.MEMBERS_PUBLIC_ORIGIN || "https://pak.dynasite.org",
     siteOrigin,
     applyUrl: env.MEMBERS_APPLY_URL || `${siteOrigin}/apply`,
+    adminUrl: env.MEMBERS_ADMIN_URL || `${siteOrigin}/admin`,
+    adminOrcids: adminOrcids(env.MEMBERS_ADMIN_ORCIDS), // who may sign in to the admin page
     // origins allowed to call the signed-in endpoints (the Apply page); comma-separated extras for local work
     origins: [siteOrigin, "https://www.dynasite.org", ...String(env.MEMBERS_EXTRA_ORIGINS || "").split(",")].map((s) => s.trim()).filter(Boolean),
     orcidBase: env.ORCID_BASE || "https://orcid.org",
@@ -77,6 +89,8 @@ export function createMembersService(config, { fetchImpl = fetch, log = console.
   if (!config.adminToken || config.adminToken.length < 24) throw new Error("MEMBERS_ADMIN_TOKEN must be at least 24 characters");
   const store = new Store(config.dataDir);
   const subscribers = new Subscribers(config.dataDir);
+  const activity = new Activity(config.dataDir);
+  const admins = new Set(config.adminOrcids || []);
   const secure = config.publicOrigin.startsWith("https:");
   const configured = Boolean(config.orcidClientId && config.orcidClientSecret);
   const mailOn = Boolean(config.mail);
@@ -88,6 +102,13 @@ export function createMembersService(config, { fetchImpl = fetch, log = console.
 
   // the Apply page address with ?error=<code>, whatever query it already has
   const applyUrlWith = (error) => { const u = new URL(config.applyUrl); u.searchParams.set("error", error); return u.href; };
+  const adminUrlWith = (error) => { const u = new URL(config.adminUrl); u.searchParams.set("error", error); return u.href; };
+
+  // Records who did what. The change itself is already saved, so a log that cannot be written is
+  // reported in the journal rather than turned into an error for the person who made the change.
+  async function remember(action, by, about, note) {
+    try { await activity.record(action, by, about, note); } catch (e) { log(`activity log not written (${action}): ${e.message}`); }
+  }
   const photoUrl = (file, base = `${config.publicOrigin}/members/photos/`) => (file ? base + file : null);
   const withPhotoUrl = (entry, base) => (entry ? { ...entry, photo: photoUrl(entry.photo, base) } : null);
 
@@ -111,6 +132,10 @@ export function createMembersService(config, { fetchImpl = fetch, log = console.
   /* ---------- HTTP helpers ---------- */
   const cookie = (name, value, maxAgeS, extra = "") =>
     `${name}=${encodeURIComponent(value)}; Path=/members/; HttpOnly; SameSite=Lax; Max-Age=${maxAgeS}${secure ? "; Secure" : ""}${extra}`;
+  // The admin session: sent only to the admin API, and only from dynasite.org itself (SameSite=Strict:
+  // never from a page that frames or links to the admin page from elsewhere).
+  const adminCookie = (value, maxAgeS) =>
+    `dm_admin=${encodeURIComponent(value)}; Path=/members/api/admin/; HttpOnly; SameSite=Strict; Max-Age=${maxAgeS}${secure ? "; Secure" : ""}`;
 
   function send(res, code, body, headers = {}) {
     res.writeHead(code, { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer", ...headers });
@@ -152,9 +177,16 @@ export function createMembersService(config, { fetchImpl = fetch, log = console.
   // The signed session, unless its applicant signed out after it was issued (`signedOutAt` on their record).
   const session = (req) => {
     const s = unsign(parseCookies(req.headers.cookie).dm_session, config.sessionSecret);
-    if (!s || !isOrcid(s.orcid)) return null;
+    if (!s || s.kind || !isOrcid(s.orcid)) return null;
     const out = store.get(s.orcid)?.signedOutAt;
     return out && !(s.iat > out) ? null : s;
+  };
+  // The admin session: signed as kind "admin", its iD still on the list (taking an iD off the list
+  // ends its sessions at once), and issued after that admin last signed out.
+  const adminSession = (req) => {
+    const s = unsign(parseCookies(req.headers.cookie).dm_admin, config.sessionSecret);
+    if (!s || s.kind !== "admin" || !admins.has(s.orcid)) return null;
+    return s.iat > activity.signedOutAt(s.orcid) ? s : null;
   };
 
   async function servePhoto(res, file) {
@@ -211,23 +243,30 @@ export function createMembersService(config, { fetchImpl = fetch, log = console.
       const members = store.publicList().map((m) => ({ ...m, photo: photoUrl(m.photo) }));
       return json(res, 200, { members }, { "Access-Control-Allow-Origin": "*", "Cache-Control": "public, max-age=60" });
     }
-    if (path === "/members/api/health") return json(res, 200, { ok: true, orcid: configured, mail: mailOn });
+    if (path === "/members/api/health") return json(res, 200, { ok: true, orcid: configured, mail: mailOn, admins: admins.size });
     if (path.startsWith("/members/photos/") && method === "GET") return servePhoto(res, path.slice("/members/photos/".length));
 
     if (path === "/members/api/orcid/start" && method === "GET") {
-      if (!configured) return redirect(res, applyUrlWith("not-configured"));
-      if (limited(`start:${clientIp(req)}`, 30, 10 * 60 * 1000)) return redirect(res, applyUrlWith("busy"));
+      const forAdmin = url.searchParams.get("for") === "admin";
+      const back = forAdmin ? adminUrlWith : applyUrlWith;
+      if (!configured) return redirect(res, back("not-configured"));
+      if (forAdmin && !admins.size) return redirect(res, back("no-admins"));
+      if (limited(`start:${clientIp(req)}`, 30, 10 * 60 * 1000)) return redirect(res, back("busy"));
       const state = randomToken();
       const auth = new URL(`${config.orcidBase}/oauth/authorize`);
       auth.search = new URLSearchParams({ client_id: config.orcidClientId, response_type: "code", scope: "/authenticate", redirect_uri: redirectUri, state });
-      return redirect(res, auth.href, { "Set-Cookie": cookie("dm_state", sign({ state, exp: Date.now() + STATE_MS }, config.sessionSecret), STATE_MS / 1000) });
+      const signed = sign({ state, ...(forAdmin ? { for: "admin" } : {}), exp: Date.now() + STATE_MS }, config.sessionSecret);
+      return redirect(res, auth.href, { "Set-Cookie": cookie("dm_state", signed, STATE_MS / 1000) });
     }
 
     if (path === "/members/api/orcid/callback" && method === "GET") {
       const clearState = cookie("dm_state", "", 0);
-      const fail = (code) => redirect(res, applyUrlWith(code), { "Set-Cookie": clearState });
+      const rawState = parseCookies(req.headers.cookie).dm_state;
+      // which page started the sign-in, read even from an expired state, so its errors go back there
+      const forAdmin = unsign(rawState, config.sessionSecret, 0)?.for === "admin";
+      const fail = (code) => redirect(res, (forAdmin ? adminUrlWith : applyUrlWith)(code), { "Set-Cookie": clearState });
       if (url.searchParams.get("error")) return fail("orcid-cancelled");
-      const saved = unsign(parseCookies(req.headers.cookie).dm_state, config.sessionSecret);
+      const saved = unsign(rawState, config.sessionSecret);
       const state = url.searchParams.get("state");
       if (!saved || !state || saved.state !== state) return fail("expired");
       const code = url.searchParams.get("code");
@@ -248,6 +287,21 @@ export function createMembersService(config, { fetchImpl = fetch, log = console.
       }
       if (!isOrcid(token?.orcid)) { log(`orcid sign-in: no valid iD in the token response`); return fail("orcid-failed"); }
       const profile = await orcidProfile(token.orcid, String(token.name || ""));
+      if (forAdmin) {
+        const person = { orcid: token.orcid, name: profile.name || String(token.name || "") || token.orcid };
+        if (!admins.has(token.orcid)) {
+          log(`admin sign-in refused: ${token.orcid} is not in MEMBERS_ADMIN_ORCIDS`);
+          // once an hour per iD, so repeated attempts cannot push the real history out of the log
+          if (!limited(`refused:${token.orcid}`, 1, 60 * 60 * 1000)) await remember("admin.refused", person);
+          return fail("not-admin");
+        }
+        const iat = Math.max(Date.now(), activity.signedOutAt(token.orcid) + 1);
+        const value = sign({ kind: "admin", orcid: token.orcid, name: person.name, iat, exp: Date.now() + ADMIN_SESSION_MS }, config.sessionSecret);
+        log(`admin sign-in ${token.orcid} (${person.name})`);
+        await remember("admin.signin", person);
+        res.setHeader("Set-Cookie", [clearState, adminCookie(value, ADMIN_SESSION_MS / 1000)]);
+        return redirect(res, config.adminUrl);
+      }
       // issued after any earlier sign-out of this applicant, even within the same millisecond
       const iat = Math.max(Date.now(), (store.get(token.orcid)?.signedOutAt || 0) + 1);
       const value = sign({ orcid: token.orcid, name: profile.name, iat, exp: Date.now() + SESSION_MS }, config.sessionSecret);
@@ -278,11 +332,17 @@ export function createMembersService(config, { fetchImpl = fetch, log = console.
         }
         if (joining) {
           const { added } = await subscribers.add(t.email, t.source || "site");
-          if (added) log(`newsletter: new subscriber from ${t.source || "site"}, confirmed (${subscribers.list().length} on the list)`);
+          if (added) {
+            log(`newsletter: new subscriber from ${t.source || "site"}, confirmed (${subscribers.list().length} on the list)`);
+            await remember("newsletter.join", VISITOR, null, `from ${t.source || "site"}, confirmed by email`);
+          }
           return json(res, 200, { ok: true, message: "Thank you. You are on the list." }, cors);
         }
         const { removed } = await subscribers.remove(t.email);
-        if (removed) log(`newsletter: one unsubscribed, confirmed (${subscribers.list().length} on the list)`);
+        if (removed) {
+          log(`newsletter: one unsubscribed, confirmed (${subscribers.list().length} on the list)`);
+          await remember("newsletter.leave", VISITOR, null, "confirmed by email");
+        }
         return json(res, 200, { ok: true, message: "Done. The address has been removed from the list." }, cors);
       }
 
@@ -295,10 +355,16 @@ export function createMembersService(config, { fetchImpl = fetch, log = console.
         // no SMTP settings yet: the address is added or removed at once (single opt-in)
         if (joining) {
           const { added } = await subscribers.add(email, source);
-          if (added) log(`newsletter: new subscriber from ${source} (${subscribers.list().length} on the list)`);
+          if (added) {
+            log(`newsletter: new subscriber from ${source} (${subscribers.list().length} on the list)`);
+            await remember("newsletter.join", VISITOR, null, `from ${source}`);
+          }
         } else {
           const { removed } = await subscribers.remove(email);
-          if (removed) log(`newsletter: one unsubscribed (${subscribers.list().length} on the list)`);
+          if (removed) {
+            log(`newsletter: one unsubscribed (${subscribers.list().length} on the list)`);
+            await remember("newsletter.leave", VISITOR);
+          }
         }
         return json(res, 200, { ok: true }, cors); // the same answer either way: the form tells nobody who is listed
       }
@@ -378,6 +444,7 @@ export function createMembersService(config, { fetchImpl = fetch, log = console.
           return r;
         });
         log(`application ${record.published ? "change" : "new"} ${who.orcid} (${checked.entry.name}) waits for review`);
+        await remember(record.published ? "application.change" : "application.new", { orcid: who.orcid, name: checked.entry.name });
         return json(res, 200, { application: applicationView(record) }, cors);
       }
 
@@ -385,15 +452,123 @@ export function createMembersService(config, { fetchImpl = fetch, log = console.
         const had = Boolean(store.get(who.orcid));
         await store.change((records) => { delete records[who.orcid]; });
         log(`application ${who.orcid} withdrawn by the member${had ? "" : " (there was none)"}`);
+        if (had) {
+          await activity.forget(who.orcid); // the log keeps that it happened, not who it was
+          await remember("application.withdraw", REMOVED);
+        }
         return json(res, 200, { application: { status: "none" } }, cors);
       }
       return json(res, 405, { error: "Method not allowed" }, cors);
     }
+
+    // the admin page on dynasite.org (admin.html): ORCID sign-in, the iDs in MEMBERS_ADMIN_ORCIDS only
+    if (path.startsWith("/members/api/admin/")) {
+      const cors = corsHeaders(req);
+      if (method === "OPTIONS") {
+        return send(res, 204, "", { ...cors, "Access-Control-Allow-Methods": "GET, POST, DELETE", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "600" });
+      }
+      // as for the Apply page: only dynasite.org may call it, never a page on pak.dynasite.org
+      if (!config.origins.includes(req.headers.origin)) return json(res, 403, { error: "This request must come from the admin page." }, cors);
+      const route = path.slice("/members/api/admin".length);
+      const who = adminSession(req);
+      if (route === "/signout" && method === "POST") {
+        // ends this session and every earlier one of the same admin (another browser, a copied cookie)
+        if (who) {
+          await activity.signOut(who.orcid, Math.max(Date.now(), who.iat || 0));
+          await remember("admin.signout", who);
+        }
+        return json(res, 200, { signedIn: false }, { ...cors, "Set-Cookie": adminCookie("", 0) });
+      }
+      if (!who) return json(res, 401, { signedIn: false, error: "Please sign in with ORCID (admin sessions last 8 hours)." }, cors);
+      return adminApi(req, res, route, { orcid: who.orcid, name: who.name }, cors);
+    }
     return send(res, 404, "Not found");
   }
 
-  /* ---------- admin listener (127.0.0.1 only) ---------- */
-  const adminHtml = readFileSync(join(HERE, "admin.html"), "utf8");
+  /* ---------- the admin API (dynasite.org/admin after ORCID sign-in, or the SSH tunnel) ---------- */
+  // `actor` is the admin making the request: { orcid, name } after sign-in, TUNNEL through the tunnel.
+  // Every change is recorded in the activity log under that name; reviews also stay on the record.
+  async function adminApi(req, res, route, actor, headers = {}, photoBase = undefined) {
+    const reply = (code, obj) => json(res, code, obj, headers);
+    const url = new URL(req.url, "http://127.0.0.1");
+    const method = req.method;
+    const by = actor.orcid ? { orcid: actor.orcid, name: actor.name } : { name: actor.name };
+    const named = (r) => (r.pending || r.published || r.rejected?.entry)?.name || r.orcidName || r.orcid;
+
+    if (route === "/me" && method === "GET") return reply(200, { signedIn: true, admin: by, tunnel: !actor.orcid, siteOrigin: config.siteOrigin });
+    if (route === "/activity" && method === "GET") return reply(200, { events: activity.list(Math.min(Number(url.searchParams.get("limit")) || 500, Activity.MAX)) });
+    if (route === "/subscribers" && method === "GET") return reply(200, { subscribers: subscribers.list(), line: subscribers.line() });
+    if (route === "/subscribers" && method === "DELETE") {
+      const result = await subscribers.remove(url.searchParams.get("email"));
+      if (result.removed) await remember("newsletter.remove", by);
+      return reply(result.removed ? 200 : 404, result);
+    }
+    if (route === "/subscribers/import" && method === "POST") {
+      let body;
+      try { body = await readJson(req); } catch (e) { return reply(e.status || 400, { error: e.message }); }
+      const result = await subscribers.importText(body.text);
+      log(`newsletter: ${by.name} imported ${result.added} of ${result.found} addresses`);
+      if (result.added) await remember("newsletter.import", by, null, `${result.added} added, ${result.already} already on the list`);
+      return reply(200, result);
+    }
+    if (route === "/records" && method === "GET") {
+      const records = store.all()
+        .map((r) => ({ ...r, published: withPhotoUrl(r.published, photoBase), pending: withPhotoUrl(r.pending, photoBase),
+          rejected: r.rejected ? { ...r.rejected, entry: withPhotoUrl(r.rejected.entry, photoBase) } : null }))
+        .sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
+      return reply(200, { records, publicOrigin: config.publicOrigin, siteOrigin: config.siteOrigin });
+    }
+    const m = /^\/records\/([\dX-]{19})(?:\/(approve|reject|unpublish))?$/.exec(route);
+    if (m && isOrcid(m[1])) {
+      const [, orcid, action] = m;
+      const existing = store.get(orcid);
+      if (!existing) return reply(404, { error: "No such record" });
+      const now = new Date().toISOString();
+      if (method === "DELETE" && !action) {
+        await store.change((records) => { delete records[orcid]; });
+        log(`admin ${by.name}: deleted ${orcid}`);
+        await activity.forget(orcid); // as for a withdrawal: the log keeps that it happened, not who it was
+        await remember("member.delete", by, REMOVED);
+        return reply(200, { ok: true });
+      }
+      if (method !== "POST" || !action) return reply(405, { error: "Method not allowed" });
+      let body = {};
+      if (action === "reject") {
+        try { body = await readJson(req); } catch (e) { return reply(e.status || 400, { error: e.message }); }
+      }
+      const about = { orcid, name: named(existing) };
+      const reason = String(body.reason || "").trim().slice(0, 500);
+      const result = await store.change((records) => {
+        const r = records[orcid];
+        if (action === "approve") {
+          if (!r.pending) return { error: "Nothing waits for review" };
+          r.published = r.pending; r.pending = null; r.rejected = null;
+          r.publishedAt = r.publishedAt || now;
+          r.approvedBy = { ...by, at: now };
+        } else if (action === "reject") {
+          if (!r.pending) return { error: "Nothing waits for review" };
+          r.rejected = { entry: r.pending, reason, at: now, by }; r.pending = null;
+        } else if (action === "unpublish") {
+          r.published = null; r.publishedAt = null; r.approvedBy = null;
+        }
+        r.updatedAt = now;
+        return { ok: true };
+      });
+      if (result.error) return reply(409, result);
+      log(`admin ${by.name}: ${action} ${orcid}`);
+      await remember(`member.${action}`, by, about, action === "reject" ? reason : "");
+      return reply(200, result);
+    }
+    return reply(404, { error: "Not found" });
+  }
+
+  /* ---------- the tunnel listener (127.0.0.1 only; the fallback when ORCID is out of reach) ---------- */
+  // The same admin page as on dynasite.org, pointed at this listener's own /api/admin/.
+  const SITE_ROOT = join(HERE, "..");
+  const adminHtml = readFileSync(join(SITE_ROOT, "admin.html"), "utf8")
+    .replace(/data-members-api="[^"]*"/, 'data-members-api="" data-tunnel="1"');
+  const adminJs = readFileSync(join(SITE_ROOT, "assets", "admin.js"));
+  const favicon = readFileSync(join(SITE_ROOT, "assets", "favicon.png"));
   const tokenOk = (t) => {
     const a = Buffer.from(String(t || "")), b = Buffer.from(config.adminToken);
     return a.length === b.length && timingSafeEqual(a, b);
@@ -410,21 +585,9 @@ export function createMembersService(config, { fetchImpl = fetch, log = console.
       return send(res, 401, "Open the address the admin tunnel prints (it carries the token).", { "Content-Type": "text/plain; charset=utf-8" });
     }
     if (path === "/" && req.method === "GET") return send(res, 200, adminHtml, { "Content-Type": "text/html; charset=utf-8" });
+    if (path === "/assets/admin.js" && req.method === "GET") return send(res, 200, adminJs, { "Content-Type": "text/javascript; charset=utf-8" });
+    if (path === "/assets/favicon.png" && req.method === "GET") return send(res, 200, favicon, { "Content-Type": "image/png" });
     if (path.startsWith("/photos/") && req.method === "GET") return servePhoto(res, path.slice("/photos/".length));
-    if (path === "/api/subscribers" && req.method === "GET") {
-      return json(res, 200, { subscribers: subscribers.list(), line: subscribers.line() });
-    }
-    if (path === "/api/subscribers" && req.method === "DELETE") {
-      const result = await subscribers.remove(url.searchParams.get("email"));
-      return json(res, result.removed ? 200 : 404, result);
-    }
-    if (path === "/api/subscribers/import" && req.method === "POST") {
-      let body;
-      try { body = await readJson(req); } catch (e) { return json(res, e.status || 400, { error: e.message }); }
-      const result = await subscribers.importText(body.text);
-      log(`newsletter: imported ${result.added} of ${result.found} addresses`);
-      return json(res, 200, result);
-    }
     if (path === "/api/mail-test" && req.method === "POST") {
       if (!mailOn) return json(res, 409, { error: "No SMTP settings (SMTP_HOST, SMTP_USER, SMTP_PASS_B64, MAIL_FROM)." });
       let body;
@@ -436,47 +599,7 @@ export function createMembersService(config, { fetchImpl = fetch, log = console.
       log("mail test sent");
       return json(res, 200, { ok: true, from: config.mail.from });
     }
-    if (path === "/api/records" && req.method === "GET") {
-      const records = store.all()
-        .map((r) => ({ ...r, published: withPhotoUrl(r.published, "/photos/"), pending: withPhotoUrl(r.pending, "/photos/"),
-          rejected: r.rejected ? { ...r.rejected, entry: withPhotoUrl(r.rejected.entry, "/photos/") } : null }))
-        .sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
-      return json(res, 200, { records, publicOrigin: config.publicOrigin, siteOrigin: config.siteOrigin });
-    }
-    const m = /^\/api\/records\/([\dX-]{19})(?:\/(approve|reject|unpublish))?$/.exec(path);
-    if (m && isOrcid(m[1])) {
-      const [, orcid, action] = m;
-      if (!store.get(orcid)) return json(res, 404, { error: "No such record" });
-      const now = new Date().toISOString();
-      if (req.method === "DELETE" && !action) {
-        await store.change((records) => { delete records[orcid]; });
-        log(`admin deleted ${orcid}`);
-        return json(res, 200, { ok: true });
-      }
-      if (req.method !== "POST" || !action) return json(res, 405, { error: "Method not allowed" });
-      let body = {};
-      if (action === "reject") {
-        try { body = await readJson(req); } catch (e) { return json(res, e.status || 400, { error: e.message }); }
-      }
-      const result = await store.change((records) => {
-        const r = records[orcid];
-        if (action === "approve") {
-          if (!r.pending) return { error: "Nothing waits for review" };
-          r.published = r.pending; r.pending = null; r.rejected = null;
-          r.publishedAt = r.publishedAt || now;
-        } else if (action === "reject") {
-          if (!r.pending) return { error: "Nothing waits for review" };
-          r.rejected = { entry: r.pending, reason: String(body.reason || "").trim().slice(0, 500), at: now }; r.pending = null;
-        } else if (action === "unpublish") {
-          r.published = null; r.publishedAt = null;
-        }
-        r.updatedAt = now;
-        return { ok: true };
-      });
-      if (result.error) return json(res, 409, result);
-      log(`admin ${action} ${orcid}`);
-      return json(res, 200, result);
-    }
+    if (path.startsWith("/api/admin/")) return adminApi(req, res, path.slice("/api/admin".length), TUNNEL, {}, "/photos/");
     return send(res, 404, "Not found");
   }
 
@@ -485,7 +608,7 @@ export function createMembersService(config, { fetchImpl = fetch, log = console.
     if (!res.headersSent) json(res, 500, { error: "Something went wrong on the server." });
     else res.end();
   });
-  return { store, subscribers, configured, publicHandler: guard(publicHandler), adminHandler: guard(adminHandler) };
+  return { store, subscribers, activity, admins: admins.size, configured, publicHandler: guard(publicHandler), adminHandler: guard(adminHandler) };
 }
 
 /* ---------- run ---------- */
@@ -498,5 +621,5 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     console.log(`members: public on 127.0.0.1:${config.port} (ORCID sign-in ${svc.configured ? "configured" : "NOT configured: applications closed"}; ` +
       `newsletter ${config.mail ? `confirmed by email from ${config.mail.from}` : "single opt-in: no SMTP settings"})`));
   createServer(svc.adminHandler).listen(config.adminPort, "127.0.0.1", () =>
-    console.log(`members: admin on 127.0.0.1:${config.adminPort} (SSH tunnel only); data in ${config.dataDir}`));
+    console.log(`members: admin page ${config.adminUrl} for ${svc.admins} ORCID iD(s); tunnel on 127.0.0.1:${config.adminPort}; data in ${config.dataDir}`));
 }

@@ -9,21 +9,27 @@ within a minute, without a site rebuild.
 dynasite.org/apply  ──fetch (credentials)──▶  pak.dynasite.org/members/api/*  ──▶ dynasite-members.service (127.0.0.1:4060)
 dynasite.org/#/members ──fetch──▶ /members/api/members                          └ /opt/data/dynasite-members/
 ORCID ◀── /members/api/orcid/start … /callback                                       members.json + photos/
-Mac ──SSH tunnel──▶ 127.0.0.1:4061  review page (never proxied, token required)
+dynasite.org/admin ──fetch (credentials)──▶ /members/api/admin/*  (ORCID sign-in, admins only)  activity.json
+Mac ──SSH tunnel──▶ 127.0.0.1:4061  the same admin page (never proxied, token required): the fallback
 ```
 
-Node built-ins only, no dependencies. Code: `server.mjs` (HTTP, ORCID, review page), `lib.mjs`
+Node built-ins only, no dependencies. Code: `server.mjs` (HTTP, ORCID, the admin API), `lib.mjs`
 (checks, signed cookies, photo check, ORCID record, store). Tests: `test/members.test.mjs`
 (`npm test`, through mini-ci).
 
 ## What is stored, and who sees it
 
-| | public (Members page) | review page | stored |
+| | public (Members page) | admin page | stored |
 |---|---|---|---|
 | name, position, affiliation, short bio, website, photo, ORCID iD | approved entries | yes | `members.json`, `photos/` |
 | email (required; filled in from a public ORCID email) | never | yes | `members.json` |
 | name on the ORCID record | never | yes (flagged when it differs) | `members.json` |
 | newsletter email address, date, page it came from | never | yes | `subscribers.json` |
+| who did what: admins' sign-ins and reviews, applications, newsletter joins and leaves | never | Activity tab | `activity.json` |
+
+The activity log never holds a newsletter address ("a visitor joined, from home"). When a record is
+deleted (withdrawn by the member, or by an admin) every event about that person loses their name and
+iD ("a removed applicant withdrew…"). The newest 5,000 events are kept.
 
 - ORCID sign-in uses the `/authenticate` scope: the service learns the iD and reads the public
   record (name, employments) to fill in the form. It cannot write to anyone's ORCID record.
@@ -55,14 +61,34 @@ Node built-ins only, no dependencies. Code: `server.mjs` (HTTP, ORCID, review pa
 - The **Studio** (`npm run studio`) is for the Mac: it refuses to start without a password on any
   address but 127.0.0.1, and never serves a dot-file. It does not run on the server.
 
-## Reviewing applications
+## The admin page: https://dynasite.org/admin
+
+**Sign in with ORCID.** Only the iDs in `MEMBERS_ADMIN_ORCIDS` (in `/etc/dynasite-members.env`, comma-
+separated) get in; anyone else is sent back with "not on the admin list", and the attempt is recorded.
+Tabs: **Review** (Approve, Not accept with a reason the applicant sees, Delete), **Members** (Unpublish,
+Delete; each card says who approved it), **Newsletter** (copy the list, remove, import) and **Activity**
+(who did what, newest first, filtered by kind or by person).
+
+- The admin API answers only requests from the admin page's Origin (dynasite.org), like the Apply
+  page's; a page on pak.dynasite.org cannot call it. The session cookie (`dm_admin`, 8 hours) is
+  `SameSite=Strict` and sent only to `/members/api/admin/`; it is signed as kind `admin`, so an
+  applicant's session never counts. **Sign out** ends every earlier admin session of that person.
+  Taking an iD off the list ends its sessions at once (after the restart that reads the settings).
+- The ORCID redirect URI is the same as for applicants: nothing to change at ORCID.
+- Every change is also in the journal with the admin's name: `journalctl -u dynasite-members | grep admin`.
+
+**Add or remove an admin** (on the server, then restart):
 
 ```bash
-npm run members-admin      # from this repo on the Mac: opens the tunnel and the review page
+sudo sed -i 's/^MEMBERS_ADMIN_ORCIDS=.*/MEMBERS_ADMIN_ORCIDS=0000-0001-5881-3109,0000-0002-9621-1392/' /etc/dynasite-members.env
+sudo systemctl restart dynasite-members     # health: "admins": 2
 ```
 
-Approve, Not accept (with a reason the applicant sees), Unpublish, Delete. New applications are also
-logged: `journalctl -u dynasite-members | grep application`.
+A malformed iD stops the service at start (rather than quietly locking someone out): check
+`journalctl -u dynasite-members -n 20`.
+
+**Fallback, when ORCID is out of reach:** `npm run members-admin` on the Mac opens the SSH tunnel and
+the same page; there, actions are recorded as "SSH tunnel (token)".
 
 ## Newsletter
 
@@ -70,12 +96,12 @@ The newsletter box on the home page, the News page and the Join page (`/apply#ne
 `/members/api/subscribe`; the list is kept in `subscribers.json`, one entry per address (any case).
 The server emails only the confirmation and unsubscribe links (below); the newsletter itself you send.
 
-1. `npm run members-admin`, then **Copy all addresses** under *Newsletter subscribers*: one
-   comma-separated line.
+1. https://dynasite.org/admin, tab **Newsletter**, then **Copy all addresses**: one comma-separated
+   line.
 2. Paste it into the **Bcc** field of your email, so subscribers do not see each other.
 3. End every newsletter with the unsubscribe link `https://dynasite.org/apply#unsubscribe`.
 
-People unsubscribe themselves there; you can also **Remove** an address on the review page.
+People unsubscribe themselves there; you can also **Remove** an address on the admin page.
 **Import** adds every address found in pasted text (for example the CSV export of the old
 EmailOctopus list); imported addresses need no confirmation. The site answers the same whether an
 address was new or already listed, and a hidden field turns bots away.
@@ -111,6 +137,7 @@ back to single opt-in, delete those lines and restart `dynasite-members`.
    MEMBERS_SITE_ORIGIN=https://dynasite.org
    MEMBERS_SESSION_SECRET=<openssl rand -base64 48>
    MEMBERS_ADMIN_TOKEN=<openssl rand -hex 24>
+   MEMBERS_ADMIN_ORCIDS=0000-0001-5881-3109,0000-0002-9621-1392
    ORCID_CLIENT_ID=
    ORCID_CLIENT_SECRET=
    ```
