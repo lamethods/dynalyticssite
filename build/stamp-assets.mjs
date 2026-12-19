@@ -30,6 +30,7 @@ const stamps = {
 const pages = {
   "index.html": ["assets/style.css", "assets/theme.js", "assets/catalog.js", "assets/navmenu.js", "assets/app.js"],
   "carmnotes.html": ["assets/style.css", "assets/navmenu.js"],
+  "privacy.html": ["assets/style.css", "assets/navmenu.js"],
   "apply.html": ["assets/style.css", "assets/theme.js", "assets/navmenu.js", "assets/apply.js", "assets/theme-toggle.js"],
   "admin.html": ["assets/style.css", "assets/theme.js", "assets/admin.js", "assets/theme-toggle.js"]
 };

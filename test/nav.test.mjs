@@ -51,19 +51,19 @@ test("the hub menu has a Resources group with Readings, Selected articles and Bo
   for (const r of ["writing", "papers", "chapters"]) assert.ok(!top.includes(r), `${r} is only in the group`);
 });
 
-test("the Join and CarmNotes pages show the same menu as the hub", () => {
+test("the Join, CarmNotes and Privacy pages show the same menu as the hub", () => {
   const hub = hubMenu();
-  for (const f of ["apply.html", "carmnotes.html"]) assert.deepEqual(pageMenu(f), hub, f);
+  for (const f of ["apply.html", "carmnotes.html", "privacy.html"]) assert.deepEqual(pageMenu(f), hub, f);
 });
 
 test("every page with a menu group loads navmenu.js, before app.js on the hub", () => {
-  for (const f of ["index.html", "apply.html", "carmnotes.html"]) assert.match(read(f), /<script src="assets\/navmenu\.js\?v=[0-9a-f]{8}"><\/script>/, f);
+  for (const f of ["index.html", "apply.html", "carmnotes.html", "privacy.html"]) assert.match(read(f), /<script src="assets\/navmenu\.js\?v=[0-9a-f]{8}"><\/script>/, f);
   const index = read("index.html");
   assert.ok(index.indexOf("assets/navmenu.js") < index.indexOf("assets/app.js"), "navmenu.js first");
 });
 
 test("Members | Join sit beside search on every page, and Members is no longer in the menu bar", () => {
-  for (const f of ["index.html", "apply.html", "carmnotes.html"]) {
+  for (const f of ["index.html", "apply.html", "carmnotes.html", "privacy.html"]) {
     const html = read(f);
     const pair = html.match(/<div class="mast-tools">\s*<nav class="mast-links"[^>]*>([\s\S]*?)<\/nav>/);
     assert.ok(pair, `${f}: the pair is the first thing in the masthead tools`);
@@ -72,4 +72,12 @@ test("Members | Join sit beside search on every page, and Members is no longer i
   }
   assert.match(read("apply.html"), /class="mast-link mast-join active"[^>]*aria-current="page"/, "the Join page marks Join");
   for (const n of hubMenu()) assert.notEqual(n.to, "members");
+});
+
+test("every public page links the privacy page from its footer", () => {
+  for (const f of ["index.html", "apply.html", "carmnotes.html", "admin.html", "privacy.html"]) {
+    const foot = read(f).match(/<footer class="foot">([\s\S]*?)<\/footer>/);
+    assert.ok(foot, `${f} has a footer`);
+    assert.match(foot[1], /<a href="privacy"[^>]*>Privacy and cookies<\/a>/, f);
+  }
 });

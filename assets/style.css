@@ -861,3 +861,12 @@ body.joined .join-member .apply { max-width: none; }
 .members-values { margin: 0 0 18px; padding-left: 18px; }
 .members-values li { padding: 3px 0; border: 0; }
 .members-values b { display: inline; margin: 0; }
+
+/* ---------- privacy page ---------- */
+.legal { max-width: 720px; padding: 40px 0 8px; }
+.legal h2 { font-family: var(--display); font-weight: 600; letter-spacing: -.015em; font-size: clamp(30px, 4vw, 42px); line-height: 1.1; margin: 6px 0 18px; }
+.legal h3 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--fg2); margin: 30px 0 8px; }
+.legal p, .legal li { line-height: 1.65; }
+.legal ul { padding-left: 20px; }
+.legal li { margin: 6px 0; }
+.legal a { text-decoration: underline; text-underline-offset: 2px; }
